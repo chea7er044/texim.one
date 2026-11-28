@@ -310,6 +310,7 @@ body {
     line-height: 1;
 }
 
+/* ПРЕМАХНАТИ ИНДИКАТОРИ ЗА ЦВЕТОВЕ */
 .color-badge {
     display: none !important;
 }
@@ -345,32 +346,6 @@ body {
     line-height: 1.32;
     white-space: pre-line;
     margin-top: 0.15rem;
-}
-
-/* ================= INFO PAGES ================= */
-.info-page-section {
-    width: 100%;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    justify-content: center;
-    background-color: var(--bg-color);
-}
-
-.info-image-wrapper {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-}
-
-.info-img {
-    width: 100%;
-    height: auto;
-    max-width: 100%;
-    object-fit: contain;
-    display: block;
-    border-radius: 0;
 }
 
 /* ================= FOOTER ================= */
