@@ -28,7 +28,7 @@ body {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
-    line-height: 1.4;
+    line-height: 1.35;
     overflow-x: hidden;
 }
 
@@ -500,149 +500,40 @@ body {
 
 @media (max-width: 768px) {
     .navbar {
-        padding: 12px 1rem 8px 1rem;
+        padding: 10px 0.75rem 6px 0.75rem;
         flex-direction: column;
-        gap: 0.45rem;
+        gap: 0.3rem;
     }
 
     .logo-img {
-        height: 36px;
+        height: 30px;
     }
 
     .logo-text {
-        font-size: 1.9rem;
+        font-size: 1.55rem;
     }
 
     .header-center-info {
-        font-size: 0.75rem;
+        font-size: 0.68rem;
         padding: 0;
-        margin-bottom: 0.15rem;
+        line-height: 1.25;
     }
 
     .header-socials {
         margin-left: 0;
-        margin-bottom: 0.2rem;
+        gap: 0.4rem;
+    }
+
+    .social-icon,
+    .social-icon img {
+        width: 26px;
+        height: 26px;
     }
 
     .products-section {
-        padding: 0.5rem 0.85rem 1.25rem 0.85rem;
+        padding: 0.35rem 0.6rem 1rem 0.6rem;
     }
 
-    /* Продуктите един под друг */
+    /* Продуктите един под друг — по-компактна дистанция */
     .products-grid {
-        grid-template-columns: 1fr;
-        gap: 1.5rem;
-    }
-
-    /* Снимките отгоре, описанието отдолу */
-    .product-card {
-        flex-direction: column;
-        justify-content: flex-start;
-        align-items: center;
-        gap: 0.9rem;
-        padding: 1rem;
-        border-radius: 14px;
-    }
-
-    .product-card:hover {
-        transform: none;
-    }
-
-    .product-media-col {
-        order: 1;
-        flex: none;
-        width: 100%;
-        max-width: 100%;
-        gap: 0.55rem;
-    }
-
-    .product-image-wrapper {
-        width: 100%;
-        height: auto;
-        aspect-ratio: 4 / 3;
-        max-height: 300px;
-        border-radius: 10px;
-        cursor: pointer;
-    }
-
-    .product-thumbs {
-        width: 100%;
-        gap: 0.4rem;
-        padding: 2px 0;
-    }
-
-    .product-thumbs .thumb {
-        width: 56px;
-        height: 42px;
-    }
-
-    .product-details-col {
-        order: 2;
-        width: 100%;
-        align-items: flex-start;
-        gap: 0.3rem;
-    }
-
-    .product-info {
-        width: 100%;
-        gap: 0.5rem;
-    }
-
-    .product-code {
-        font-size: 1rem;
-    }
-
-    .product-title {
-        font-size: 0.95rem;
-        line-height: 1.2;
-    }
-
-    .product-specs-inline {
-        font-size: 0.8rem;
-        gap: 0.6rem;
-    }
-
-    .product-description {
-        font-size: 0.84rem;
-        line-height: 1.38;
-    }
-
-    .modal-content {
-        padding: 2rem 1rem 1rem 1rem;
-        max-height: 90vh;
-        overflow-y: auto;
-    }
-
-    .footer-legal {
-        flex-direction: column;
-        gap: 0.65rem;
-        align-items: center;
-        width: 100%;
-    }
-
-    .legal-link {
-        width: 100%;
-        text-align: center;
-        font-size: 0.9rem;
-    }
-
-    .zoom-container {
-        height: auto !important;
-        max-height: 70vh !important;
-        overflow-y: auto !important;
-    }
-}
-
-@media (max-width: 650px) {
-    .logo-text {
-        font-size: 1.8rem;
-    }
-
-    .logo-img {
-        height: 34px;
-    }
-
-    .products-grid {
-        grid-template-columns: 1fr;
-    }
-}
+        grid-template-columns
