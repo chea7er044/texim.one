@@ -75,7 +75,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // ==========================================
-    // 3. СИНХРОНИЗАЦИЯ НА ЦВЕТОВЕТЕ И МИНИАТЮРИТЕ
+    // 3. СИНХРОНИЗАЦИЯ НА ЦВЕТОВЕТЕ, МИНИАТЮРИТЕ И ЗУУМА В КАРТИТЕ
     // ==========================================
     const mainImg = document.getElementById('main-product-img');
     const colorNameLabel = document.getElementById('selected-color-name');
@@ -84,12 +84,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const thumbnails = document.querySelectorAll('.thumb-item, .thumb');
 
     function changeMainImage(newSrc, targetImgElement = mainImg) {
-        if (targetImgElement && newSrc && targetImgElement.src !== newSrc) {
-            targetImgElement.style.opacity = '0.3';
-            setTimeout(() => {
-                targetImgElement.src = newSrc;
-                targetImgElement.style.opacity = '1';
-            }, 120);
+        if (targetImgElement && newSrc) {
+            targetImgElement.style.opacity = '1';
+            targetImgElement.src = newSrc;
+            targetImgElement.setAttribute('src', newSrc);
         }
     }
 
@@ -130,6 +128,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     thumbnails.forEach(thumb => {
         thumb.addEventListener('click', (e) => {
+            e.preventDefault();
             e.stopPropagation();
 
             const parentCard = thumb.closest('.product-card');
@@ -151,6 +150,25 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    const productCards = document.querySelectorAll('.product-card');
+
+    productCards.forEach(card => {
+        const cardMainImg = card.querySelector('.product-img');
+        const imageWrapper = card.querySelector('.product-image-wrapper');
+
+        if (imageWrapper && cardMainImg) {
+            imageWrapper.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+
+                const currentSrc = cardMainImg.currentSrc || cardMainImg.getAttribute('src') || cardMainImg.src;
+                if (currentSrc) {
+                    openImageViewer(currentSrc);
+                }
+            });
+        }
+    });
+
     if (mainImg) {
         mainImg.style.transition = 'opacity 0.15s ease-in-out';
     }
@@ -162,10 +180,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // ==========================================
     // 4. ДИНАМИЧЕН ПРОДУКТОВ МОДАЛЕН ПРОЗОРЕЦ (QUICK VIEW с миниатюри и зуум)
     // ==========================================
-    const productCards = document.querySelectorAll('.product-card');
     const modal = document.getElementById('productModal');
 
-    if (modal && productCards.length > 0) {
+    if (modal) {
         const modalImg = document.getElementById('modalImg') || modal.querySelector('.modal-image-wrapper img');
         const modalImgContainer = document.getElementById('infoImgContainer');
         const modalThumbnailsContainer = document.getElementById('modalThumbnails');
@@ -203,12 +220,21 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
 
+        function setModalImage(imgSrc) {
+            if (!modalImg || !imgSrc) return;
+            if (modalImgContainer) {
+                modalImgContainer.classList.remove('zoomed');
+            }
+            modalImg.style.transformOrigin = 'center center';
+            modalImg.src = imgSrc;
+        }
+
         function openModal(card) {
             const code = card.getAttribute('data-code') || card.querySelector('.product-code')?.textContent || '';
             const title = card.getAttribute('data-title') || card.querySelector('.product-title')?.textContent || '';
             const price = card.getAttribute('data-price') || card.querySelector('.product-card-price')?.textContent || '';
             const oldPrice = card.getAttribute('data-old-price') || card.querySelector('.product-old-price')?.textContent || '';
-            const defaultImgSrc = card.getAttribute('data-img') || card.querySelector('.product-img')?.src || '';
+            const defaultImgSrc = card.getAttribute('data-img') || card.querySelector('.product-img')?.getAttribute('src') || card.querySelector('.product-img')?.src || '';
             const imagesAttr = card.getAttribute('data-images');
 
             const description = card.getAttribute('data-description') || '';
@@ -253,3 +279,137 @@ document.addEventListener('DOMContentLoaded', () => {
                 imagesList = imagesAttr.split(',').map(img => img.trim()).filter(img => img.length > 0);
             }
             if (imagesList.length === 0 && defaultImgSrc) {
+                imagesList = [defaultImgSrc];
+            }
+
+            setModalImage(imagesList[0] || defaultImgSrc);
+
+            if (modalThumbnailsContainer) {
+                modalThumbnailsContainer.innerHTML = '';
+                imagesList.forEach((imgSrc, index) => {
+                    const thumbEl = document.createElement('img');
+                    thumbEl.src = imgSrc;
+                    thumbEl.alt = `${code} preview ${index + 1}`;
+                    thumbEl.className = index === 0 ? 'thumb active' : 'thumb';
+                    thumbEl.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        setModalImage(imgSrc);
+                        modalThumbnailsContainer.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
+                        thumbEl.classList.add('active');
+                    });
+                    modalThumbnailsContainer.appendChild(thumbEl);
+                });
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProductModal() {
+            if (modalImgContainer) {
+                modalImgContainer.classList.remove('zoomed');
+            }
+            if (modalImg) {
+                modalImg.style.transformOrigin = 'center center';
+            }
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        if (modalCloseBtn) {
+            modalCloseBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                closeProductModal();
+            });
+        }
+
+        if (modalOverlay) {
+            modalOverlay.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                closeProductModal();
+            });
+        }
+
+        // Излагаме openModal при нужда, без да блокира миниатюрите и снимките в картата
+        window.openProductModal = openModal;
+    }
+
+    // Затваряне на отворен модал или зуум преглед с ESC
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            closeImageViewer();
+            if (modal && modal.classList.contains('active')) {
+                if (modalImgContainer) modalImgContainer.classList.remove('zoomed');
+                if (modalImg) modalImg.style.transformOrigin = 'center center';
+                modal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+    });
+});
+
+// ==========================================
+// 5. ЗУУМ ПРЕГЛЕД НА СНИМКА (3X НА ДЕСКТОП ПРИ КЛИК И ДВИЖЕНИЕ)
+// ==========================================
+function openImageViewer(imageSrc) {
+    let viewerModal = document.getElementById('infoImageViewerModal');
+
+    if (!viewerModal) {
+        viewerModal = document.createElement('div');
+        viewerModal.id = 'infoImageViewerModal';
+        viewerModal.className = 'product-modal';
+        viewerModal.innerHTML = `
+            <div class="modal-overlay" onclick="closeImageViewer()"></div>
+            <div class="modal-content" style="max-width: 900px; padding: 2rem 1.5rem 1.5rem 1.5rem; text-align: center; position: relative;">
+                <button type="button" class="modal-close-btn" onclick="closeImageViewer()" aria-label="Close">&times;</button>
+                <div id="infoImgContainer">
+                    <img id="infoViewerImg" src="" alt="Zoom Preview">
+                </div>
+            </div>
+        `;
+        document.body.appendChild(viewerModal);
+
+        const viewerContainer = viewerModal.querySelector('#infoImgContainer');
+        const viewerImage = viewerModal.querySelector('#infoViewerImg');
+
+        if (viewerContainer && viewerImage) {
+            viewerContainer.addEventListener('click', (e) => {
+                if (window.innerWidth > 768) {
+                    viewerContainer.classList.toggle('zoomed');
+                    if (viewerContainer.classList.contains('zoomed')) {
+                        updateImageOrigin(e, viewerContainer, viewerImage);
+                    } else {
+                        viewerImage.style.transformOrigin = 'center center';
+                    }
+                }
+            });
+
+            viewerContainer.addEventListener('mousemove', (e) => {
+                if (window.innerWidth > 768 && viewerContainer.classList.contains('zoomed')) {
+                    updateImageOrigin(e, viewerContainer, viewerImage);
+                }
+            });
+        }
+    }
+
+    const activeContainer = viewerModal.querySelector('#infoImgContainer');
+    const activeViewerImg = viewerModal.querySelector('#infoViewerImg');
+
+    if (activeContainer) activeContainer.classList.remove('zoomed');
+    if (activeViewerImg) {
+        activeViewerImg.style.transformOrigin = 'center center';
+        activeViewerImg.src = imageSrc;
+    }
+
+    viewerModal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function updateImageOrigin(e, container, img) {
+    if (!container || !img) return;
+    const rect = container.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const x = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+    const y = Math.max(0, Math.min(100,
