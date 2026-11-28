@@ -589,19 +589,19 @@ body {
     }
 
     .product-info {
-        max-width: 245px;
-        gap: 0.5rem;
+        max-width: 265px;
+        gap: 0.55rem;
         margin: 0.5rem auto 0 auto;
         padding: 0;
     }
 
     .product-title {
-        font-size: 0.9rem;
+        font-size: 0.95rem;
         line-height: 1.15;
     }
 
     .color-badge {
-        height: 2.7rem;
+        height: 2.9rem;
     }
 
     .navbar {
@@ -692,6 +692,6 @@ body {
     }
 
     .product-info {
-        max-width: 230px;
+        max-width: 255px;
     }
 }
