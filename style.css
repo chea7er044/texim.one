@@ -583,6 +583,27 @@ body {
 }
 
 @media (max-width: 768px) {
+    .products-section {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .product-info {
+        max-width: 245px;
+        gap: 0.5rem;
+        margin: 0.5rem auto 0 auto;
+        padding: 0;
+    }
+
+    .product-title {
+        font-size: 0.9rem;
+        line-height: 1.15;
+    }
+
+    .color-badge {
+        height: 2.7rem;
+    }
+
     .navbar {
         padding-left: 1rem;
         padding-right: 1rem;
@@ -668,5 +689,9 @@ body {
 
     .products-grid {
         grid-template-columns: repeat(1, 1fr);
+    }
+
+    .product-info {
+        max-width: 230px;
     }
 }
