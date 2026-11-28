@@ -1,36 +1,41 @@
 document.addEventListener('DOMContentLoaded', () => {
 
     // ==========================================
-    // 1. МИНИАТЮРИ В КАРТИТЕ + ЗУУМ ПРИ КЛИК НА СНИМКАТА
+    // 1. МИНИАТЮРИ В КАРТИТЕ + ЗУУМ ПРИ КЛИК НА ОСНОВНАТА СНИМКА
     // ==========================================
     const productCards = document.querySelectorAll('.product-card');
 
     productCards.forEach(card => {
         const mainImg = card.querySelector('.product-img');
         const imageWrapper = card.querySelector('.product-image-wrapper');
-        const thumbsContainer = card.querySelector('.product-thumbs');
+        const thumbs = card.querySelectorAll('.product-thumbs .thumb');
 
-        // Клик върху миниатюра -> сменя основната снимка в същата карта
-        if (thumbsContainer && mainImg) {
-            thumbsContainer.addEventListener('click', (e) => {
-                const clickedThumb = e.target.closest('.thumb');
-                if (!clickedThumb) return;
+        // Премахваме lazy loading на снимките в картата, за да зареждат веднага при смяна
+        if (mainImg && mainImg.hasAttribute('loading')) {
+            mainImg.removeAttribute('loading');
+        }
 
+        thumbs.forEach(thumb => {
+            if (thumb.hasAttribute('loading')) {
+                thumb.removeAttribute('loading');
+            }
+
+            thumb.addEventListener('click', (e) => {
                 e.preventDefault();
                 e.stopPropagation();
 
-                const newSrc = clickedThumb.getAttribute('data-img') || clickedThumb.getAttribute('src');
-                if (!newSrc) return;
+                const newSrc = thumb.getAttribute('data-img') || thumb.getAttribute('src');
+                if (!newSrc || !mainImg) return;
 
-                thumbsContainer.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
-                clickedThumb.classList.add('active');
+                thumbs.forEach(t => t.classList.remove('active'));
+                thumb.classList.add('active');
 
+                mainImg.removeAttribute('loading');
                 mainImg.src = newSrc;
                 mainImg.setAttribute('src', newSrc);
             });
-        }
+        });
 
-        // Клик върху голямата снимка -> отваря зуум прегледа
         if (imageWrapper && mainImg) {
             imageWrapper.addEventListener('click', (e) => {
                 e.preventDefault();
