@@ -138,18 +138,20 @@ body {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 1.5rem;
-    align-items: stretch;
+    justify-items: center;
 }
 
-/* ХОРИЗОНТАЛНА КАРТА — СНИМКИ ВЛЯВО, ТЕКСТ И ДЕТАЙЛИ ВДЯСНО */
+/* ОБЩ БЛОК НА АРТИКУЛА — ЦЕНТРИРАН ВЕРТИКАЛНО И ХОРИЗОНТАЛНО */
 .product-card {
+    width: 100%;
     background-color: #ffffff;
     border-radius: 16px;
     padding: 1.25rem;
     color: var(--text-color);
     display: flex;
+    justify-content: center;
+    align-items: center;
     gap: 1.5rem;
-    align-items: stretch;
     transition: transform 0.2s ease;
 }
 
@@ -157,20 +159,20 @@ body {
     transform: translateY(-2px);
 }
 
-/* ЛЯВ БЛОК СЪС СНИМКИТЕ — ПОДРАВНЕН ПО ВИСОЧИНА С ДЕСНИЯ БЛОК */
+/* ЛЯВ РАЗДЕЛ СЪС СНИМКИТЕ */
 .product-media-col {
-    flex: 0 0 290px;
-    max-width: 290px;
+    flex: 0 0 285px;
+    max-width: 285px;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    gap: 0.5rem;
+    justify-content: center;
+    align-items: center;
+    gap: 0.55rem;
 }
 
 .product-image-wrapper {
-    flex: 1 1 auto;
     width: 100%;
-    min-height: 220px;
+    aspect-ratio: 4 / 3;
     overflow: hidden;
     border-radius: 12px;
     background-color: #ffffff;
@@ -191,7 +193,9 @@ body {
 
 /* МИНИАТЮРИ ПОД ОСНОВНАТА СНИМКА */
 .product-thumbs {
+    width: 100%;
     display: flex;
+    justify-content: flex-start;
     align-items: center;
     gap: 0.45rem;
     overflow-x: auto;
@@ -227,12 +231,13 @@ body {
     border-color: #000000;
 }
 
-/* ДЕСЕН ТЕКСТОВ БЛОК */
+/* ДЕСЕН РАЗДЕЛ С ТЕКСТА И ДЕТАЙЛИТЕ */
 .product-details-col {
     flex: 1;
     display: flex;
     flex-direction: column;
-    justify-content: flex-start;
+    justify-content: center;
+    align-items: flex-start;
     gap: 0.25rem;
     min-width: 0;
 }
@@ -299,12 +304,9 @@ body {
     line-height: 1;
 }
 
+/* ПРЕМАХНАТИ ИНДИКАТОРИ ЗА ЦВЕТОВЕ */
 .color-badge {
-    height: 3.1rem;
-    width: auto;
-    object-fit: contain;
-    flex-shrink: 0;
-    margin-left: 0;
+    display: none !important;
 }
 
 .product-specs-inline {
@@ -412,7 +414,7 @@ body {
     left: 0;
     width: 100vw;
     height: 100vh;
-    z-index: 2000;
+    z-index: 5000;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -434,6 +436,7 @@ body {
     height: 100%;
     background-color: rgba(0, 0, 0, 0.65);
     backdrop-filter: blur(4px);
+    z-index: 5001;
 }
 
 .modal-content {
@@ -443,7 +446,7 @@ body {
     max-width: 900px;
     border-radius: 16px;
     padding: 2.5rem 2rem 2rem 2rem;
-    z-index: 2001;
+    z-index: 5002;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
 }
 
@@ -471,7 +474,7 @@ body {
     opacity: 0.5;
 }
 
-#infoImgContainer {
+.zoom-container {
     position: relative !important;
     width: 100%;
     aspect-ratio: 4 / 3;
@@ -484,18 +487,18 @@ body {
 }
 
 @media (min-width: 769px) {
-    #infoImgContainer {
+    .zoom-container {
         cursor: zoom-in;
     }
-    #infoImgContainer.zoomed {
+    .zoom-container.zoomed {
         cursor: zoom-out;
     }
-    #infoImgContainer.zoomed #infoViewerImg {
+    .zoom-container.zoomed .zoomable-img {
         transform: scale(3.0);
     }
 }
 
-#infoViewerImg {
+.zoomable-img {
     width: 100% !important;
     height: 100% !important;
     object-fit: contain !important;
@@ -520,6 +523,8 @@ body {
 
     .product-card {
         flex-direction: column;
+        justify-content: center;
+        align-items: center;
         gap: 0.85rem;
         padding: 1rem;
     }
@@ -530,10 +535,13 @@ body {
         max-width: 100%;
     }
 
+    .product-details-col {
+        width: 100%;
+        align-items: flex-start;
+    }
+
     .product-image-wrapper {
-        flex: none;
         aspect-ratio: 4 / 3;
-        min-height: 0;
         cursor: pointer;
     }
 
@@ -547,10 +555,6 @@ body {
     .product-title {
         font-size: 0.95rem;
         line-height: 1.15;
-    }
-
-    .color-badge {
-        height: 2.9rem;
     }
 
     .navbar {
@@ -596,7 +600,7 @@ body {
         text-align: center;
     }
 
-    #infoImgContainer {
+    .zoom-container {
         height: auto !important;
         max-height: 70vh !important;
         overflow-y: auto !important;
