@@ -1,10 +1,10 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Премахваме lazy loading от снимките в картите и миниатюрите, за да се сменят мигновено
+    // Премахваме lazy loading от всички снимки в продуктовите карти, за да сменят веднага
     document.querySelectorAll('.product-card img').forEach(img => {
         img.removeAttribute('loading');
     });
 
-    // Делегирани кликове за миниатюрите в картите и за голямата снимка
+    // Клик върху миниатюра -> сменя голямата снимка в съответната карта
     document.addEventListener('click', (e) => {
         const clickedThumb = e.target.closest('.product-thumbs .thumb');
         if (clickedThumb) {
@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const card = clickedThumb.closest('.product-card');
             const mainImg = card ? card.querySelector('.product-img') : null;
-            const newSrc = clickedThumb.getAttribute('data-img') || clickedThumb.getAttribute('src');
+            const newSrc = clickedThumb.getAttribute('src');
 
             if (card && mainImg && newSrc) {
                 card.querySelectorAll('.product-thumbs .thumb').forEach(t => t.classList.remove('active'));
@@ -25,6 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
+        // Клик върху голямата снимка в картата -> отваря модала с 3x зуум
         const imageWrapper = e.target.closest('.product-image-wrapper');
         if (imageWrapper) {
             e.preventDefault();
@@ -32,7 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const card = imageWrapper.closest('.product-card');
             const mainImg = card ? card.querySelector('.product-img') : null;
-            const currentSrc = mainImg ? (mainImg.currentSrc || mainImg.getAttribute('src') || mainImg.src) : '';
+            const currentSrc = mainImg ? (mainImg.getAttribute('src') || mainImg.src) : '';
 
             if (currentSrc) {
                 openImageViewer(currentSrc);
@@ -40,7 +41,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Затваряне на зуум модала с ESC
+    // Затваряне с ESC
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
             closeImageViewer();
