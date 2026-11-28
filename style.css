@@ -151,6 +151,7 @@ body {
     padding: 1.25rem;
     color: var(--text-color);
     display: flex;
+    flex-direction: row;
     justify-content: center;
     align-items: center;
     gap: 1.5rem;
@@ -534,6 +535,7 @@ body {
         padding: 0.35rem 0.6rem 1rem 0.6rem;
     }
 
-    /* Продуктите един под друг — по-компактна дистанция */
+    /* Продуктите един под друг в колона */
     .products-grid {
-        grid-template-columns
+        display: grid !important;
+        grid-template-columns: 1fr !important;
