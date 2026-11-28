@@ -1,51 +1,42 @@
 document.addEventListener('DOMContentLoaded', () => {
+    // Премахваме lazy loading от снимките в картите и миниатюрите, за да се сменят мигновено
+    document.querySelectorAll('.product-card img').forEach(img => {
+        img.removeAttribute('loading');
+    });
 
-    // ==========================================
-    // 1. МИНИАТЮРИ В КАРТИТЕ + ЗУУМ ПРИ КЛИК НА ОСНОВНАТА СНИМКА
-    // ==========================================
-    const productCards = document.querySelectorAll('.product-card');
+    // Делегирани кликове за миниатюрите в картите и за голямата снимка
+    document.addEventListener('click', (e) => {
+        const clickedThumb = e.target.closest('.product-thumbs .thumb');
+        if (clickedThumb) {
+            e.preventDefault();
+            e.stopPropagation();
 
-    productCards.forEach(card => {
-        const mainImg = card.querySelector('.product-img');
-        const imageWrapper = card.querySelector('.product-image-wrapper');
-        const thumbs = card.querySelectorAll('.product-thumbs .thumb');
+            const card = clickedThumb.closest('.product-card');
+            const mainImg = card ? card.querySelector('.product-img') : null;
+            const newSrc = clickedThumb.getAttribute('data-img') || clickedThumb.getAttribute('src');
 
-        // Премахваме lazy loading на снимките в картата, за да зареждат веднага при смяна
-        if (mainImg && mainImg.hasAttribute('loading')) {
-            mainImg.removeAttribute('loading');
-        }
-
-        thumbs.forEach(thumb => {
-            if (thumb.hasAttribute('loading')) {
-                thumb.removeAttribute('loading');
-            }
-
-            thumb.addEventListener('click', (e) => {
-                e.preventDefault();
-                e.stopPropagation();
-
-                const newSrc = thumb.getAttribute('data-img') || thumb.getAttribute('src');
-                if (!newSrc || !mainImg) return;
-
-                thumbs.forEach(t => t.classList.remove('active'));
-                thumb.classList.add('active');
-
+            if (card && mainImg && newSrc) {
+                card.querySelectorAll('.product-thumbs .thumb').forEach(t => t.classList.remove('active'));
+                clickedThumb.classList.add('active');
                 mainImg.removeAttribute('loading');
                 mainImg.src = newSrc;
                 mainImg.setAttribute('src', newSrc);
-            });
-        });
+            }
+            return;
+        }
 
-        if (imageWrapper && mainImg) {
-            imageWrapper.addEventListener('click', (e) => {
-                e.preventDefault();
-                e.stopPropagation();
+        const imageWrapper = e.target.closest('.product-image-wrapper');
+        if (imageWrapper) {
+            e.preventDefault();
+            e.stopPropagation();
 
-                const currentSrc = mainImg.currentSrc || mainImg.getAttribute('src') || mainImg.src;
-                if (currentSrc) {
-                    openImageViewer(currentSrc);
-                }
-            });
+            const card = imageWrapper.closest('.product-card');
+            const mainImg = card ? card.querySelector('.product-img') : null;
+            const currentSrc = mainImg ? (mainImg.currentSrc || mainImg.getAttribute('src') || mainImg.src) : '';
+
+            if (currentSrc) {
+                openImageViewer(currentSrc);
+            }
         }
     });
 
@@ -57,29 +48,26 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 
-// ==========================================
-// 2. ЗУУМ ПРЕГЛЕД НА СНИМКА (3X НА ДЕСКТОП ПРИ КЛИК И ДВИЖЕНИЕ)
-// ==========================================
 function openImageViewer(imageSrc) {
-    let viewerModal = document.getElementById('infoImageViewerModal');
+    let viewerModal = document.getElementById('teximZoomViewerModal');
 
     if (!viewerModal) {
         viewerModal = document.createElement('div');
-        viewerModal.id = 'infoImageViewerModal';
+        viewerModal.id = 'teximZoomViewerModal';
         viewerModal.className = 'product-modal';
         viewerModal.innerHTML = `
             <div class="modal-overlay" onclick="closeImageViewer()"></div>
             <div class="modal-content" style="max-width: 900px; padding: 2rem 1.5rem 1.5rem 1.5rem; text-align: center;">
                 <button type="button" class="modal-close-btn" onclick="closeImageViewer()" aria-label="Close">&times;</button>
-                <div id="zoomViewerContainer" class="zoom-container">
-                    <img id="zoomViewerImg" class="zoomable-img" src="" alt="Zoom Preview">
+                <div id="teximZoomContainer" class="zoom-container">
+                    <img id="teximZoomImg" class="zoomable-img" src="" alt="Zoom Preview">
                 </div>
             </div>
         `;
         document.body.appendChild(viewerModal);
 
-        const viewerContainer = viewerModal.querySelector('#zoomViewerContainer');
-        const viewerImage = viewerModal.querySelector('#zoomViewerImg');
+        const viewerContainer = viewerModal.querySelector('#teximZoomContainer');
+        const viewerImage = viewerModal.querySelector('#teximZoomImg');
 
         if (viewerContainer && viewerImage) {
             viewerContainer.addEventListener('click', (e) => {
@@ -101,8 +89,8 @@ function openImageViewer(imageSrc) {
         }
     }
 
-    const activeContainer = viewerModal.querySelector('#zoomViewerContainer');
-    const activeViewerImg = viewerModal.querySelector('#zoomViewerImg');
+    const activeContainer = viewerModal.querySelector('#teximZoomContainer');
+    const activeViewerImg = viewerModal.querySelector('#teximZoomImg');
 
     if (activeContainer) activeContainer.classList.remove('zoomed');
     if (activeViewerImg) {
@@ -124,10 +112,10 @@ function updateImageOrigin(e, container, img) {
 }
 
 function closeImageViewer() {
-    const viewerModal = document.getElementById('infoImageViewerModal');
+    const viewerModal = document.getElementById('teximZoomViewerModal');
     if (viewerModal) {
-        const activeContainer = viewerModal.querySelector('#zoomViewerContainer');
-        const activeViewerImg = viewerModal.querySelector('#zoomViewerImg');
+        const activeContainer = viewerModal.querySelector('#teximZoomContainer');
+        const activeViewerImg = viewerModal.querySelector('#teximZoomImg');
         if (activeContainer) activeContainer.classList.remove('zoomed');
         if (activeViewerImg) activeViewerImg.style.transformOrigin = 'center center';
         viewerModal.classList.remove('active');
