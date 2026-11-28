@@ -146,6 +146,7 @@ body {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 1.5rem;
+    align-items: stretch;
 }
 
 /* ХОРИЗОНТАЛНА КАРТА КАТО МОДАЛА — СНИМКИ ВЛЯВО, ТЕКСТ И ДЕТАЙЛИ ВДЯСНО */
@@ -156,7 +157,7 @@ body {
     color: var(--text-color);
     display: flex;
     gap: 1.5rem;
-    align-items: flex-start;
+    align-items: stretch;
     transition: transform 0.2s ease;
 }
 
@@ -164,17 +165,21 @@ body {
     transform: translateY(-2px);
 }
 
+/* ЛЯВ БЛОК СЪС СНИМКИТЕ — ЕДНАКВА ВИСОЧИНА С ТЕКСТОВИЯ БЛОК */
 .product-media-col {
-    flex: 0 0 265px;
-    max-width: 265px;
+    flex: 0 0 280px;
+    max-width: 280px;
+    align-self: stretch;
     display: flex;
     flex-direction: column;
+    justify-content: space-between;
     gap: 0.5rem;
 }
 
 .product-image-wrapper {
+    flex: 1;
     width: 100%;
-    aspect-ratio: 4 / 3;
+    min-height: 240px;
     overflow: hidden;
     border-radius: 12px;
     background-color: #ffffff;
@@ -197,6 +202,7 @@ body {
     gap: 0.45rem;
     overflow-x: auto;
     padding-bottom: 2px;
+    flex-shrink: 0;
 }
 
 .product-thumbs .thumb {
@@ -676,6 +682,13 @@ body {
         flex: none;
         width: 100%;
         max-width: 100%;
+        align-self: stretch;
+    }
+
+    .product-image-wrapper {
+        flex: none;
+        aspect-ratio: 4 / 3;
+        min-height: 0;
     }
 
     .product-info {
