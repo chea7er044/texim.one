@@ -149,8 +149,8 @@ body {
 .cover-img {
     width: 100%;
     height: auto;
-    max-height: 360px;
-    object-fit: cover;
+    max-height: none;
+    object-fit: contain;
     object-position: center;
     display: block;
     user-select: none;
@@ -581,7 +581,10 @@ body {
     }
 
     .cover-img {
-        max-height: 220px;
+        width: 100%;
+        height: auto;
+        max-height: none;
+        object-fit: contain;
     }
 
     /* Продуктите един под друг в колона с по-стегнат ритъм */
