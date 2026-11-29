@@ -42,7 +42,7 @@ body {
 .navbar {
     max-width: 100%;
     margin: 0 auto;
-    padding: 3rem 3rem;
+    padding: 1rem 3rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -138,7 +138,7 @@ body {
 .products-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 3rem;
+    gap: 1rem;
     justify-items: center;
     align-items: center;
 }
@@ -356,7 +356,7 @@ body {
 .footer {
     background-color: var(--bg-color);
     border-top: none;
-    padding: 3rem 1rem;
+    padding: 1rem;
     margin-top: auto;
     width: 100%;
 }
@@ -648,7 +648,7 @@ body {
     }
 
     .footer {
-        padding: 1.25rem 1rem;
+        padding: 1rem;
     }
 
     .footer-legal {
