@@ -137,6 +137,25 @@ body {
     padding: 0 clamp(0.6rem, 2vw, 2rem);
 }
 
+/* COVER BANNER ABOVE PRODUCTS */
+.cover-banner {
+    width: 100%;
+    margin-bottom: 0.75rem;
+    border-radius: 14px;
+    overflow: hidden;
+    background-color: #ffffff;
+}
+
+.cover-img {
+    width: 100%;
+    height: auto;
+    max-height: 360px;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    user-select: none;
+}
+
 /* 2 АРТИКУЛА НА РЕД (ПРИ 5 АРТИКУЛА = 3 РЕДА: 2 + 2 + 1) */
 .products-grid {
     display: grid;
@@ -506,7 +525,6 @@ body {
 }
 
 /* ================= RESPONSIVE DESIGN ================= */
-/* Междинен слой за таблети и по-тесни лаптопи (901px - 1180px) */
 @media (max-width: 1180px) and (min-width: 901px) {
     .products-grid {
         grid-template-columns: minmax(0, 1fr);
@@ -555,6 +573,15 @@ body {
 
     .products-section {
         padding: 0 0.6rem;
+    }
+
+    .cover-banner {
+        margin-bottom: 0.75rem;
+        border-radius: 10px;
+    }
+
+    .cover-img {
+        max-height: 220px;
     }
 
     /* Продуктите един под друг в колона с по-стегнат ритъм */
