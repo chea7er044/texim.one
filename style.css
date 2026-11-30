@@ -137,13 +137,18 @@ body {
     padding: 0 clamp(0.6rem, 2vw, 2rem);
 }
 
-/* COVER BANNER ABOVE PRODUCTS */
+/* COVER BANNERS ABOVE PRODUCTS */
 .cover-banner {
     width: 100%;
     margin-bottom: 0.75rem;
     border-radius: 14px;
     overflow: hidden;
     background-color: #ffffff;
+}
+
+.cover-banner-mid {
+    grid-column: 1 / -1;
+    margin-bottom: 0;
 }
 
 .cover-img {
@@ -578,6 +583,10 @@ body {
     .cover-banner {
         margin-bottom: 0.75rem;
         border-radius: 10px;
+    }
+
+    .cover-banner-mid {
+        margin-bottom: 0;
     }
 
     .cover-img {
