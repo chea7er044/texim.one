@@ -154,7 +154,7 @@ body {
 .cover-img {
     width: 100%;
     height: auto;
-    max-height: none;
+    aspect-ratio: 2828 / 828;
     object-fit: contain;
     object-position: center;
     display: block;
@@ -348,11 +348,6 @@ body {
     line-height: 1;
 }
 
-/* ПРЕМАХНАТИ ИНДИКАТОРИ ЗА ЦВЕТОВЕ */
-.color-badge {
-    display: none !important;
-}
-
 .product-specs-inline {
     display: flex;
     align-items: center;
@@ -530,17 +525,16 @@ body {
 }
 
 /* ================= RESPONSIVE DESIGN ================= */
-@media (max-width: 1180px) and (min-width: 901px) {
-    .products-grid {
-        grid-template-columns: minmax(0, 1fr);
-        max-width: 820px;
-        margin: 0 auto;
-    }
-}
-
 @media (max-width: 1180px) {
     .products-grid {
         grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 1180px) and (min-width: 901px) {
+    .products-grid {
+        max-width: 820px;
+        margin: 0 auto;
     }
 }
 
@@ -592,11 +586,9 @@ body {
     .cover-img {
         width: 100%;
         height: auto;
-        max-height: none;
         object-fit: contain;
     }
 
-    /* Продуктите един под друг в колона с по-стегнат ритъм */
     .products-grid {
         display: grid !important;
         grid-template-columns: minmax(0, 1fr) !important;
@@ -604,7 +596,6 @@ body {
         width: 100% !important;
     }
 
-    /* Снимката най-отгоре, текстът и описанието строго отдолу */
     .product-card {
         display: flex !important;
         flex-direction: column !important;
