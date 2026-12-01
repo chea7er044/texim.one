@@ -1,9 +1,4 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Премахваме lazy loading от всички снимки в продуктовите карти, за да сменят веднага
-    document.querySelectorAll('.product-card img').forEach(img => {
-        img.removeAttribute('loading');
-    });
-
     // Клик върху миниатюра -> сменя голямата снимка в съответната карта
     document.addEventListener('click', (e) => {
         const clickedThumb = e.target.closest('.product-thumbs .thumb');
@@ -18,6 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (card && mainImg && newSrc) {
                 card.querySelectorAll('.product-thumbs .thumb').forEach(t => t.classList.remove('active'));
                 clickedThumb.classList.add('active');
+                clickedThumb.removeAttribute('loading');
                 mainImg.removeAttribute('loading');
                 mainImg.src = newSrc;
                 mainImg.setAttribute('src', newSrc);
@@ -36,6 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const currentSrc = mainImg ? (mainImg.getAttribute('src') || mainImg.src) : '';
 
             if (currentSrc) {
+                if (mainImg) mainImg.removeAttribute('loading');
                 openImageViewer(currentSrc);
             }
         }
@@ -95,6 +92,7 @@ function openImageViewer(imageSrc) {
 
     if (activeContainer) activeContainer.classList.remove('zoomed');
     if (activeViewerImg) {
+        activeViewerImg.removeAttribute('loading');
         activeViewerImg.style.transformOrigin = 'center center';
         activeViewerImg.src = imageSrc;
     }
