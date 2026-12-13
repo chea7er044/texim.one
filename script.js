@@ -1,6 +1,48 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Клик върху миниатюра -> сменя голямата снимка в съответната карта
+    // Клик върху квадратен цветен маркер -> сменя снимката, активира квадрата и синхронизира миниатюрата
     document.addEventListener('click', (e) => {
+        const clickedSwatch = e.target.closest('.color-swatch');
+        if (clickedSwatch) {
+            e.preventDefault();
+            e.stopPropagation();
+
+            const card = clickedSwatch.closest('.product-card');
+            const mainImg = card ? card.querySelector('.product-img') : null;
+            const targetSrc = clickedSwatch.getAttribute('data-img');
+            const colorLabel = clickedSwatch.getAttribute('data-color');
+
+            if (card && mainImg && targetSrc) {
+                card.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('active'));
+                clickedSwatch.classList.add('active');
+
+                const colorNameEl = card.querySelector('.selected-color-name');
+                if (colorNameEl && colorLabel) {
+                    colorNameEl.textContent = `— ${colorLabel}`;
+                }
+
+                mainImg.removeAttribute('loading');
+                mainImg.src = targetSrc;
+                mainImg.setAttribute('src', targetSrc);
+
+                const thumbs = Array.from(card.querySelectorAll('.product-thumbs .thumb'));
+                if (thumbs.length > 0) {
+                    let matchedThumb = null;
+                    thumbs.forEach((thumb) => {
+                        thumb.classList.remove('active');
+                        if (thumb.getAttribute('src') === targetSrc) {
+                            matchedThumb = thumb;
+                        }
+                    });
+                    if (matchedThumb) {
+                        matchedThumb.removeAttribute('loading');
+                        matchedThumb.classList.add('active');
+                    }
+                }
+            }
+            return;
+        }
+
+        // Клик върху миниатюра -> сменя голямата снимка в съответната карта
         const clickedThumb = e.target.closest('.product-thumbs .thumb');
         if (clickedThumb) {
             e.preventDefault();
@@ -17,6 +59,25 @@ document.addEventListener('DOMContentLoaded', () => {
                 mainImg.removeAttribute('loading');
                 mainImg.src = newSrc;
                 mainImg.setAttribute('src', newSrc);
+
+                const swatches = Array.from(card.querySelectorAll('.color-swatch'));
+                const colorNameEl = card.querySelector('.selected-color-name');
+                let matchedSwatch = null;
+                swatches.forEach((swatch) => {
+                    swatch.classList.remove('active');
+                    if (swatch.getAttribute('data-img') === newSrc) {
+                        matchedSwatch = swatch;
+                    }
+                });
+                if (matchedSwatch) {
+                    matchedSwatch.classList.add('active');
+                    const label = matchedSwatch.getAttribute('data-color');
+                    if (colorNameEl && label) {
+                        colorNameEl.textContent = `— ${label}`;
+                    }
+                } else if (colorNameEl) {
+                    colorNameEl.textContent = '';
+                }
             }
             return;
         }
