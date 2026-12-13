@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 const colorNameEl = card.querySelector('.selected-color-name');
                 if (colorNameEl && colorLabel) {
-                    colorNameEl.textContent = `— ${colorLabel}`;
+                    colorNameEl.textContent = colorLabel;
                 }
 
                 mainImg.removeAttribute('loading');
@@ -73,7 +73,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     matchedSwatch.classList.add('active');
                     const label = matchedSwatch.getAttribute('data-color');
                     if (colorNameEl && label) {
-                        colorNameEl.textContent = `— ${label}`;
+                        colorNameEl.textContent = label;
                     }
                 } else if (colorNameEl) {
                     colorNameEl.textContent = '';
