@@ -20,6 +20,7 @@
     --text-color: #000000;
     --border-color: #000000;
     --socials-gap: 0.5rem;
+    --header-text-size: clamp(0.78rem, 1.05vw, 1rem);
 }
 
 body {
@@ -81,7 +82,7 @@ body {
     flex: 1;
     min-width: 0;
     padding: 0 clamp(0.5rem, 1.5vw, 1.5rem);
-    font-size: clamp(0.78rem, 1.05vw, 1rem);
+    font-size: var(--header-text-size);
     font-weight: 700;
     color: #000000;
     font-family: system-ui, -apple-system, sans-serif;
@@ -102,7 +103,7 @@ body {
 
 .header-order-label {
     font-family: system-ui, -apple-system, sans-serif;
-    font-size: clamp(0.75rem, 0.95vw, 0.9rem);
+    font-size: var(--header-text-size);
     font-weight: 700;
     color: #000000;
     letter-spacing: 0.5px;
@@ -602,6 +603,10 @@ body {
 }
 
 @media (max-width: 900px) {
+    :root {
+        --header-text-size: 0.68rem;
+    }
+
     .navbar {
         padding: 0.65rem 0.75rem;
         flex-direction: column;
@@ -617,7 +622,6 @@ body {
     }
 
     .header-center-info {
-        font-size: 0.68rem;
         padding: 0;
         line-height: 1.25;
     }
@@ -625,10 +629,6 @@ body {
     .header-socials {
         margin-left: 0;
         gap: 0.4rem;
-    }
-
-    .header-order-label {
-        font-size: 0.68rem;
     }
 
     .social-icon,
