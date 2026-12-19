@@ -117,12 +117,12 @@ body {
     justify-content: center;
     text-decoration: none;
     line-height: 1;
-    height: 16px;
+    height: 24px;
 }
 
 .social-icon img {
-    width: 16px;
-    height: 16px;
+    width: 24px;
+    height: 24px;
     object-fit: contain;
     display: block;
     transition: opacity 0.2s ease, transform 0.2s ease;
@@ -633,8 +633,8 @@ body {
 
     .social-icon,
     .social-icon img {
-        width: 16px;
-        height: 16px;
+        width: 24px;
+        height: 24px;
     }
 
     .products-section {
