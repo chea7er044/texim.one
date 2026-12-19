@@ -100,6 +100,17 @@ body {
     flex-shrink: 0;
 }
 
+.header-order-label {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: clamp(0.75rem, 0.95vw, 0.9rem);
+    font-weight: 700;
+    color: #000000;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    margin-right: 0.15rem;
+}
+
 .social-icon {
     display: inline-flex;
     align-items: center;
@@ -614,6 +625,10 @@ body {
     .header-socials {
         margin-left: 0;
         gap: 0.4rem;
+    }
+
+    .header-order-label {
+        font-size: 0.68rem;
     }
 
     .social-icon,
