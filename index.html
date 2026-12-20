@@ -409,9 +409,14 @@
     <div class="zoom-modal" id="zoomModal" aria-hidden="true">
         <div class="zoom-modal-box" role="dialog" aria-modal="true" aria-label="Image zoom viewer">
             <button type="button" class="zoom-modal-close" id="zoomCloseBtn" aria-label="Close">&times;</button>
-            <div class="zoom-stage" id="zoomStage">
-                <img id="zoomModalImg" src="" alt="">
+            <div class="zoom-stage-wrap">
+                <button type="button" class="zoom-nav-btn zoom-nav-prev" id="zoomPrevBtn" aria-label="Previous image">&#8249;</button>
+                <div class="zoom-stage" id="zoomStage">
+                    <img id="zoomModalImg" src="" alt="">
+                </div>
+                <button type="button" class="zoom-nav-btn zoom-nav-next" id="zoomNextBtn" aria-label="Next image">&#8250;</button>
             </div>
+            <div class="zoom-thumbs" id="zoomThumbs"></div>
             <div class="zoom-caption" id="zoomCaption"></div>
         </div>
     </div>
@@ -422,9 +427,15 @@
         const modalImg = document.getElementById('zoomModalImg');
         const modalCaption = document.getElementById('zoomCaption');
         const closeBtn = document.getElementById('zoomCloseBtn');
+        const prevBtn = document.getElementById('zoomPrevBtn');
+        const nextBtn = document.getElementById('zoomNextBtn');
+        const zoomThumbs = document.getElementById('zoomThumbs');
         const zoomStage = document.getElementById('zoomStage');
 
         let isZoomed = false;
+        let currentGallery = [];
+        let currentIndex = 0;
+        let activeCardApi = null;
         const ZOOM_SCALE = 2.4;
 
         function shouldContain(src) {
@@ -432,7 +443,8 @@
             return (
                 src.includes('/size/') ||
                 src.includes('/care/') ||
-                src.includes('/catalog/')
+                src.includes('/catalog/') ||
+                src.includes('/model/')
             );
         }
 
@@ -452,12 +464,46 @@
             modalImg.style.transformOrigin = 'center center';
         }
 
-        function openZoom(src, altText) {
-            if (!src) return;
+        function renderZoomThumbs() {
+            zoomThumbs.innerHTML = '';
+            currentGallery.forEach((item, idx) => {
+                const t = document.createElement('img');
+                t.src = item.src;
+                t.alt = item.label;
+                t.className = 'zoom-thumb' + (idx === currentIndex ? ' active' : '');
+                t.addEventListener('click', () => showGalleryIndex(idx));
+                zoomThumbs.appendChild(t);
+            });
+        }
+
+        function showGalleryIndex(index) {
+            if (!currentGallery.length) return;
+            currentIndex = (index + currentGallery.length) % currentGallery.length;
+            const item = currentGallery[currentIndex];
+
             resetZoom();
-            modalImg.src = src;
-            modalImg.alt = altText || '';
-            modalCaption.textContent = altText || '';
+            modalImg.src = item.src;
+            modalImg.alt = item.label;
+            modalCaption.textContent = `${item.label} (${currentIndex + 1} / ${currentGallery.length})`;
+
+            if (activeCardApi) {
+                activeCardApi.setActiveSrc(item.src, item.colorName);
+            }
+
+            Array.from(zoomThumbs.children).forEach((el, idx) => {
+                el.classList.toggle('active', idx === currentIndex);
+            });
+        }
+
+        function openZoom(gallery, startIndex, cardApi) {
+            if (!gallery || !gallery.length) return;
+            currentGallery = gallery;
+            activeCardApi = cardApi || null;
+            currentIndex = Math.max(0, Math.min(startIndex, gallery.length - 1));
+
+            renderZoomThumbs();
+            showGalleryIndex(currentIndex);
+
             modal.classList.add('active');
             modal.setAttribute('aria-hidden', 'false');
             document.body.style.overflow = 'hidden';
@@ -468,14 +514,22 @@
             modal.classList.remove('active');
             modal.setAttribute('aria-hidden', 'true');
             document.body.style.overflow = '';
+            activeCardApi = null;
         }
 
         closeBtn.addEventListener('click', closeZoom);
+        prevBtn.addEventListener('click', (e) => { e.stopPropagation(); showGalleryIndex(currentIndex - 1); });
+        nextBtn.addEventListener('click', (e) => { e.stopPropagation(); showGalleryIndex(currentIndex + 1); });
+
         modal.addEventListener('click', (e) => {
             if (e.target === modal) closeZoom();
         });
+
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && modal.classList.contains('active')) closeZoom();
+            if (!modal.classList.contains('active')) return;
+            if (e.key === 'Escape') closeZoom();
+            else if (e.key === 'ArrowLeft') showGalleryIndex(currentIndex - 1);
+            else if (e.key === 'ArrowRight') showGalleryIndex(currentIndex + 1);
         });
 
         zoomStage.addEventListener('click', (e) => {
@@ -510,45 +564,52 @@
             const swatches = Array.from(card.querySelectorAll('.color-swatch'));
             const colorLabel = card.querySelector('.selected-color-name');
 
-            let currentLabel = code;
+            const gallery = thumbs.map((thumb) => {
+                const src = thumb.getAttribute('src');
+                const matchingSwatch = swatches.find((s) => s.dataset.img === src);
+                let label = code;
+                if (src.includes('/size/')) label = `${code} — Size Guide`;
+                else if (src.includes('/care/')) label = `${code} — Care Instructions`;
+                else if (matchingSwatch) label = `${code} — ${matchingSwatch.dataset.color}`;
+                return {
+                    src,
+                    colorName: matchingSwatch ? matchingSwatch.dataset.color : null,
+                    label
+                };
+            });
+
             applyFitMode(mainImg, mainImg ? mainImg.getAttribute('src') : '');
 
-            function setActiveSrc(src, activeColorName = null, labelText = null) {
-                if (!src || !mainImg) return;
-                mainImg.src = src;
-                applyFitMode(mainImg, src);
-
-                thumbs.forEach((t) => t.classList.toggle('active', t.getAttribute('src') === src));
-                swatches.forEach((s) => s.classList.toggle('active', s.dataset.img === src));
-
-                if (colorLabel) {
-                    colorLabel.textContent = activeColorName || '';
+            const api = {
+                setActiveSrc(src, activeColorName = null) {
+                    if (!src || !mainImg) return;
+                    mainImg.src = src;
+                    applyFitMode(mainImg, src);
+                    thumbs.forEach((t) => t.classList.toggle('active', t.getAttribute('src') === src));
+                    swatches.forEach((s) => s.classList.toggle('active', s.dataset.img === src));
+                    if (colorLabel) colorLabel.textContent = activeColorName || '';
                 }
-                currentLabel = labelText || (activeColorName ? `${code} — ${activeColorName}` : code);
-            }
+            };
 
             thumbs.forEach((thumb) => {
                 thumb.addEventListener('click', () => {
                     const src = thumb.getAttribute('src');
                     const matchingSwatch = swatches.find((s) => s.dataset.img === src);
-                    let label = code;
-                    if (src.includes('/size/')) label = `${code} — Size Guide`;
-                    else if (src.includes('/care/')) label = `${code} — Care Instructions`;
-                    else if (matchingSwatch) label = `${code} — ${matchingSwatch.dataset.color}`;
-                    setActiveSrc(src, matchingSwatch ? matchingSwatch.dataset.color : null, label);
+                    api.setActiveSrc(src, matchingSwatch ? matchingSwatch.dataset.color : null);
                 });
             });
 
             swatches.forEach((swatch) => {
                 swatch.addEventListener('click', () => {
-                    const colorName = swatch.dataset.color;
-                    setActiveSrc(swatch.dataset.img, colorName, `${code} — ${colorName}`);
+                    api.setActiveSrc(swatch.dataset.img, swatch.dataset.color);
                 });
             });
 
             if (wrapper && mainImg) {
                 wrapper.addEventListener('click', () => {
-                    openZoom(mainImg.currentSrc || mainImg.getAttribute('src'), currentLabel);
+                    const currentSrc = mainImg.getAttribute('src');
+                    const idx = Math.max(0, gallery.findIndex((g) => g.src === currentSrc));
+                    openZoom(gallery, idx, api);
                 });
             }
         });
