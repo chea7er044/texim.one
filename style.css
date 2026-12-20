@@ -203,6 +203,19 @@ body {
     align-items: center;
 }
 
+/* На десктоп корица 3 стои вдясно от N9307 на последния ред */
+@media (min-width: 901px) {
+    .product-card[data-code="N9307"] {
+        grid-column: 1;
+        grid-row: 3;
+    }
+
+    .cover-banner-hoodie-side {
+        grid-column: 2;
+        grid-row: 3;
+    }
+}
+
 /* ОБЩ БЛОК НА АРТИКУЛА — ЦЕНТРИРАН ВЕРТИКАЛНО И ХОРИЗОНТАЛНО */
 .product-card {
     width: 100%;
@@ -669,7 +682,8 @@ body {
     }
 
     .cover-banner-hoodie-side {
-        order: -1;
+        grid-column: 1 / -1;
+        order: 0;
         height: auto;
         margin-bottom: 0.25rem;
     }
