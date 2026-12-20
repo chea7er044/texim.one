@@ -261,7 +261,7 @@ body {
     min-width: 0;
 }
 
-/* LEFT MEDIA COLUMN — еднаква ширина за снимка и миниатюри */
+/* LEFT MEDIA COLUMN */
 .product-media-col {
     flex: 0 0 clamp(270px, 26vw, 365px);
     width: clamp(270px, 26vw, 365px);
@@ -278,7 +278,7 @@ body {
     width: 100%;
     aspect-ratio: 4 / 5;
     overflow: hidden;
-    border-radius: var(--radius-cover);
+    border-radius: var(--radius-cover) !important;
     background-color: #ffffff;
     padding: 0;
     display: flex;
@@ -286,6 +286,8 @@ body {
     justify-content: center;
     cursor: zoom-in;
     isolation: isolate;
+    clip-path: inset(0 round var(--radius-cover));
+    -webkit-clip-path: inset(0 round var(--radius-cover));
 }
 
 .product-image-wrapper > .product-img,
@@ -296,20 +298,19 @@ body {
     object-position: center top;
     display: block;
     user-select: none;
-    border-radius: inherit;
+    border-radius: var(--radius-cover) !important;
 }
 
-/* Режим за снимки на размери, грижа, каталог и цветове (без изрязване) */
 .product-img[data-fit="contain"],
 .product-img[src*="/model/"] {
     object-fit: contain;
     object-position: center;
     background-color: #ffffff;
     padding: 8px;
-    border-radius: inherit;
+    border-radius: var(--radius-cover) !important;
 }
 
-/* THUMBNAILS — в пълен размер (без изрязване) и по ширината на колоната */
+/* THUMBNAILS */
 .product-thumbs {
     width: 100%;
     display: flex;
@@ -614,7 +615,7 @@ body {
     align-items: center;
     justify-content: center;
     cursor: zoom-in;
-    touch-action: pan-y;
+    touch-action: pan-y pinch-zoom;
 }
 
 .zoom-stage.is-zoomed {
@@ -629,8 +630,9 @@ body {
     height: auto;
     object-fit: contain;
     transform-origin: center center;
-    transition: transform 0.08s linear;
+    transition: transform 0.12s ease-out;
     user-select: none;
+    -webkit-user-drag: none;
     border-radius: var(--radius-cover-mobile);
 }
 
@@ -769,14 +771,16 @@ body {
     .product-image-wrapper {
         width: 100%;
         aspect-ratio: 4 / 5;
-        border-radius: var(--radius-cover-mobile);
+        border-radius: var(--radius-cover-mobile) !important;
+        clip-path: inset(0 round var(--radius-cover-mobile));
+        -webkit-clip-path: inset(0 round var(--radius-cover-mobile));
     }
 
     .product-image-wrapper > .product-img,
     .product-img,
     .product-img[data-fit="contain"],
     .product-img[src*="/model/"] {
-        border-radius: inherit;
+        border-radius: var(--radius-cover-mobile) !important;
     }
 
     .product-thumbs {
