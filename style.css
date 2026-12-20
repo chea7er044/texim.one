@@ -26,6 +26,8 @@
     --content-max-width: 1540px;
     --content-pad-x: clamp(0.6rem, 2vw, 2rem);
     --cover-aspect: 2828 / 828;
+    --radius-cover: 14px;
+    --radius-cover-mobile: 10px;
 }
 
 body {
@@ -158,7 +160,7 @@ body {
 .cover-banner {
     width: 100%;
     margin-bottom: 0.75rem;
-    border-radius: 14px;
+    border-radius: var(--radius-cover);
     overflow: hidden;
     background-color: transparent;
 }
@@ -177,6 +179,8 @@ body {
     align-items: center;
     justify-content: center;
     background-color: transparent;
+    border-radius: var(--radius-cover);
+    overflow: hidden;
 }
 
 .cover-banner-hoodie-side .cover-img {
@@ -184,7 +188,7 @@ body {
     height: auto;
     aspect-ratio: auto;
     object-fit: contain;
-    border-radius: 14px;
+    border-radius: var(--radius-cover);
 }
 
 .cover-img {
@@ -195,6 +199,7 @@ body {
     object-position: center;
     display: block;
     user-select: none;
+    border-radius: var(--radius-cover);
 }
 
 /* PRODUCTS GRID */
@@ -229,7 +234,7 @@ body {
         width: 100%;
         margin: 0;
         overflow: hidden;
-        border-radius: 14px;
+        border-radius: var(--radius-cover);
         align-self: center;
     }
 
@@ -244,7 +249,7 @@ body {
 .product-card {
     width: 100%;
     background-color: transparent;
-    border-radius: 16px;
+    border-radius: var(--radius-cover);
     padding: clamp(0.85rem, 1.25vw, 1.1rem);
     color: var(--text-color);
     display: flex;
@@ -272,8 +277,8 @@ body {
     width: 100%;
     aspect-ratio: 4 / 5;
     overflow: hidden;
-    border-radius: 12px;
-    background-color: transparent;
+    border-radius: var(--radius-cover);
+    background-color: #ffffff;
     padding: 0;
     display: flex;
     align-items: center;
@@ -288,14 +293,17 @@ body {
     object-position: center top;
     display: block;
     user-select: none;
+    border-radius: var(--radius-cover);
 }
 
-/* Режим за снимки на размери, грижа и каталог (без изрязване) */
-.product-img[data-fit="contain"] {
+/* Режим за снимки на размери, грижа, каталог и цветове (без изрязване) */
+.product-img[data-fit="contain"],
+.product-img[src*="/model/"] {
     object-fit: contain;
     object-position: center;
     background-color: #ffffff;
-    padding: 6px;
+    padding: 8px;
+    border-radius: var(--radius-cover);
 }
 
 /* THUMBNAILS — в пълен размер (без изрязване) и по ширината на колоната */
@@ -319,7 +327,7 @@ body {
     object-fit: contain;
     object-position: center;
     background-color: #ffffff;
-    border-radius: 6px;
+    border-radius: var(--radius-cover-mobile);
     cursor: pointer;
     opacity: 0.7;
     border: 2px solid #e5e5e5;
@@ -461,7 +469,7 @@ body {
     height: 22px;
     padding: 0;
     border: 1px solid rgba(0, 0, 0, 0.25);
-    border-radius: 0;
+    border-radius: 4px;
     background-color: var(--swatch-color, #cccccc);
     cursor: pointer;
     flex-shrink: 0;
@@ -521,7 +529,7 @@ body {
 .zoom-modal-box {
     position: relative;
     background: #ffffff;
-    border-radius: 14px;
+    border-radius: var(--radius-cover);
     width: min(94vw, 960px);
     max-height: 90dvh;
     padding: 1.25rem;
@@ -551,7 +559,7 @@ body {
     width: 100%;
     height: min(74dvh, 680px);
     overflow: hidden;
-    border-radius: 10px;
+    border-radius: var(--radius-cover-mobile);
     background: #ffffff;
     display: flex;
     align-items: center;
@@ -635,13 +643,14 @@ body {
     .header-socials { margin-left: 0; gap: 0.4rem; }
     .social-icon, .social-icon img { width: 24px; height: 24px; }
     .products-section { padding: 0 0.6rem; }
-    .cover-banner { margin-bottom: 0.75rem; border-radius: 10px; }
+    .cover-banner { margin-bottom: 0.75rem; border-radius: var(--radius-cover-mobile); }
     .cover-banner-mid { margin-bottom: 0; }
 
     .cover-banner-hoodie-side {
         order: 0;
         height: auto;
         margin-bottom: 0.25rem;
+        border-radius: var(--radius-cover-mobile);
     }
 
     .cover-banner-hoodie-side .cover-img {
@@ -649,10 +658,10 @@ body {
         max-height: none;
         aspect-ratio: auto;
         object-fit: contain;
-        border-radius: 10px;
+        border-radius: var(--radius-cover-mobile);
     }
 
-    .cover-img { width: 100%; height: auto; object-fit: contain; }
+    .cover-img { width: 100%; height: auto; object-fit: contain; border-radius: var(--radius-cover-mobile); }
 
     .products-grid {
         grid-template-columns: minmax(0, 1fr);
@@ -665,7 +674,7 @@ body {
         align-items: stretch;
         gap: 0.6rem;
         padding: 0.7rem;
-        border-radius: 12px;
+        border-radius: var(--radius-cover-mobile);
         width: 100%;
     }
 
@@ -680,7 +689,13 @@ body {
     .product-image-wrapper {
         width: 100%;
         aspect-ratio: 4 / 5;
-        border-radius: 10px;
+        border-radius: var(--radius-cover-mobile);
+    }
+
+    .product-img,
+    .product-img[data-fit="contain"],
+    .product-img[src*="/model/"] {
+        border-radius: var(--radius-cover-mobile);
     }
 
     .product-thumbs {
@@ -695,7 +710,7 @@ body {
         object-fit: contain;
         object-position: center;
         background-color: #ffffff;
-        border-radius: 6px;
+        border-radius: var(--radius-cover-mobile);
         border-width: 1.5px;
         padding: 2px;
     }
