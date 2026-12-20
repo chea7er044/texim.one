@@ -405,39 +405,154 @@
         </nav>
     </footer>
 
+    <!-- ZOOM MODAL -->
+    <div class="zoom-modal" id="zoomModal" aria-hidden="true">
+        <div class="zoom-modal-box" role="dialog" aria-modal="true" aria-label="Image zoom viewer">
+            <button type="button" class="zoom-modal-close" id="zoomCloseBtn" aria-label="Close">&times;</button>
+            <div class="zoom-stage" id="zoomStage">
+                <img id="zoomModalImg" src="" alt="">
+            </div>
+            <div class="zoom-caption" id="zoomCaption"></div>
+        </div>
+    </div>
+
     <script>
-    document.querySelectorAll('.product-card').forEach(card => {
-        const mainImg = card.querySelector('.product-img');
-        const thumbs = Array.from(card.querySelectorAll('.thumb'));
-        const swatches = Array.from(card.querySelectorAll('.color-swatch'));
-        const colorLabel = card.querySelector('.selected-color-name');
+    (function () {
+        const modal = document.getElementById('zoomModal');
+        const modalImg = document.getElementById('zoomModalImg');
+        const modalCaption = document.getElementById('zoomCaption');
+        const closeBtn = document.getElementById('zoomCloseBtn');
+        const zoomStage = document.getElementById('zoomStage');
 
-        function setActiveSrc(src, activeColorName = null) {
-            if (!src || !mainImg) return;
-            mainImg.src = src;
+        let isZoomed = false;
+        const ZOOM_SCALE = 2.4;
 
-            thumbs.forEach(t => t.classList.toggle('active', t.getAttribute('src') === src));
-            swatches.forEach(s => s.classList.toggle('active', s.dataset.img === src));
+        function shouldContain(src) {
+            if (!src) return false;
+            return (
+                src.includes('/size/') ||
+                src.includes('/care/') ||
+                src.includes('/catalog/')
+            );
+        }
 
-            if (colorLabel) {
-                colorLabel.textContent = activeColorName || '';
+        function applyFitMode(imgEl, src) {
+            if (!imgEl) return;
+            if (shouldContain(src)) {
+                imgEl.setAttribute('data-fit', 'contain');
+            } else {
+                imgEl.removeAttribute('data-fit');
             }
         }
 
-        thumbs.forEach(thumb => {
-            thumb.addEventListener('click', () => {
-                const src = thumb.getAttribute('src');
-                const matchingSwatch = swatches.find(s => s.dataset.img === src);
-                setActiveSrc(src, matchingSwatch ? matchingSwatch.dataset.color : null);
-            });
+        function resetZoom() {
+            isZoomed = false;
+            zoomStage.classList.remove('is-zoomed');
+            modalImg.style.transform = 'scale(1)';
+            modalImg.style.transformOrigin = 'center center';
+        }
+
+        function openZoom(src, altText) {
+            if (!src) return;
+            resetZoom();
+            modalImg.src = src;
+            modalImg.alt = altText || '';
+            modalCaption.textContent = altText || '';
+            modal.classList.add('active');
+            modal.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeZoom() {
+            resetZoom();
+            modal.classList.remove('active');
+            modal.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+        }
+
+        closeBtn.addEventListener('click', closeZoom);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeZoom();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('active')) closeZoom();
         });
 
-        swatches.forEach(swatch => {
-            swatch.addEventListener('click', () => {
-                setActiveSrc(swatch.dataset.img, swatch.dataset.color);
-            });
+        zoomStage.addEventListener('click', (e) => {
+            if (e.target === closeBtn) return;
+            isZoomed = !isZoomed;
+            zoomStage.classList.toggle('is-zoomed', isZoomed);
+            if (!isZoomed) {
+                modalImg.style.transform = 'scale(1)';
+                modalImg.style.transformOrigin = 'center center';
+                return;
+            }
+            const rect = zoomStage.getBoundingClientRect();
+            const x = ((e.clientX - rect.left) / rect.width) * 100;
+            const y = ((e.clientY - rect.top) / rect.height) * 100;
+            modalImg.style.transformOrigin = `${x}% ${y}%`;
+            modalImg.style.transform = `scale(${ZOOM_SCALE})`;
         });
-    });
+
+        zoomStage.addEventListener('mousemove', (e) => {
+            if (!isZoomed) return;
+            const rect = zoomStage.getBoundingClientRect();
+            const x = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+            const y = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+            modalImg.style.transformOrigin = `${x}% ${y}%`;
+        });
+
+        document.querySelectorAll('.product-card').forEach((card) => {
+            const code = card.dataset.code || '';
+            const mainImg = card.querySelector('.product-img');
+            const wrapper = card.querySelector('.product-image-wrapper');
+            const thumbs = Array.from(card.querySelectorAll('.thumb'));
+            const swatches = Array.from(card.querySelectorAll('.color-swatch'));
+            const colorLabel = card.querySelector('.selected-color-name');
+
+            let currentLabel = code;
+            applyFitMode(mainImg, mainImg ? mainImg.getAttribute('src') : '');
+
+            function setActiveSrc(src, activeColorName = null, labelText = null) {
+                if (!src || !mainImg) return;
+                mainImg.src = src;
+                applyFitMode(mainImg, src);
+
+                thumbs.forEach((t) => t.classList.toggle('active', t.getAttribute('src') === src));
+                swatches.forEach((s) => s.classList.toggle('active', s.dataset.img === src));
+
+                if (colorLabel) {
+                    colorLabel.textContent = activeColorName || '';
+                }
+                currentLabel = labelText || (activeColorName ? `${code} — ${activeColorName}` : code);
+            }
+
+            thumbs.forEach((thumb) => {
+                thumb.addEventListener('click', () => {
+                    const src = thumb.getAttribute('src');
+                    const matchingSwatch = swatches.find((s) => s.dataset.img === src);
+                    let label = code;
+                    if (src.includes('/size/')) label = `${code} — Size Guide`;
+                    else if (src.includes('/care/')) label = `${code} — Care Instructions`;
+                    else if (matchingSwatch) label = `${code} — ${matchingSwatch.dataset.color}`;
+                    setActiveSrc(src, matchingSwatch ? matchingSwatch.dataset.color : null, label);
+                });
+            });
+
+            swatches.forEach((swatch) => {
+                swatch.addEventListener('click', () => {
+                    const colorName = swatch.dataset.color;
+                    setActiveSrc(swatch.dataset.img, colorName, `${code} — ${colorName}`);
+                });
+            });
+
+            if (wrapper && mainImg) {
+                wrapper.addEventListener('click', () => {
+                    openZoom(mainImg.currentSrc || mainImg.getAttribute('src'), currentLabel);
+                });
+            }
+        });
+    })();
     </script>
 </body>
 </html>
