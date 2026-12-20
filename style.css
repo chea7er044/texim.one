@@ -840,3 +840,21 @@ body {
 @media (max-width: 420px) {
     .product-thumbs .thumb { width: 50px; height: 38px; }
 }
+
+/* Гарантирано заобляне на главните продуктови снимки (десктоп + мобилно) */
+.product-card .product-media-col .product-image-wrapper,
+.product-card .product-media-col .product-image-wrapper > .product-img {
+    border-radius: var(--radius-cover) !important;
+    overflow: hidden;
+    clip-path: inset(0 round var(--radius-cover));
+    -webkit-clip-path: inset(0 round var(--radius-cover));
+}
+
+@media (max-width: 900px) {
+    .product-card .product-media-col .product-image-wrapper,
+    .product-card .product-media-col .product-image-wrapper > .product-img {
+        border-radius: var(--radius-cover-mobile) !important;
+        clip-path: inset(0 round var(--radius-cover-mobile));
+        -webkit-clip-path: inset(0 round var(--radius-cover-mobile));
+    }
+}
