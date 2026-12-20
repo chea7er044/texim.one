@@ -277,9 +277,9 @@ body {
 
     /* Пълна ширина на лявата колона за снимките и строго изравняване с миниатюрите */
     .product-media-col {
-        flex: 0 0 clamp(270px, 26vw, 365px);
-        width: clamp(270px, 26vw, 365px);
-        max-width: clamp(270px, 26vw, 365px);
+        flex: 0 0 clamp(290px, 28vw, 390px);
+        width: clamp(290px, 28vw, 390px);
+        max-width: clamp(290px, 28vw, 390px);
         display: flex;
         flex-direction: column;
         align-items: stretch;
