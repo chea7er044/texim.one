@@ -286,8 +286,6 @@ body {
     justify-content: center;
     cursor: zoom-in;
     isolation: isolate;
-    transform: translateZ(0);
-    -webkit-mask-image: -webkit-radial-gradient(white, black);
 }
 
 .product-image-wrapper > .product-img,
@@ -298,9 +296,7 @@ body {
     object-position: center top;
     display: block;
     user-select: none;
-    border-radius: var(--radius-cover);
-    clip-path: inset(0 round var(--radius-cover));
-    -webkit-clip-path: inset(0 round var(--radius-cover));
+    border-radius: inherit;
 }
 
 /* Режим за снимки на размери, грижа, каталог и цветове (без изрязване) */
@@ -310,9 +306,7 @@ body {
     object-position: center;
     background-color: #ffffff;
     padding: 8px;
-    border-radius: var(--radius-cover);
-    clip-path: inset(0 round var(--radius-cover));
-    -webkit-clip-path: inset(0 round var(--radius-cover));
+    border-radius: inherit;
 }
 
 /* THUMBNAILS — в пълен размер (без изрязване) и по ширината на колоната */
@@ -620,10 +614,12 @@ body {
     align-items: center;
     justify-content: center;
     cursor: zoom-in;
+    touch-action: pan-y;
 }
 
 .zoom-stage.is-zoomed {
     cursor: zoom-out;
+    touch-action: none;
 }
 
 .zoom-stage img {
@@ -774,17 +770,13 @@ body {
         width: 100%;
         aspect-ratio: 4 / 5;
         border-radius: var(--radius-cover-mobile);
-        clip-path: inset(0 round var(--radius-cover-mobile));
-        -webkit-clip-path: inset(0 round var(--radius-cover-mobile));
     }
 
     .product-image-wrapper > .product-img,
     .product-img,
     .product-img[data-fit="contain"],
     .product-img[src*="/model/"] {
-        border-radius: var(--radius-cover-mobile);
-        clip-path: inset(0 round var(--radius-cover-mobile));
-        -webkit-clip-path: inset(0 round var(--radius-cover-mobile));
+        border-radius: inherit;
     }
 
     .product-thumbs {
