@@ -203,16 +203,41 @@ body {
     align-items: center;
 }
 
-/* На десктоп корица 3 стои вдясно от N9307 на последния ред */
+/* На десктоп: Ред 1 = N7200 | N7610, Ред 2 = Cover2, Ред 3 = N9007 | N9087, Ред 4 = N9307 | Cover3 */
 @media (min-width: 901px) {
-    .product-card[data-code="N9307"] {
+    .product-card[data-code="N7200"] {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .product-card[data-code="N7610"] {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .cover-banner-mid {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+
+    .product-card[data-code="N9007"] {
         grid-column: 1;
         grid-row: 3;
     }
 
-    .cover-banner-hoodie-side {
+    .product-card[data-code="N9087"] {
         grid-column: 2;
         grid-row: 3;
+    }
+
+    .product-card[data-code="N9307"] {
+        grid-column: 1;
+        grid-row: 4;
+    }
+
+    .cover-banner-hoodie-side {
+        grid-column: 2;
+        grid-row: 4;
     }
 }
 
@@ -682,7 +707,6 @@ body {
     }
 
     .cover-banner-hoodie-side {
-        grid-column: 1 / -1;
         order: 0;
         height: auto;
         margin-bottom: 0.25rem;
