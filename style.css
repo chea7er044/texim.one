@@ -206,7 +206,7 @@ body {
 /* На десктоп: Ред 1 = N7200 | N7610, Ред 2 = Cover2, Ред 3 = N9007 | N9087, Ред 4 = N9307 | Cover3 */
 @media (min-width: 901px) {
     .cover-banner {
-        max-width: min(100%, 1280px);
+        max-width: min(100%, 1330px);
         margin: 0 auto 0.75rem auto;
     }
 
@@ -219,13 +219,13 @@ body {
     .cover-banner-hoodie-side {
         grid-column: 2;
         grid-row: 4;
-        max-width: 670px;
+        max-width: 695px;
         margin: 0 auto;
     }
 
     .cover-banner-hoodie-side .cover-img {
         height: auto;
-        max-height: 385px;
+        max-height: 398px;
         aspect-ratio: 2828 / 828;
     }
 
