@@ -21,6 +21,9 @@
     --border-color: #000000;
     --socials-gap: 0.5rem;
     --header-text-size: clamp(0.78rem, 1.05vw, 1rem);
+    --cover-desktop-width: 1340px;
+    --cover-aspect: 2828 / 828;
+    --cover-desktop-height: calc(var(--cover-desktop-width) / (var(--cover-aspect)));
 }
 
 body {
@@ -205,8 +208,10 @@ body {
 
 /* На десктоп: Ред 1 = N7200 | N7610, Ред 2 = Cover2, Ред 3 = N9007 | N9087, Ред 4 = N9307 | Cover3 */
 @media (min-width: 901px) {
-    .cover-banner {
-        max-width: min(100%, 1330px);
+    .cover-banner,
+    .cover-banner-mid {
+        width: min(100%, var(--cover-desktop-width));
+        max-width: min(100%, var(--cover-desktop-width));
         margin: 0 auto 0.75rem auto;
     }
 
@@ -219,14 +224,21 @@ body {
     .cover-banner-hoodie-side {
         grid-column: 2;
         grid-row: 4;
-        max-width: 695px;
+        width: auto;
+        max-width: 100%;
+        height: var(--cover-desktop-height);
         margin: 0 auto;
+        overflow: hidden;
+        border-radius: 14px;
     }
 
     .cover-banner-hoodie-side .cover-img {
-        height: auto;
-        max-height: 398px;
-        aspect-ratio: 2828 / 828;
+        width: auto;
+        max-width: none;
+        height: 100%;
+        max-height: none;
+        aspect-ratio: auto;
+        object-fit: contain;
     }
 
     .product-card[data-code="N7200"] {
