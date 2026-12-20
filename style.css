@@ -163,24 +163,6 @@ body {
     margin-bottom: 0;
 }
 
-/* КОРИЦА 3 ДО ХУДИТО (ВТОРА КОЛОНА НА ПОСЛЕДНИЯ РЕД) */
-.cover-banner-hoodie-side {
-    grid-column: auto;
-    width: 100%;
-    height: 100%;
-    margin-bottom: 0;
-    display: flex;
-    align-items: center;
-}
-
-.cover-banner-hoodie-side .cover-img {
-    width: 100%;
-    height: 100%;
-    aspect-ratio: auto;
-    object-fit: cover;
-    border-radius: 14px;
-}
-
 .cover-img {
     width: 100%;
     height: auto;
@@ -663,19 +645,6 @@ body {
 
     .cover-banner-mid {
         margin-bottom: 0;
-    }
-
-    .cover-banner-hoodie-side {
-        order: -1;
-        height: auto;
-        margin-bottom: 0.25rem;
-    }
-
-    .cover-banner-hoodie-side .cover-img {
-        height: auto;
-        aspect-ratio: 2828 / 828;
-        object-fit: contain;
-        border-radius: 10px;
     }
 
     .cover-img {
