@@ -226,19 +226,20 @@ body {
         grid-row: 4;
         width: 100%;
         max-width: 100%;
-        height: var(--cover-desktop-height);
+        height: auto;
         margin: 0;
         overflow: hidden;
         border-radius: 14px;
+        align-self: center;
     }
 
     .cover-banner-hoodie-side .cover-img {
         width: 100%;
         max-width: 100%;
-        height: 100%;
+        height: auto;
         max-height: none;
         aspect-ratio: auto;
-        object-fit: cover;
+        object-fit: contain;
         object-position: center;
     }
 
