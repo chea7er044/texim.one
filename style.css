@@ -211,6 +211,7 @@ body {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         max-width: 100%;
         margin: 0;
+        align-items: start;
     }
 
     /* Първата и втората корица се подравняват от левия край на логото до десния край на иконите */
@@ -274,7 +275,7 @@ body {
         grid-row: 4;
     }
 
-    /* Пълна ширина на лявата колона за снимките и изравняване с миниатюрите */
+    /* Пълна ширина на лявата колона за снимките и строго изравняване с миниатюрите */
     .product-media-col {
         flex: 0 0 clamp(270px, 26vw, 365px);
         width: clamp(270px, 26vw, 365px);
@@ -288,6 +289,7 @@ body {
 
     .product-image-wrapper {
         width: 100%;
+        max-width: 100%;
         height: auto;
         aspect-ratio: 4 / 5;
         overflow: hidden;
@@ -314,7 +316,10 @@ body {
     .product-thumbs {
         width: 100%;
         max-width: 100%;
+        padding: 2px 0;
+        margin: 0;
         justify-content: flex-start;
+        box-sizing: border-box;
     }
 }
 
@@ -329,7 +334,7 @@ body {
     flex-direction: row;
     flex-wrap: nowrap;
     justify-content: center;
-    align-items: center;
+    align-items: flex-start;
     gap: clamp(0.9rem, 1.4vw, 1.35rem);
     transition: transform 0.2s ease;
     min-width: 0;
@@ -346,7 +351,7 @@ body {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    align-items: center;
+    align-items: stretch;
     gap: 0.55rem;
     min-width: 0;
 }
