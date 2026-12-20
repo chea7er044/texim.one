@@ -101,7 +101,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Затваряне с ESC и навигация със стрелки от клавиатурата
+    // Затваряне с ESC и навигация със стрелки
     document.addEventListener('keydown', (e) => {
         const modal = document.getElementById('teximZoomViewerModal');
         if (!modal || !modal.classList.contains('active')) return;
@@ -121,7 +121,7 @@ let viewerIndex = 0;
 let viewerSourceCard = null;
 
 function getCardGallery(card, fallbackSrc) {
-    if (!card) return [{ src: fallbackSrc, label: '' }];
+    if (!card) return [{ src: fallbackSrc, colorName: '', label: '' }];
     const code = card.dataset.code || '';
     const thumbs = Array.from(card.querySelectorAll('.product-thumbs .thumb'));
     const swatches = Array.from(card.querySelectorAll('.color-swatch'));
@@ -130,8 +130,8 @@ function getCardGallery(card, fallbackSrc) {
         const src = thumb.getAttribute('src');
         const matchingSwatch = swatches.find(s => s.getAttribute('data-img') === src);
         let label = code;
-        if (src.includes('/size/')) label = `${code} — Size Guide`;
-        else if (src.includes('/care/')) label = `${code} — Care Instructions`;
+        if (src && src.includes('/size/')) label = `${code} — Size Guide`;
+        else if (src && src.includes('/care/')) label = `${code} — Care Instructions`;
         else if (matchingSwatch) label = `${code} — ${matchingSwatch.getAttribute('data-color')}`;
         return {
             src,
@@ -140,10 +140,7 @@ function getCardGallery(card, fallbackSrc) {
         };
     }).filter(item => item.src);
 
-    if (items.length === 0 && fallbackSrc) {
-        return [{ src: fallbackSrc, colorName: '', label: code }];
-    }
-    return items;
+    return items.length ? items : [{ src: fallbackSrc, colorName: '', label: code }];
 }
 
 function syncCardWithSrc(card, src, colorName = '') {
@@ -155,12 +152,12 @@ function syncCardWithSrc(card, src, colorName = '') {
         mainImg.setAttribute('src', src);
     }
 
-    const thumbs = Array.from(card.querySelectorAll('.product-thumbs .thumb'));
-    thumbs.forEach(t => t.classList.toggle('active', t.getAttribute('src') === src));
+    card.querySelectorAll('.product-thumbs .thumb').forEach(t => {
+        t.classList.toggle('active', t.getAttribute('src') === src);
+    });
 
-    const swatches = Array.from(card.querySelectorAll('.color-swatch'));
     let matchedSwatch = null;
-    swatches.forEach((s) => {
+    card.querySelectorAll('.color-swatch').forEach(s => {
         const isMatch = s.getAttribute('data-img') === src;
         s.classList.toggle('active', isMatch);
         if (isMatch) matchedSwatch = s;
@@ -168,9 +165,7 @@ function syncCardWithSrc(card, src, colorName = '') {
 
     const colorNameEl = card.querySelector('.selected-color-name');
     if (colorNameEl) {
-        colorNameEl.textContent = matchedSwatch
-            ? (matchedSwatch.getAttribute('data-color') || '')
-            : (colorName || '');
+        colorNameEl.textContent = matchedSwatch ? (matchedSwatch.getAttribute('data-color') || '') : (colorName || '');
     }
 }
 
@@ -203,7 +198,7 @@ function showViewerSlide(index) {
     const img = modal.querySelector('#teximZoomImg');
     const caption = modal.querySelector('#teximZoomCaption');
 
-    if (container) container.classList.remove('zoomed');
+    if (container) container.classList.remove('zoomed', 'is-zoomed');
     if (img) {
         img.removeAttribute('loading');
         img.style.transform = '';
@@ -217,8 +212,9 @@ function showViewerSlide(index) {
             : `${viewerIndex + 1} / ${viewerGallery.length}`;
     }
 
-    const thumbs = modal.querySelectorAll('#teximZoomThumbs .zoom-thumb');
-    thumbs.forEach((t, i) => t.classList.toggle('active', i === viewerIndex));
+    modal.querySelectorAll('#teximZoomThumbs .zoom-thumb').forEach((t, i) => {
+        t.classList.toggle('active', i === viewerIndex);
+    });
 
     if (viewerSourceCard) {
         syncCardWithSrc(viewerSourceCard, item.src, item.colorName);
@@ -228,6 +224,61 @@ function showViewerSlide(index) {
 function stepViewerSlide(direction) {
     if (!viewerGallery.length) return;
     showViewerSlide(viewerIndex + direction);
+}
+
+function attachSwipeHandlers(modalContent, viewerContainer) {
+    if (!modalContent || modalContent.dataset.swipeAttached === '1') return;
+    modalContent.dataset.swipeAttached = '1';
+
+    let startX = 0;
+    let startY = 0;
+    let activePointerId = null;
+    const THRESHOLD = 38;
+
+    const isZoomed = () => viewerContainer && viewerContainer.classList.contains('zoomed');
+
+    const onStart = (x, y, pointerId = null) => {
+        if (isZoomed()) return;
+        startX = x;
+        startY = y;
+        activePointerId = pointerId;
+    };
+
+    const onEnd = (x, y, pointerId = null) => {
+        if (isZoomed()) return;
+        if (pointerId !== null && activePointerId !== pointerId) return;
+        activePointerId = null;
+
+        const dx = x - startX;
+        const dy = y - startY;
+
+        if (Math.abs(dx) >= THRESHOLD && Math.abs(dx) > Math.abs(dy) * 1.15) {
+            stepViewerSlide(dx < 0 ? 1 : -1);
+        }
+    };
+
+    modalContent.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'mouse') return;
+        if (e.target.closest('.zoom-nav-btn, .modal-close-btn, .zoom-thumbs')) return;
+        onStart(e.clientX, e.clientY, e.pointerId);
+    }, { passive: true });
+
+    modalContent.addEventListener('pointerup', (e) => {
+        if (e.pointerType === 'mouse') return;
+        onEnd(e.clientX, e.clientY, e.pointerId);
+    }, { passive: true });
+
+    modalContent.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) return;
+        if (e.target.closest('.zoom-nav-btn, .modal-close-btn, .zoom-thumbs')) return;
+        onStart(e.touches[0].clientX, e.touches[0].clientY, null);
+    }, { passive: true });
+
+    modalContent.addEventListener('touchend', (e) => {
+        if (e.changedTouches.length !== 1) return;
+        if (e.target.closest('.zoom-nav-btn, .modal-close-btn, .zoom-thumbs')) return;
+        onEnd(e.changedTouches[0].clientX, e.changedTouches[0].clientY, null);
+    }, { passive: true });
 }
 
 function openImageViewer(imageSrcOrGallery, startIndex = 0, sourceCard = null) {
@@ -254,24 +305,14 @@ function openImageViewer(imageSrcOrGallery, startIndex = 0, sourceCard = null) {
         `;
         document.body.appendChild(viewerModal);
 
+        const modalContent = viewerModal.querySelector('.modal-content');
         const prevBtn = viewerModal.querySelector('.zoom-nav-prev');
         const nextBtn = viewerModal.querySelector('.zoom-nav-next');
         const viewerContainer = viewerModal.querySelector('#teximZoomContainer');
         const viewerImage = viewerModal.querySelector('#teximZoomImg');
 
-        if (prevBtn) {
-            prevBtn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                stepViewerSlide(-1);
-            });
-        }
-
-        if (nextBtn) {
-            nextBtn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                stepViewerSlide(1);
-            });
-        }
+        if (prevBtn) prevBtn.addEventListener('click', (e) => { e.stopPropagation(); stepViewerSlide(-1); });
+        if (nextBtn) nextBtn.addEventListener('click', (e) => { e.stopPropagation(); stepViewerSlide(1); });
 
         if (viewerContainer && viewerImage) {
             viewerContainer.addEventListener('click', (e) => {
@@ -291,41 +332,9 @@ function openImageViewer(imageSrcOrGallery, startIndex = 0, sourceCard = null) {
                     updateImageOrigin(e, viewerContainer, viewerImage);
                 }
             });
-
-            // Плъзгане с пръст (swipe) наляво/надясно на мобилна версия
-            let touchStartX = 0;
-            let touchStartY = 0;
-            let touchTracking = false;
-            const SWIPE_THRESHOLD = 42;
-
-            viewerContainer.addEventListener('touchstart', (e) => {
-                if (e.touches.length !== 1 || viewerContainer.classList.contains('zoomed')) return;
-                touchStartX = e.touches[0].clientX;
-                touchStartY = e.touches[0].clientY;
-                touchTracking = true;
-            }, { passive: true });
-
-            viewerContainer.addEventListener('touchmove', (e) => {
-                if (!touchTracking || e.touches.length !== 1) return;
-                const dx = e.touches[0].clientX - touchStartX;
-                const dy = e.touches[0].clientY - touchStartY;
-                if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 12 && e.cancelable) {
-                    e.preventDefault();
-                }
-            }, { passive: false });
-
-            viewerContainer.addEventListener('touchend', (e) => {
-                if (!touchTracking || e.changedTouches.length !== 1) return;
-                touchTracking = false;
-
-                const dx = e.changedTouches[0].clientX - touchStartX;
-                const dy = e.changedTouches[0].clientY - touchStartY;
-
-                if (Math.abs(dx) >= SWIPE_THRESHOLD && Math.abs(dx) > Math.abs(dy) * 1.2) {
-                    stepViewerSlide(dx < 0 ? 1 : -1);
-                }
-            }, { passive: true });
         }
+
+        attachSwipeHandlers(modalContent, viewerContainer);
     }
 
     viewerSourceCard = sourceCard || null;
@@ -358,10 +367,7 @@ function closeImageViewer() {
     if (viewerModal) {
         const activeContainer = viewerModal.querySelector('#teximZoomContainer');
         const activeViewerImg = viewerModal.querySelector('#teximZoomImg');
-        if (activeContainer) {
-            activeContainer.classList.remove('zoomed');
-            activeContainer.classList.remove('is-zoomed');
-        }
+        if (activeContainer) activeContainer.classList.remove('zoomed', 'is-zoomed');
         if (activeViewerImg) {
             activeViewerImg.style.transform = '';
             activeViewerImg.style.transformOrigin = 'center center';
