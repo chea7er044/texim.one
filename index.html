@@ -14,7 +14,7 @@
 
     <!-- Favicon & Styles -->
     <link rel="icon" type="image/webp" href="file/logo/TEXIM%20ONE%20vertical.webp">
-    <link rel="stylesheet" href="style.css?v=62.0">
+    <link rel="stylesheet" href="style.css?v=63.0">
 </head>
 <body>
 
@@ -392,7 +392,7 @@
         </section>
     </main>
 
-<!-- FOOTER -->
+    <!-- FOOTER -->
     <footer class="footer">
         <nav class="footer-legal" aria-label="Legal links">
             <a href="page/privacy-policy.html" class="legal-link">PRIVACY POLICY</a>
@@ -418,199 +418,6 @@
         </div>
     </div>
 
-    <script>
-    (function () {
-        const modal = document.getElementById('zoomModal');
-        const modalImg = document.getElementById('zoomModalImg');
-        const modalCaption = document.getElementById('zoomCaption');
-        const closeBtn = document.getElementById('zoomCloseBtn');
-        const prevBtn = document.getElementById('zoomPrevBtn');
-        const nextBtn = document.getElementById('zoomNextBtn');
-        const zoomThumbs = document.getElementById('zoomThumbs');
-        const zoomStage = document.getElementById('zoomStage');
-
-        let isZoomed = false;
-        let currentGallery = [];
-        let currentIndex = 0;
-        let activeCardApi = null;
-        const ZOOM_SCALE = 2.4;
-
-        function shouldContain(src) {
-            if (!src) return false;
-            return (
-                src.includes('/size/') ||
-                src.includes('/care/') ||
-                src.includes('/catalog/') ||
-                src.includes('/model/')
-            );
-        }
-
-        function applyFitMode(imgEl, src) {
-            if (!imgEl) return;
-            if (shouldContain(src)) {
-                imgEl.setAttribute('data-fit', 'contain');
-            } else {
-                imgEl.removeAttribute('data-fit');
-            }
-        }
-
-        function resetZoom() {
-            isZoomed = false;
-            zoomStage.classList.remove('is-zoomed');
-            modalImg.style.transform = 'scale(1)';
-            modalImg.style.transformOrigin = 'center center';
-        }
-
-        function renderZoomThumbs() {
-            zoomThumbs.innerHTML = '';
-            currentGallery.forEach((item, idx) => {
-                const t = document.createElement('img');
-                t.src = item.src;
-                t.alt = item.label;
-                t.className = 'zoom-thumb' + (idx === currentIndex ? ' active' : '');
-                t.addEventListener('click', () => showGalleryIndex(idx));
-                zoomThumbs.appendChild(t);
-            });
-        }
-
-        function showGalleryIndex(index) {
-            if (!currentGallery.length) return;
-            currentIndex = (index + currentGallery.length) % currentGallery.length;
-            const item = currentGallery[currentIndex];
-
-            resetZoom();
-            modalImg.src = item.src;
-            modalImg.alt = item.label;
-            modalCaption.textContent = `${item.label} (${currentIndex + 1} / ${currentGallery.length})`;
-
-            if (activeCardApi) {
-                activeCardApi.setActiveSrc(item.src, item.colorName);
-            }
-
-            Array.from(zoomThumbs.children).forEach((el, idx) => {
-                el.classList.toggle('active', idx === currentIndex);
-            });
-        }
-
-        function openZoom(gallery, startIndex, cardApi) {
-            if (!gallery || !gallery.length) return;
-            currentGallery = gallery;
-            activeCardApi = cardApi || null;
-            currentIndex = Math.max(0, Math.min(startIndex, gallery.length - 1));
-
-            renderZoomThumbs();
-            showGalleryIndex(currentIndex);
-
-            modal.classList.add('active');
-            modal.setAttribute('aria-hidden', 'false');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeZoom() {
-            resetZoom();
-            modal.classList.remove('active');
-            modal.setAttribute('aria-hidden', 'true');
-            document.body.style.overflow = '';
-            activeCardApi = null;
-        }
-
-        closeBtn.addEventListener('click', closeZoom);
-        prevBtn.addEventListener('click', (e) => { e.stopPropagation(); showGalleryIndex(currentIndex - 1); });
-        nextBtn.addEventListener('click', (e) => { e.stopPropagation(); showGalleryIndex(currentIndex + 1); });
-
-        modal.addEventListener('click', (e) => {
-            if (e.target === modal) closeZoom();
-        });
-
-        document.addEventListener('keydown', (e) => {
-            if (!modal.classList.contains('active')) return;
-            if (e.key === 'Escape') closeZoom();
-            else if (e.key === 'ArrowLeft') showGalleryIndex(currentIndex - 1);
-            else if (e.key === 'ArrowRight') showGalleryIndex(currentIndex + 1);
-        });
-
-        zoomStage.addEventListener('click', (e) => {
-            if (e.target === closeBtn) return;
-            isZoomed = !isZoomed;
-            zoomStage.classList.toggle('is-zoomed', isZoomed);
-            if (!isZoomed) {
-                modalImg.style.transform = 'scale(1)';
-                modalImg.style.transformOrigin = 'center center';
-                return;
-            }
-            const rect = zoomStage.getBoundingClientRect();
-            const x = ((e.clientX - rect.left) / rect.width) * 100;
-            const y = ((e.clientY - rect.top) / rect.height) * 100;
-            modalImg.style.transformOrigin = `${x}% ${y}%`;
-            modalImg.style.transform = `scale(${ZOOM_SCALE})`;
-        });
-
-        zoomStage.addEventListener('mousemove', (e) => {
-            if (!isZoomed) return;
-            const rect = zoomStage.getBoundingClientRect();
-            const x = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
-            const y = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
-            modalImg.style.transformOrigin = `${x}% ${y}%`;
-        });
-
-        document.querySelectorAll('.product-card').forEach((card) => {
-            const code = card.dataset.code || '';
-            const mainImg = card.querySelector('.product-img');
-            const wrapper = card.querySelector('.product-image-wrapper');
-            const thumbs = Array.from(card.querySelectorAll('.thumb'));
-            const swatches = Array.from(card.querySelectorAll('.color-swatch'));
-            const colorLabel = card.querySelector('.selected-color-name');
-
-            const gallery = thumbs.map((thumb) => {
-                const src = thumb.getAttribute('src');
-                const matchingSwatch = swatches.find((s) => s.dataset.img === src);
-                let label = code;
-                if (src.includes('/size/')) label = `${code} — Size Guide`;
-                else if (src.includes('/care/')) label = `${code} — Care Instructions`;
-                else if (matchingSwatch) label = `${code} — ${matchingSwatch.dataset.color}`;
-                return {
-                    src,
-                    colorName: matchingSwatch ? matchingSwatch.dataset.color : null,
-                    label
-                };
-            });
-
-            applyFitMode(mainImg, mainImg ? mainImg.getAttribute('src') : '');
-
-            const api = {
-                setActiveSrc(src, activeColorName = null) {
-                    if (!src || !mainImg) return;
-                    mainImg.src = src;
-                    applyFitMode(mainImg, src);
-                    thumbs.forEach((t) => t.classList.toggle('active', t.getAttribute('src') === src));
-                    swatches.forEach((s) => s.classList.toggle('active', s.dataset.img === src));
-                    if (colorLabel) colorLabel.textContent = activeColorName || '';
-                }
-            };
-
-            thumbs.forEach((thumb) => {
-                thumb.addEventListener('click', () => {
-                    const src = thumb.getAttribute('src');
-                    const matchingSwatch = swatches.find((s) => s.dataset.img === src);
-                    api.setActiveSrc(src, matchingSwatch ? matchingSwatch.dataset.color : null);
-                });
-            });
-
-            swatches.forEach((swatch) => {
-                swatch.addEventListener('click', () => {
-                    api.setActiveSrc(swatch.dataset.img, swatch.dataset.color);
-                });
-            });
-
-            if (wrapper && mainImg) {
-                wrapper.addEventListener('click', () => {
-                    const currentSrc = mainImg.getAttribute('src');
-                    const idx = Math.max(0, gallery.findIndex((g) => g.src === currentSrc));
-                    openZoom(gallery, idx, api);
-                });
-            }
-        });
-    })();
-    </script>
+    <script src="script.js?v=63.0"></script>
 </body>
 </html>
