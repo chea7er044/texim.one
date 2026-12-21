@@ -20,8 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     colorNameEl.textContent = colorLabel;
                 }
 
-                mainImg.src = targetSrc;
-                mainImg.setAttribute('src', targetSrc);
+                applyCardImage(mainImg, targetSrc);
 
                 const thumbs = Array.from(card.querySelectorAll('.product-thumbs .thumb'));
                 if (thumbs.length > 0) {
@@ -53,8 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (card && mainImg && newSrc) {
                 card.querySelectorAll('.product-thumbs .thumb').forEach(t => t.classList.remove('active'));
                 clickedThumb.classList.add('active');
-                mainImg.src = newSrc;
-                mainImg.setAttribute('src', newSrc);
+                applyCardImage(mainImg, newSrc);
 
                 const swatches = Array.from(card.querySelectorAll('.color-swatch'));
                 const colorNameEl = card.querySelector('.selected-color-name');
@@ -115,6 +113,22 @@ let viewerGallery = [];
 let viewerIndex = 0;
 let viewerSourceCard = null;
 
+function shouldContainImage(src) {
+    if (!src) return false;
+    return /\/(model|size|care)\//i.test(src);
+}
+
+function applyCardImage(mainImg, src) {
+    if (!mainImg || !src) return;
+    mainImg.src = src;
+    mainImg.setAttribute('src', src);
+    if (shouldContainImage(src)) {
+        mainImg.setAttribute('data-fit', 'contain');
+    } else {
+        mainImg.removeAttribute('data-fit');
+    }
+}
+
 function getCardGallery(card, fallbackSrc) {
     if (!card) return [{ src: fallbackSrc, colorName: '', label: '' }];
     const code = card.dataset.code || '';
@@ -142,8 +156,7 @@ function syncCardWithSrc(card, src, colorName = '') {
     if (!card || !src) return;
     const mainImg = card.querySelector('.product-img');
     if (mainImg) {
-        mainImg.src = src;
-        mainImg.setAttribute('src', src);
+        applyCardImage(mainImg, src);
     }
 
     card.querySelectorAll('.product-thumbs .thumb').forEach(t => {
@@ -311,7 +324,18 @@ function openImageViewer(imageSrcOrGallery, startIndex = 0, sourceCard = null) {
         `;
         document.body.appendChild(viewerModal);
 
+        // Затваряне при клик извън бялата кутия (десктоп и мобилно)
+        viewerModal.addEventListener('click', (e) => {
+            if (e.target === viewerModal || e.target.classList.contains('modal-overlay')) {
+                closeImageViewer();
+            }
+        });
+
         const modalContent = viewerModal.querySelector('.modal-content');
+        if (modalContent) {
+            modalContent.addEventListener('click', (e) => e.stopPropagation());
+        }
+
         const prevBtn = viewerModal.querySelector('.zoom-nav-prev');
         const nextBtn = viewerModal.querySelector('.zoom-nav-next');
         const viewerContainer = viewerModal.querySelector('#teximZoomContainer');
@@ -322,19 +346,18 @@ function openImageViewer(imageSrcOrGallery, startIndex = 0, sourceCard = null) {
 
         if (viewerContainer && viewerImage) {
             viewerContainer.addEventListener('click', (e) => {
-                if (window.innerWidth > 768) {
-                    const isZoomed = viewerContainer.classList.toggle('zoomed');
-                    viewerContainer.classList.toggle('is-zoomed', isZoomed);
-                    if (isZoomed) {
-                        updateImageOrigin(e, viewerContainer, viewerImage);
-                    } else {
-                        viewerImage.style.transformOrigin = 'center center';
-                    }
+                e.stopPropagation();
+                const isZoomed = viewerContainer.classList.toggle('zoomed');
+                viewerContainer.classList.toggle('is-zoomed', isZoomed);
+                if (isZoomed) {
+                    updateImageOrigin(e, viewerContainer, viewerImage);
+                } else {
+                    viewerImage.style.transformOrigin = 'center center';
                 }
             });
 
             viewerContainer.addEventListener('mousemove', (e) => {
-                if (window.innerWidth > 768 && viewerContainer.classList.contains('zoomed')) {
+                if (viewerContainer.classList.contains('zoomed')) {
                     updateImageOrigin(e, viewerContainer, viewerImage);
                 }
             });
@@ -363,8 +386,11 @@ function updateImageOrigin(e, container, img) {
     if (!container || !img) return;
     const rect = container.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
-    const x = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
-    const y = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+    const clientX = e.touches && e.touches[0] ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches && e.touches[0] ? e.touches[0].clientY : e.clientY;
+    if (typeof clientX !== 'number' || typeof clientY !== 'number') return;
+    const x = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100));
+    const y = Math.max(0, Math.min(100, ((clientY - rect.top) / rect.height) * 100));
     img.style.transformOrigin = `${x}% ${y}%`;
 }
 
