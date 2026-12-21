@@ -178,6 +178,7 @@ function renderViewerThumbs(modal) {
         const thumb = document.createElement('img');
         thumb.src = item.src;
         thumb.alt = item.label || `Thumb ${idx + 1}`;
+        thumb.draggable = false;
         thumb.className = 'zoom-thumb' + (idx === viewerIndex ? ' active' : '');
         thumb.addEventListener('click', (e) => {
             e.stopPropagation();
@@ -201,6 +202,7 @@ function showViewerSlide(index) {
     if (container) container.classList.remove('zoomed', 'is-zoomed');
     if (img) {
         img.removeAttribute('loading');
+        img.draggable = false;
         img.style.transform = '';
         img.style.transformOrigin = 'center center';
         img.src = item.src;
@@ -212,9 +214,20 @@ function showViewerSlide(index) {
             : `${viewerIndex + 1} / ${viewerGallery.length}`;
     }
 
-    modal.querySelectorAll('#teximZoomThumbs .zoom-thumb').forEach((t, i) => {
-        t.classList.toggle('active', i === viewerIndex);
+    const thumbsWrap = modal.querySelector('#teximZoomThumbs');
+    const thumbs = modal.querySelectorAll('#teximZoomThumbs .zoom-thumb');
+    let activeThumb = null;
+    thumbs.forEach((t, i) => {
+        const isActive = i === viewerIndex;
+        t.classList.toggle('active', isActive);
+        if (isActive) activeThumb = t;
     });
+
+    // Центрираме активната миниатюра хоризонтално без да местим страницата вертикално
+    if (thumbsWrap && activeThumb) {
+        const targetLeft = activeThumb.offsetLeft - (thumbsWrap.clientWidth / 2) + (activeThumb.offsetWidth / 2);
+        thumbsWrap.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+    }
 
     if (viewerSourceCard) {
         syncCardWithSrc(viewerSourceCard, item.src, item.colorName);
@@ -232,52 +245,53 @@ function attachSwipeHandlers(modalContent, viewerContainer) {
 
     let startX = 0;
     let startY = 0;
-    let activePointerId = null;
-    const THRESHOLD = 38;
+    let tracking = false;
+    const THRESHOLD = 40;
 
     const isZoomed = () => viewerContainer && viewerContainer.classList.contains('zoomed');
 
-    const onStart = (x, y, pointerId = null) => {
+    const handleStart = (x, y, target) => {
         if (isZoomed()) return;
+        if (target && target.closest('.zoom-nav-btn, .modal-close-btn, .zoom-thumbs')) return;
         startX = x;
         startY = y;
-        activePointerId = pointerId;
+        tracking = true;
     };
 
-    const onEnd = (x, y, pointerId = null) => {
+    const handleEnd = (x, y) => {
+        if (!tracking) return;
+        tracking = false;
         if (isZoomed()) return;
-        if (pointerId !== null && activePointerId !== pointerId) return;
-        activePointerId = null;
 
         const dx = x - startX;
         const dy = y - startY;
 
-        if (Math.abs(dx) >= THRESHOLD && Math.abs(dx) > Math.abs(dy) * 1.15) {
+        if (Math.abs(dx) >= THRESHOLD && Math.abs(dx) > Math.abs(dy) * 1.2) {
             stepViewerSlide(dx < 0 ? 1 : -1);
         }
     };
 
-    modalContent.addEventListener('pointerdown', (e) => {
-        if (e.pointerType === 'mouse') return;
-        if (e.target.closest('.zoom-nav-btn, .modal-close-btn, .zoom-thumbs')) return;
-        onStart(e.clientX, e.clientY, e.pointerId);
-    }, { passive: true });
-
-    modalContent.addEventListener('pointerup', (e) => {
-        if (e.pointerType === 'mouse') return;
-        onEnd(e.clientX, e.clientY, e.pointerId);
-    }, { passive: true });
-
     modalContent.addEventListener('touchstart', (e) => {
         if (e.touches.length !== 1) return;
-        if (e.target.closest('.zoom-nav-btn, .modal-close-btn, .zoom-thumbs')) return;
-        onStart(e.touches[0].clientX, e.touches[0].clientY, null);
+        handleStart(e.touches[0].clientX, e.touches[0].clientY, e.target);
     }, { passive: true });
+
+    modalContent.addEventListener('touchmove', (e) => {
+        if (!tracking || e.touches.length !== 1) return;
+        const dx = e.touches[0].clientX - startX;
+        const dy = e.touches[0].clientY - startY;
+        if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 12 && e.cancelable) {
+            e.preventDefault();
+        }
+    }, { passive: false });
 
     modalContent.addEventListener('touchend', (e) => {
         if (e.changedTouches.length !== 1) return;
-        if (e.target.closest('.zoom-nav-btn, .modal-close-btn, .zoom-thumbs')) return;
-        onEnd(e.changedTouches[0].clientX, e.changedTouches[0].clientY, null);
+        handleEnd(e.changedTouches[0].clientX, e.changedTouches[0].clientY);
+    }, { passive: true });
+
+    modalContent.addEventListener('touchcancel', () => {
+        tracking = false;
     }, { passive: true });
 }
 
