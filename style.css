@@ -259,7 +259,6 @@ body {
     align-items: center;
     gap: clamp(0.9rem, 1.4vw, 1.35rem);
     min-width: 0;
-    position: relative;
 }
 
 /* LEFT MEDIA COLUMN */
@@ -272,8 +271,6 @@ body {
     align-items: stretch;
     gap: 0.55rem;
     min-width: 0;
-    position: relative;
-    z-index: 2;
 }
 
 .product-image-wrapper {
@@ -299,11 +296,13 @@ body {
 }
 
 .product-img[data-fit="contain"],
-.product-img[src*="/model/"] {
+.product-img[src*="/model/"],
+.product-img[src*="/size/"],
+.product-img[src*="/care/"] {
     object-fit: contain;
     object-position: center;
     background-color: #ffffff;
-    padding: 8px;
+    padding: 10px;
 }
 
 /* THUMBNAILS */
@@ -319,8 +318,6 @@ body {
     padding: 0;
     margin: 0;
     flex-shrink: 0;
-    position: relative;
-    z-index: 3;
 }
 
 .product-thumbs .thumb {
@@ -361,8 +358,6 @@ body {
     gap: 0.25rem;
     min-width: 0;
     overflow-wrap: break-word;
-    position: relative;
-    z-index: 2;
 }
 
 .product-info {
@@ -443,8 +438,6 @@ body {
 .color-swatches-block {
     margin: 0.45rem 0 0.2rem;
     width: 100%;
-    position: relative;
-    z-index: 3;
 }
 
 .color-swatches-label {
@@ -471,15 +464,11 @@ body {
 }
 
 .color-swatch {
-    appearance: none;
-    -webkit-appearance: none;
-    display: inline-block;
     width: 22px;
     height: 22px;
     padding: 0;
-    border: 1px solid rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(0, 0, 0, 0.25);
     border-radius: 4px;
-    background: var(--swatch-color, #cccccc) none;
     background-color: var(--swatch-color, #cccccc);
     cursor: pointer;
     flex-shrink: 0;
@@ -493,7 +482,6 @@ body {
 
 .color-swatch.active {
     border: 2px solid #000000;
-    box-shadow: 0 0 0 1px #ffffff inset;
 }
 
 .product-sub-heading {
@@ -529,30 +517,20 @@ body {
     z-index: 9999;
     opacity: 0;
     visibility: hidden;
-    pointer-events: none;
     transition: opacity 0.18s ease, visibility 0.18s ease;
 }
 
 .zoom-modal.active {
     opacity: 1;
     visibility: visible;
-    pointer-events: auto;
-}
-
-#teximZoomViewerModal .modal-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 1;
-    cursor: pointer;
 }
 
 .zoom-modal-box {
     position: relative;
-    z-index: 2;
     background: #ffffff;
     border-radius: var(--radius-cover);
-    width: min(94vw, 1060px);
-    max-height: 92dvh;
+    width: min(94vw, 960px);
+    max-height: 90dvh;
     padding: 1.25rem;
     display: flex;
     flex-direction: column;
@@ -564,27 +542,17 @@ body {
 .zoom-modal-close {
     position: absolute;
     top: 10px;
-    right: 12px;
-    background: transparent;
-    border: none;
-    border-radius: 999px;
-    width: 34px;
-    height: 34px;
-    font-size: 1.85rem;
-    font-weight: 300;
+    right: 14px;
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    width: 36px;
+    height: 36px;
+    font-size: 1.5rem;
     line-height: 1;
-    color: rgba(0, 0, 0, 0.65);
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 10;
-    transition: color 0.15s ease, background-color 0.15s ease;
-}
-
-.zoom-modal-close:hover {
     color: #000000;
-    background: rgba(0, 0, 0, 0.06);
+    cursor: pointer;
+    z-index: 10;
 }
 
 .zoom-stage-wrap {
@@ -637,7 +605,7 @@ body {
 
 .zoom-stage {
     width: 100%;
-    height: min(74dvh, 720px);
+    height: min(70dvh, 640px);
     overflow: hidden;
     border-radius: var(--radius-cover-mobile);
     background: #ffffff;
@@ -648,7 +616,6 @@ body {
     touch-action: pan-y pinch-zoom;
 }
 
-.zoom-stage.zoomed,
 .zoom-stage.is-zoomed {
     cursor: zoom-out;
     touch-action: none;
@@ -661,19 +628,10 @@ body {
     height: auto;
     object-fit: contain;
     transform-origin: center center;
-    transition: transform 0.14s ease-out;
+    transition: transform 0.12s ease-out;
     user-select: none;
     -webkit-user-drag: none;
     border-radius: var(--radius-cover-mobile);
-}
-
-.zoom-stage.zoomed img,
-.zoom-stage.is-zoomed img {
-    transform: scale(2);
-    max-width: none;
-    max-height: none;
-    width: 100%;
-    height: 100%;
 }
 
 .zoom-thumbs {
@@ -735,8 +693,6 @@ body {
     padding: 0.75rem 1rem;
     margin-top: auto;
     width: 100%;
-    position: relative;
-    z-index: 500;
 }
 
 .footer-legal {
@@ -757,7 +713,6 @@ body {
     letter-spacing: 0.5px;
     text-transform: uppercase;
     transition: opacity 0.2s ease;
-    cursor: pointer;
 }
 
 .legal-link:hover {
@@ -877,7 +832,7 @@ body {
     }
 
     .zoom-stage {
-        height: min(62dvh, 520px);
+        height: min(60dvh, 500px);
     }
 
     .zoom-thumbs {
