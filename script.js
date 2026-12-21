@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Клик върху квадратен цветен маркер -> сменя снимката, активира квадрата и синхронизира миниатюрата
+    // Клик върху цветен квадрат -> сменя снимката, активира квадрата и синхронизира миниатюрата
     document.addEventListener('click', (e) => {
         const clickedSwatch = e.target.closest('.color-swatch');
         if (clickedSwatch) {
@@ -20,7 +20,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     colorNameEl.textContent = colorLabel;
                 }
 
-                mainImg.removeAttribute('loading');
                 mainImg.src = targetSrc;
                 mainImg.setAttribute('src', targetSrc);
 
@@ -34,7 +33,6 @@ document.addEventListener('DOMContentLoaded', () => {
                         }
                     });
                     if (matchedThumb) {
-                        matchedThumb.removeAttribute('loading');
                         matchedThumb.classList.add('active');
                     }
                 }
@@ -55,8 +53,6 @@ document.addEventListener('DOMContentLoaded', () => {
             if (card && mainImg && newSrc) {
                 card.querySelectorAll('.product-thumbs .thumb').forEach(t => t.classList.remove('active'));
                 clickedThumb.classList.add('active');
-                clickedThumb.removeAttribute('loading');
-                mainImg.removeAttribute('loading');
                 mainImg.src = newSrc;
                 mainImg.setAttribute('src', newSrc);
 
@@ -93,7 +89,6 @@ document.addEventListener('DOMContentLoaded', () => {
             const currentSrc = mainImg ? (mainImg.getAttribute('src') || mainImg.src) : '';
 
             if (currentSrc) {
-                if (mainImg) mainImg.removeAttribute('loading');
                 const gallery = getCardGallery(card, currentSrc);
                 const startIndex = Math.max(0, gallery.findIndex(item => item.src === currentSrc));
                 openImageViewer(gallery, startIndex, card);
@@ -101,7 +96,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Затваряне с ESC и навигация със стрелки
+    // Навигация с клавиатура в модала
     document.addEventListener('keydown', (e) => {
         const modal = document.getElementById('teximZoomViewerModal');
         if (!modal || !modal.classList.contains('active')) return;
@@ -147,7 +142,6 @@ function syncCardWithSrc(card, src, colorName = '') {
     if (!card || !src) return;
     const mainImg = card.querySelector('.product-img');
     if (mainImg) {
-        mainImg.removeAttribute('loading');
         mainImg.src = src;
         mainImg.setAttribute('src', src);
     }
@@ -201,7 +195,6 @@ function showViewerSlide(index) {
 
     if (container) container.classList.remove('zoomed', 'is-zoomed');
     if (img) {
-        img.removeAttribute('loading');
         img.draggable = false;
         img.style.transform = '';
         img.style.transformOrigin = 'center center';
@@ -223,7 +216,6 @@ function showViewerSlide(index) {
         if (isActive) activeThumb = t;
     });
 
-    // Центрираме активната миниатюра хоризонтално без да местим страницата вертикално
     if (thumbsWrap && activeThumb) {
         const targetLeft = activeThumb.offsetLeft - (thumbsWrap.clientWidth / 2) + (activeThumb.offsetWidth / 2);
         thumbsWrap.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
