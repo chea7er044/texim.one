@@ -567,32 +567,34 @@ body {
 
 .zoom-modal-close {
     position: absolute;
-    top: 12px;
-    right: 14px;
+    top: 10px;
+    right: 12px;
     width: 36px;
     height: 36px;
     padding: 0;
-    border: 1px solid rgba(0, 0, 0, 0.14);
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.92);
-    color: #111111;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    color: rgba(0, 0, 0, 0.65);
     font-family: system-ui, -apple-system, sans-serif;
-    font-size: 1.35rem;
-    font-weight: 400;
+    font-size: 1.75rem;
+    font-weight: 300;
     line-height: 1;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
     z-index: 15;
-    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+    transition: color 0.15s ease, opacity 0.15s ease;
 }
 
-.zoom-modal-close:hover {
-    background: #000000;
-    border-color: #000000;
-    color: #ffffff;
-    transform: scale(1.05);
+.zoom-modal-close:hover,
+.zoom-modal-close:active {
+    background: transparent;
+    border: none;
+    color: #000000;
+    opacity: 1;
+    transform: none;
 }
 
 .zoom-stage-wrap {
@@ -839,6 +841,7 @@ body {
     .product-image-wrapper {
         width: 100%;
         aspect-ratio: 4 / 5;
+        cursor: pointer;
     }
 
     .product-thumbs {
@@ -889,15 +892,33 @@ body {
     }
 
     .zoom-modal-close {
-        top: 10px;
+        top: 8px;
         right: 10px;
         width: 34px;
         height: 34px;
-        font-size: 1.25rem;
+        border: none;
+        border-radius: 0;
+        background: transparent;
+        font-size: 1.65rem;
     }
 
-    .zoom-stage {
+    .zoom-stage,
+    .zoom-stage.zoomed,
+    .zoom-stage.is-zoomed {
         height: min(62dvh, 520px);
+        cursor: default;
+        touch-action: pan-y;
+    }
+
+    .zoom-stage img,
+    .zoom-stage.zoomed img,
+    .zoom-stage.is-zoomed img {
+        transform: none !important;
+        transform-origin: center center !important;
+        max-width: 100% !important;
+        max-height: 100% !important;
+        width: auto !important;
+        height: auto !important;
     }
 
     .zoom-thumbs {
