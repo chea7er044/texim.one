@@ -712,7 +712,7 @@ body {
     align-items: center;
     justify-content: center;
     cursor: zoom-in;
-    touch-action: pan-y pinch-zoom;
+    touch-action: none;
 }
 
 .zoom-stage.zoomed,
@@ -853,7 +853,6 @@ body {
     .social-icon, .social-icon img { width: 24px; height: 24px; }
     .products-section { padding: 0 0.6rem; }
 
-    /* Подравняване на кориците с главната снимка на картата (0.7rem от двете страни) */
     .cover-banner,
     .cover-banner-mid,
     .cover-banner-hoodie-side {
@@ -975,18 +974,17 @@ body {
     .zoom-stage.is-zoomed {
         height: min(62dvh, 520px);
         cursor: default;
-        touch-action: pan-y;
+        touch-action: none;
     }
 
     .zoom-stage img,
     .zoom-stage.zoomed img,
     .zoom-stage.is-zoomed img {
-        transform: none !important;
-        transform-origin: center center !important;
-        max-width: 100% !important;
-        max-height: 100% !important;
-        width: auto !important;
-        height: auto !important;
+        transform-origin: center center;
+        max-width: 100%;
+        max-height: 100%;
+        width: auto;
+        height: auto;
     }
 
     .zoom-thumbs {
