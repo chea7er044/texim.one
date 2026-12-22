@@ -585,7 +585,6 @@ body {
     visibility: visible;
     pointer-events: auto;
     overscroll-behavior: contain;
-    touch-action: none;
 }
 
 #teximZoomViewerModal .modal-overlay {
@@ -714,7 +713,7 @@ body {
     align-items: center;
     justify-content: center;
     cursor: zoom-in;
-    touch-action: none;
+    touch-action: manipulation;
 }
 
 .zoom-stage.zoomed,
@@ -972,11 +971,14 @@ body {
         font-size: 1.65rem;
     }
 
-    .zoom-stage,
-    .zoom-stage.zoomed,
-    .zoom-stage.is-zoomed {
+    .zoom-stage {
         height: min(62dvh, 520px);
         cursor: default;
+        touch-action: manipulation;
+    }
+
+    .zoom-stage.zoomed,
+    .zoom-stage.is-zoomed {
         touch-action: none;
     }
 
