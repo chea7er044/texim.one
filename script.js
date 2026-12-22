@@ -1,4 +1,35 @@
+const IN_STOCK_CODES = new Set(['N7200']); // само унисекс тениските
+
+function initAvailabilityBadges() {
+    document.querySelectorAll('.product-card').forEach((card) => {
+        const detailsCol = card.querySelector('.product-details-col');
+        const descEl = card.querySelector('.product-description');
+        if (!detailsCol || !descEl) return;
+
+        const code = (card.dataset.code || '').trim().toUpperCase();
+        const explicitStatus = (card.dataset.availability || '').trim().toLowerCase();
+        const isInStock = explicitStatus
+            ? explicitStatus === 'in-stock'
+            : IN_STOCK_CODES.has(code);
+
+        let badge = detailsCol.querySelector('.product-availability');
+        if (!badge) {
+            badge = document.createElement('div');
+            badge.className = 'product-availability';
+            detailsCol.insertBefore(badge, descEl);
+        }
+
+        badge.classList.toggle('is-in-stock', isInStock);
+        badge.classList.toggle('is-import', !isInStock);
+        badge.textContent = isInStock
+            ? 'In stock · Delivery up to 3 days'
+            : 'Imported on order · Delivery up to 14 days';
+    });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+    initAvailabilityBadges();
+
     // Клик върху цветен квадрат -> сменя снимката, активира квадрата и синхронизира миниатюрата
     document.addEventListener('click', (e) => {
         const clickedSwatch = e.target.closest('.color-swatch');
@@ -253,7 +284,7 @@ function attachSwipeHandlers(modalContent, viewerContainer) {
     let tracking = false;
     const THRESHOLD = 40;
 
-    const isZoomed = () => viewerContainer && viewerContainer.classList.contains('zoomed');
+    const isZoomed = () => window.innerWidth > 900 && viewerContainer && viewerContainer.classList.contains('zoomed');
 
     const handleStart = (x, y, target) => {
         if (isZoomed()) return;
@@ -347,6 +378,7 @@ function openImageViewer(imageSrcOrGallery, startIndex = 0, sourceCard = null) {
         if (viewerContainer && viewerImage) {
             viewerContainer.addEventListener('click', (e) => {
                 e.stopPropagation();
+                if (window.innerWidth <= 900) return;
                 const isZoomed = viewerContainer.classList.toggle('zoomed');
                 viewerContainer.classList.toggle('is-zoomed', isZoomed);
                 if (isZoomed) {
@@ -357,6 +389,7 @@ function openImageViewer(imageSrcOrGallery, startIndex = 0, sourceCard = null) {
             });
 
             viewerContainer.addEventListener('mousemove', (e) => {
+                if (window.innerWidth <= 900) return;
                 if (viewerContainer.classList.contains('zoomed')) {
                     updateImageOrigin(e, viewerContainer, viewerImage);
                 }
