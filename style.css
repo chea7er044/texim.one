@@ -176,7 +176,7 @@ body {
     height: auto;
     margin-bottom: 0;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
     background-color: transparent;
     border-radius: var(--radius-cover);
@@ -235,7 +235,7 @@ body {
         margin: 0;
         overflow: hidden;
         border-radius: var(--radius-cover);
-        align-self: center;
+        align-self: start;
     }
 
     .product-card[data-code="N7200"] { grid-column: 1; grid-row: 1; }
