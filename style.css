@@ -176,8 +176,8 @@ body {
     height: auto;
     margin-bottom: 0;
     display: flex;
-    align-items: flex-start;
-    justify-content: center;
+    align-items: center;
+    justify-content: flex-start;
     background-color: transparent;
     border-radius: var(--radius-cover);
     overflow: hidden;
@@ -188,6 +188,7 @@ body {
     height: auto;
     aspect-ratio: auto;
     object-fit: contain;
+    object-position: left center;
     border-radius: var(--radius-cover);
 }
 
@@ -231,11 +232,12 @@ body {
     .cover-banner-hoodie-side {
         grid-column: 2;
         grid-row: 4;
-        width: 100%;
-        margin: 0;
+        width: calc(100% - clamp(0.85rem, 1.25vw, 1.1rem));
+        margin: 0 0 0 clamp(0.85rem, 1.25vw, 1.1rem);
         overflow: hidden;
         border-radius: var(--radius-cover);
-        align-self: start;
+        justify-self: start;
+        align-self: center;
     }
 
     .product-card[data-code="N7200"] { grid-column: 1; grid-row: 1; }
