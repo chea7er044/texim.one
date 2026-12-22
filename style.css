@@ -852,14 +852,24 @@ body {
     .header-socials { margin-left: 0; gap: 0.4rem; }
     .social-icon, .social-icon img { width: 24px; height: 24px; }
     .products-section { padding: 0 0.6rem; }
-    .cover-banner { margin-bottom: 0.75rem; border-radius: var(--radius-cover-mobile); }
+
+    /* Подравняване на кориците с главната снимка на картата (0.7rem от двете страни) */
+    .cover-banner,
+    .cover-banner-mid,
+    .cover-banner-hoodie-side {
+        width: calc(100% - 1.4rem);
+        margin-left: 0.7rem;
+        margin-right: 0.7rem;
+        border-radius: var(--radius-cover-mobile);
+    }
+
+    .cover-banner { margin-bottom: 0.75rem; }
     .cover-banner-mid { margin-bottom: 0; }
 
     .cover-banner-hoodie-side {
         order: 0;
         height: auto;
         margin-bottom: 0.25rem;
-        border-radius: var(--radius-cover-mobile);
     }
 
     .cover-banner-hoodie-side .cover-img {
