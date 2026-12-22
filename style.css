@@ -707,7 +707,7 @@ body {
     width: 100%;
     height: min(74dvh, 720px);
     overflow: hidden;
-    border-radius: var(--radius-cover-mobile);
+    border-radius: 0;
     background: #ffffff;
     display: flex;
     align-items: center;
@@ -733,7 +733,7 @@ body {
     will-change: transform;
     user-select: none;
     -webkit-user-drag: none;
-    border-radius: var(--radius-cover-mobile);
+    border-radius: 0;
 }
 
 .zoom-stage.zoomed img,
@@ -973,6 +973,7 @@ body {
 
     .zoom-stage {
         height: min(62dvh, 520px);
+        border-radius: 0;
         cursor: default;
         touch-action: manipulation;
     }
@@ -985,6 +986,7 @@ body {
     .zoom-stage img,
     .zoom-stage.zoomed img,
     .zoom-stage.is-zoomed img {
+        border-radius: 0;
         transform-origin: center center;
         max-width: 100%;
         max-height: 100%;
