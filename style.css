@@ -584,6 +584,8 @@ body {
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
+    overscroll-behavior: contain;
+    touch-action: none;
 }
 
 #teximZoomViewerModal .modal-overlay {
@@ -729,6 +731,7 @@ body {
     object-fit: contain;
     transform-origin: center center;
     transition: transform 0.14s ease-out;
+    will-change: transform;
     user-select: none;
     -webkit-user-drag: none;
     border-radius: var(--radius-cover-mobile);
