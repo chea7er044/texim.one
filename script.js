@@ -22,7 +22,7 @@ function initAvailabilityBadges() {
         badge.classList.toggle('is-in-stock', isInStock);
         badge.classList.toggle('is-import', !isInStock);
         badge.textContent = isInStock
-            ? 'In stock · Delivery up to 3 days'
+            ? 'In stock · Delivery up to 2-3 days'
             : 'Imported on order · Delivery up to 14 days';
     });
 }
