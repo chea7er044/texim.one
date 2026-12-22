@@ -144,6 +144,28 @@ let viewerGallery = [];
 let viewerIndex = 0;
 let viewerSourceCard = null;
 
+// Състояние за мобилен/тъч pinch-zoom и pan
+let touchScale = 1;
+let touchTranslateX = 0;
+let touchTranslateY = 0;
+
+function resetViewerTransform(container, img) {
+    touchScale = 1;
+    touchTranslateX = 0;
+    touchTranslateY = 0;
+    if (container) container.classList.remove('zoomed', 'is-zoomed');
+    if (img) {
+        img.style.transform = '';
+        img.style.transformOrigin = 'center center';
+    }
+}
+
+function applyViewerTransform(img) {
+    if (!img) return;
+    img.style.transformOrigin = 'center center';
+    img.style.transform = `translate3d(${touchTranslateX}px, ${touchTranslateY}px, 0) scale(${touchScale})`;
+}
+
 function shouldContainImage(src) {
     if (!src) return false;
     return /\/(model|size|care)\//i.test(src);
@@ -237,11 +259,9 @@ function showViewerSlide(index) {
     const img = modal.querySelector('#teximZoomImg');
     const caption = modal.querySelector('#teximZoomCaption');
 
-    if (container) container.classList.remove('zoomed', 'is-zoomed');
+    resetViewerTransform(container, img);
     if (img) {
         img.draggable = false;
-        img.style.transform = '';
-        img.style.transformOrigin = 'center center';
         img.src = item.src;
         img.alt = item.label || 'Zoom Preview';
     }
@@ -275,59 +295,103 @@ function stepViewerSlide(direction) {
     showViewerSlide(viewerIndex + direction);
 }
 
-function attachSwipeHandlers(modalContent, viewerContainer) {
-    if (!modalContent || modalContent.dataset.swipeAttached === '1') return;
-    modalContent.dataset.swipeAttached = '1';
+function getTouchDistance(t1, t2) {
+    return Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+}
 
+function attachTouchZoomAndSwipe(viewerContainer, viewerImage) {
+    if (!viewerContainer || !viewerImage || viewerContainer.dataset.touchZoomAttached === '1') return;
+    viewerContainer.dataset.touchZoomAttached = '1';
+
+    let mode = 'none'; // 'swipe' | 'pinch' | 'pan'
     let startX = 0;
     let startY = 0;
-    let tracking = false;
-    const THRESHOLD = 40;
+    let startDist = 0;
+    let startScale = 1;
+    let panStartX = 0;
+    let panStartY = 0;
+    let panOriginX = 0;
+    let panOriginY = 0;
+    const SWIPE_THRESHOLD = 45;
 
-    const isZoomed = () => window.innerWidth > 900 && viewerContainer && viewerContainer.classList.contains('zoomed');
-
-    const handleStart = (x, y, target) => {
-        if (isZoomed()) return;
-        if (target && target.closest('.zoom-nav-btn, .modal-close-btn, .zoom-thumbs')) return;
-        startX = x;
-        startY = y;
-        tracking = true;
-    };
-
-    const handleEnd = (x, y) => {
-        if (!tracking) return;
-        tracking = false;
-        if (isZoomed()) return;
-
-        const dx = x - startX;
-        const dy = y - startY;
-
-        if (Math.abs(dx) >= THRESHOLD && Math.abs(dx) > Math.abs(dy) * 1.2) {
-            stepViewerSlide(dx < 0 ? 1 : -1);
+    viewerContainer.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 2) {
+            mode = 'pinch';
+            startDist = getTouchDistance(e.touches[0], e.touches[1]) || 1;
+            startScale = touchScale;
+            viewerImage.style.transition = 'none';
+        } else if (e.touches.length === 1) {
+            const t = e.touches[0];
+            if (touchScale > 1.02) {
+                mode = 'pan';
+                panStartX = t.clientX;
+                panStartY = t.clientY;
+                panOriginX = touchTranslateX;
+                panOriginY = touchTranslateY;
+                viewerImage.style.transition = 'none';
+            } else {
+                mode = 'swipe';
+                startX = t.clientX;
+                startY = t.clientY;
+            }
         }
-    };
-
-    modalContent.addEventListener('touchstart', (e) => {
-        if (e.touches.length !== 1) return;
-        handleStart(e.touches[0].clientX, e.touches[0].clientY, e.target);
     }, { passive: true });
 
-    modalContent.addEventListener('touchmove', (e) => {
-        if (!tracking || e.touches.length !== 1) return;
-        const dx = e.touches[0].clientX - startX;
-        const dy = e.touches[0].clientY - startY;
-        if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 12 && e.cancelable) {
-            e.preventDefault();
+    viewerContainer.addEventListener('touchmove', (e) => {
+        if (mode === 'pinch' && e.touches.length === 2) {
+            if (e.cancelable) e.preventDefault();
+            const dist = getTouchDistance(e.touches[0], e.touches[1]);
+            touchScale = Math.max(1, Math.min(4, startScale * (dist / startDist)));
+            if (touchScale <= 1.02) {
+                touchTranslateX = 0;
+                touchTranslateY = 0;
+            }
+            viewerContainer.classList.toggle('zoomed', touchScale > 1.05);
+            viewerContainer.classList.toggle('is-zoomed', touchScale > 1.05);
+            applyViewerTransform(viewerImage);
+        } else if (mode === 'pan' && e.touches.length === 1 && touchScale > 1.02) {
+            if (e.cancelable) e.preventDefault();
+            const t = e.touches[0];
+            const maxX = (viewerContainer.clientWidth * (touchScale - 1)) / 2;
+            const maxY = (viewerContainer.clientHeight * (touchScale - 1)) / 2;
+            touchTranslateX = Math.max(-maxX, Math.min(maxX, panOriginX + (t.clientX - panStartX)));
+            touchTranslateY = Math.max(-maxY, Math.min(maxY, panOriginY + (t.clientY - panStartY)));
+            applyViewerTransform(viewerImage);
         }
     }, { passive: false });
 
-    modalContent.addEventListener('touchend', (e) => {
-        if (e.changedTouches.length !== 1) return;
-        handleEnd(e.changedTouches[0].clientX, e.changedTouches[0].clientY);
+    viewerContainer.addEventListener('touchend', (e) => {
+        viewerImage.style.transition = 'transform 0.14s ease-out';
+
+        if (mode === 'swipe' && e.changedTouches.length === 1 && touchScale <= 1.02) {
+            const t = e.changedTouches[0];
+            const dx = t.clientX - startX;
+            const dy = t.clientY - startY;
+            if (Math.abs(dx) >= SWIPE_THRESHOLD && Math.abs(dx) > Math.abs(dy) * 1.2) {
+                stepViewerSlide(dx < 0 ? 1 : -1);
+            }
+        }
+
+        if (e.touches.length === 0) {
+            if (touchScale <= 1.03) {
+                resetViewerTransform(viewerContainer, viewerImage);
+            }
+            mode = 'none';
+        } else if (e.touches.length === 1 && touchScale > 1.02) {
+            mode = 'pan';
+            panStartX = e.touches[0].clientX;
+            panStartY = e.touches[0].clientY;
+            panOriginX = touchTranslateX;
+            panOriginY = touchTranslateY;
+        }
     }, { passive: true });
 
-    modalContent.addEventListener('touchcancel', () => {
-        tracking = false;
+    viewerContainer.addEventListener('touchcancel', () => {
+        viewerImage.style.transition = 'transform 0.14s ease-out';
+        if (touchScale <= 1.03) {
+            resetViewerTransform(viewerContainer, viewerImage);
+        }
+        mode = 'none';
     }, { passive: true });
 }
 
@@ -381,9 +445,13 @@ function openImageViewer(imageSrcOrGallery, startIndex = 0, sourceCard = null) {
                 if (window.innerWidth <= 900) return;
                 const isZoomed = viewerContainer.classList.toggle('zoomed');
                 viewerContainer.classList.toggle('is-zoomed', isZoomed);
+                touchScale = isZoomed ? 2 : 1;
+                touchTranslateX = 0;
+                touchTranslateY = 0;
                 if (isZoomed) {
                     updateImageOrigin(e, viewerContainer, viewerImage);
                 } else {
+                    viewerImage.style.transform = '';
                     viewerImage.style.transformOrigin = 'center center';
                 }
             });
@@ -394,9 +462,9 @@ function openImageViewer(imageSrcOrGallery, startIndex = 0, sourceCard = null) {
                     updateImageOrigin(e, viewerContainer, viewerImage);
                 }
             });
-        }
 
-        attachSwipeHandlers(modalContent, viewerContainer);
+            attachTouchZoomAndSwipe(viewerContainer, viewerImage);
+        }
     }
 
     viewerSourceCard = sourceCard || null;
@@ -432,11 +500,7 @@ function closeImageViewer() {
     if (viewerModal) {
         const activeContainer = viewerModal.querySelector('#teximZoomContainer');
         const activeViewerImg = viewerModal.querySelector('#teximZoomImg');
-        if (activeContainer) activeContainer.classList.remove('zoomed', 'is-zoomed');
-        if (activeViewerImg) {
-            activeViewerImg.style.transform = '';
-            activeViewerImg.style.transformOrigin = 'center center';
-        }
+        resetViewerTransform(activeContainer, activeViewerImg);
         viewerModal.classList.remove('active');
         document.body.style.overflow = '';
     }
