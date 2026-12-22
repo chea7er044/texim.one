@@ -616,9 +616,11 @@ body {
     width: 36px;
     height: 36px;
     padding: 0;
-    border: none;
-    border-radius: 0;
-    background: transparent;
+    border: none !important;
+    border-radius: 0 !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
     color: rgba(0, 0, 0, 0.65);
     font-family: system-ui, -apple-system, sans-serif;
     font-size: 1.75rem;
@@ -630,12 +632,17 @@ body {
     cursor: pointer;
     z-index: 15;
     transition: color 0.15s ease, opacity 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
 }
 
 .zoom-modal-close:hover,
-.zoom-modal-close:active {
-    background: transparent;
-    border: none;
+.zoom-modal-close:active,
+.zoom-modal-close:focus,
+.zoom-modal-close:focus-visible {
+    background: transparent !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
     color: #000000;
     opacity: 1;
     transform: none;
@@ -655,39 +662,45 @@ body {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    width: 44px;
-    height: 64px;
-    border: none;
-    border-radius: var(--radius-cover-mobile);
-    background: transparent;
-    color: rgba(0, 0, 0, 0.42);
+    width: auto;
+    height: auto;
+    padding: 0.25rem 0.5rem;
+    border: none !important;
+    border-radius: 0 !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    color: rgba(0, 0, 0, 0.55);
+    font-family: system-ui, -apple-system, sans-serif;
     font-size: 2.4rem;
     font-weight: 300;
     line-height: 1;
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
     z-index: 12;
-    transition: color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
+    transition: color 0.16s ease, transform 0.16s ease;
     user-select: none;
+    -webkit-tap-highlight-color: transparent;
 }
 
-.zoom-nav-btn:hover {
-    color: #000000;
-    background: rgba(0, 0, 0, 0.04);
-}
-
-.zoom-nav-prev { left: 6px; }
-.zoom-nav-next { right: 6px; }
-
-.zoom-nav-prev:hover { transform: translateY(-50%) translateX(-2px); }
-.zoom-nav-next:hover { transform: translateY(-50%) translateX(2px); }
-
+.zoom-nav-btn:hover,
+.zoom-nav-btn:active,
+.zoom-nav-btn:focus,
 .zoom-nav-btn:focus-visible {
-    outline: 2px solid #000000;
-    outline-offset: 2px;
+    background: transparent !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    color: #000000;
 }
+
+.zoom-nav-prev { left: 10px; }
+.zoom-nav-next { right: 10px; }
+
+.zoom-nav-prev:hover { transform: translateY(-50%) translateX(-3px); }
+.zoom-nav-next:hover { transform: translateY(-50%) translateX(3px); }
 
 .zoom-stage {
     width: 100%;
@@ -941,9 +954,9 @@ body {
         right: 10px;
         width: 34px;
         height: 34px;
-        border: none;
-        border-radius: 0;
-        background: transparent;
+        border: none !important;
+        border-radius: 0 !important;
+        background: transparent !important;
         font-size: 1.65rem;
     }
 
