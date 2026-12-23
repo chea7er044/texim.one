@@ -602,11 +602,12 @@ body {
     background: #ffffff;
     border-radius: var(--radius-cover);
     width: min(94vw, 1060px);
+    height: min(92dvh, 880px);
     max-height: 92dvh;
-    padding: 1.25rem;
+    padding: 1.15rem 1.25rem 1rem;
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
+    gap: 0.6rem;
     box-shadow: 0 18px 48px rgba(0, 0, 0, 0.35);
     overflow: hidden;
     cursor: default;
@@ -659,6 +660,7 @@ body {
     width: 100%;
     flex: 1 1 auto;
     min-height: 0;
+    overflow: hidden;
 }
 
 .zoom-nav-btn {
@@ -707,7 +709,8 @@ body {
 
 .zoom-stage {
     width: 100%;
-    height: min(74dvh, 720px);
+    height: 100%;
+    min-height: 0;
     overflow: hidden;
     border-radius: 0;
     background: #ffffff;
@@ -759,7 +762,7 @@ body {
     -webkit-overflow-scrolling: touch;
     overscroll-behavior-x: contain;
     touch-action: pan-x;
-    padding: 0.3rem 0.25rem;
+    padding: 0.25rem;
     width: 100%;
     max-width: 100%;
     flex-shrink: 0;
@@ -798,6 +801,7 @@ body {
     color: #222222;
     text-align: center;
     flex-shrink: 0;
+    line-height: 1.2;
 }
 
 /* FOOTER */
@@ -839,6 +843,25 @@ body {
     opacity: 1;
     text-decoration: underline;
     font-weight: 800;
+}
+
+/* LAPTOP / LOW-HEIGHT SCREENS */
+@media (max-height: 760px) {
+    .zoom-modal-box {
+        height: 94dvh;
+        max-height: 94dvh;
+        padding: 0.85rem 0.9rem 0.75rem;
+        gap: 0.45rem;
+    }
+
+    .zoom-thumbs .zoom-thumb {
+        flex: 0 0 50px;
+        width: 50px;
+        min-width: 50px;
+        height: 38px;
+        min-height: 38px;
+        max-height: 38px;
+    }
 }
 
 /* RESPONSIVE DESIGN */
@@ -958,6 +981,7 @@ body {
     }
 
     .zoom-modal-box {
+        height: 92dvh;
         padding: 1rem 0.75rem 0.85rem;
         gap: 0.55rem;
     }
@@ -974,7 +998,7 @@ body {
     }
 
     .zoom-stage {
-        height: min(62dvh, 520px);
+        height: 100%;
         border-radius: 0;
         cursor: default;
         touch-action: manipulation;
