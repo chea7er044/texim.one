@@ -320,7 +320,8 @@ body {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: thin;
-    padding: 0;
+    padding: 0 0 8px;
+    scrollbar-gutter: stable;
     margin: 0;
     flex-shrink: 0;
     position: relative;
@@ -762,7 +763,8 @@ body {
     -webkit-overflow-scrolling: touch;
     overscroll-behavior-x: contain;
     touch-action: pan-x;
-    padding: 0.25rem;
+    padding: 0.25rem 0.25rem 8px;
+    scrollbar-gutter: stable;
     width: 100%;
     max-width: 100%;
     flex-shrink: 0;
@@ -846,7 +848,7 @@ body {
 }
 
 /* LAPTOP / LOW-HEIGHT SCREENS */
-@media (max-height: 760px) {
+@media (min-width: 901px) and (max-height: 760px) {
     .zoom-modal-box {
         height: 94dvh;
         max-height: 94dvh;
@@ -940,7 +942,8 @@ body {
     .product-thumbs {
         width: 100%;
         gap: 0.35rem;
-        padding: 0;
+        padding: 0 0 8px;
+        scrollbar-gutter: stable;
     }
 
     .product-thumbs .thumb {
@@ -1032,7 +1035,8 @@ body {
 
     .zoom-thumbs {
         gap: 0.35rem;
-        padding: 0.25rem 0.15rem;
+        padding: 0.25rem 0.15rem 8px;
+        scrollbar-gutter: stable;
     }
 
     .zoom-thumbs .zoom-thumb {
