@@ -1013,7 +1013,7 @@ body {
         gap: 0.25rem;
         padding: 0 6px 7px 0;
         margin-bottom: 0;
-        touch-action: pan-y;
+        touch-action: pan-x;
     }
 
     .product-thumbs .thumb {
@@ -1025,7 +1025,7 @@ body {
         border-radius: var(--radius-cover-mobile);
         border-width: 1.5px;
         padding: 2px;
-        touch-action: pan-y;
+        touch-action: pan-x;
     }
 
     .product-details-col {
