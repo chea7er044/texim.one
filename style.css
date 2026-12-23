@@ -264,12 +264,19 @@ body {
 
     .product-thumbs {
         gap: 0.25rem;
-        padding: 0 0 2px;
+        padding: 0 0 6px;
         scrollbar-width: thin;
+        cursor: grab;
+        touch-action: pan-x;
+        overscroll-behavior-x: contain;
+    }
+
+    .product-thumbs:active {
+        cursor: grabbing;
     }
 
     .product-thumbs::-webkit-scrollbar {
-        height: 4px;
+        height: 5px;
     }
 
     .product-thumbs .thumb {
@@ -352,11 +359,13 @@ body {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: thin;
-    padding: 0 0 4px;
+    padding: 0 0 6px;
     margin: 0;
     flex-shrink: 0;
     position: relative;
     z-index: 3;
+    touch-action: pan-x;
+    overscroll-behavior-x: contain;
 }
 
 .product-thumbs .thumb {
@@ -374,6 +383,7 @@ body {
     flex-shrink: 0;
     display: block;
     user-select: none;
+    -webkit-user-drag: none;
 }
 
 .product-thumbs .thumb:hover {
@@ -975,7 +985,8 @@ body {
     .product-thumbs {
         width: 100%;
         gap: 0.25rem;
-        padding: 0 0 3px;
+        padding: 0 0 12px;
+        margin-bottom: 4px;
     }
 
     .product-thumbs .thumb {
