@@ -35,6 +35,7 @@
     --card-pad-y: clamp(0.35rem, 0.65vw, 0.6rem);
     --card-pad-x: clamp(0.65rem, 1.15vw, 1.05rem);
     --card-gap: clamp(0.7rem, 1.25vw, 1.25rem);
+    --thumbs-strip-h: 58px;
 }
 
 body {
@@ -238,19 +239,20 @@ body {
         margin-bottom: 0;
     }
 
-    /* Подравняване вертикално спрямо голямото изображение вляво (без лентата с миниатюри) */
+    /* Вертикално центрирано спрямо голямото изображение на худито (компенсира лентата с миниатюри) */
     .cover-banner-hoodie-side {
         grid-column: 2;
         grid-row: 4;
         width: 100%;
         height: auto;
         margin: 0;
-        padding: var(--card-pad-y) var(--card-pad-x) 58px;
+        padding: var(--card-pad-y) var(--card-pad-x);
         overflow: hidden;
         border-radius: var(--radius-cover);
         justify-self: stretch;
-        align-self: start;
+        align-self: center;
         align-items: center;
+        transform: translateY(calc(var(--thumbs-strip-h) / -2));
     }
 
     .product-card[data-code="N7200"] { grid-column: 1; grid-row: 1; }
@@ -653,7 +655,7 @@ body {
     width: min(94vw, 1060px);
     height: min(92dvh, 880px);
     max-height: 92dvh;
-    padding: 2.15rem 1.25rem 1rem;
+    padding: 1.15rem 1.25rem 1rem;
     display: flex;
     flex-direction: column;
     gap: 0.6rem;
@@ -664,27 +666,27 @@ body {
 
 .zoom-modal-close {
     position: absolute;
-    top: 4px;
-    right: 8px;
-    width: 30px;
-    height: 30px;
+    top: 10px;
+    right: 12px;
+    width: 36px;
+    height: 36px;
     padding: 0;
     border: none !important;
-    border-radius: 50% !important;
+    border-radius: 0 !important;
     outline: none !important;
     box-shadow: none !important;
-    background: rgba(255, 255, 255, 0.92) !important;
-    color: rgba(0, 0, 0, 0.75);
+    background: transparent !important;
+    color: rgba(0, 0, 0, 0.65);
     font-family: system-ui, -apple-system, sans-serif;
-    font-size: 1.45rem;
-    font-weight: 400;
+    font-size: 1.75rem;
+    font-weight: 300;
     line-height: 1;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
     z-index: 15;
-    transition: color 0.15s ease, background-color 0.15s ease;
+    transition: color 0.15s ease, opacity 0.15s ease;
     -webkit-tap-highlight-color: transparent;
 }
 
@@ -692,11 +694,11 @@ body {
 .zoom-modal-close:active,
 .zoom-modal-close:focus,
 .zoom-modal-close:focus-visible {
-    background: #000000 !important;
+    background: transparent !important;
     border: none !important;
     outline: none !important;
     box-shadow: none !important;
-    color: #ffffff;
+    color: #000000;
     opacity: 1;
     transform: none;
 }
@@ -900,7 +902,7 @@ body {
     .zoom-modal-box {
         height: 94dvh;
         max-height: 94dvh;
-        padding: 1.9rem 0.9rem 0.75rem;
+        padding: 0.85rem 0.9rem 0.75rem;
         gap: 0.45rem;
     }
 
@@ -947,6 +949,7 @@ body {
         height: auto;
         margin-bottom: 0.1rem;
         padding: 0.2rem 0;
+        transform: none;
     }
 
     .cover-banner-hoodie-side .cover-img {
@@ -1041,19 +1044,19 @@ body {
         height: auto;
         max-height: 90dvh;
         justify-content: flex-start;
-        padding: 2rem 0.75rem 0.85rem;
+        padding: 0.75rem 0.75rem 0.85rem;
         gap: 0.55rem;
     }
 
     .zoom-modal-close {
-        top: 4px;
-        right: 6px;
-        width: 28px;
-        height: 28px;
+        top: 6px;
+        right: 8px;
+        width: 32px;
+        height: 32px;
         border: none !important;
-        border-radius: 50% !important;
-        background: rgba(255, 255, 255, 0.92) !important;
-        font-size: 1.4rem;
+        border-radius: 0 !important;
+        background: transparent !important;
+        font-size: 1.65rem;
         z-index: 20;
     }
 
