@@ -246,6 +246,20 @@ body {
     .product-card[data-code="N9007"] { grid-column: 1; grid-row: 3; }
     .product-card[data-code="N9087"] { grid-column: 2; grid-row: 3; }
     .product-card[data-code="N9307"] { grid-column: 1; grid-row: 4; }
+
+    .products-grid {
+        row-gap: 0.15rem;
+    }
+
+    .product-thumbs {
+        gap: 0.3rem;
+        padding: 0 0 4px;
+    }
+
+    .product-thumbs .thumb {
+        width: 56px;
+        height: 42px;
+    }
 }
 
 /* PRODUCT CARD */
