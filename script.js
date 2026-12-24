@@ -1,6 +1,260 @@
 const IN_STOCK_CODES = new Set(['N7200']); // само унисекс тениските
 
-function initAvailabilityBadges() {
+const TRANSLATIONS = {
+    en: {
+        metaTitle: 'TEXIM ONE | COLLECTION',
+        metaDescription: 'TEXIM ONE - T-Shirt, Sweatshirt and Hoodie',
+        ogTitle: 'TEXIM ONE - Collection',
+        ogDescription: 'The American Original Blank Apparel for Europe',
+        'header.promo': 'FREE BOX NOW DELIVERY & FREE 14-DAY RETURNS',
+        'header.orderOn': 'ORDER ON:',
+        'ui.colors': 'Colors:',
+        'ui.details': 'PRODUCT DETAILS',
+        'spec.oversized': 'OVERSIZED FIT',
+        'spec.gsm230': '230 G/M²',
+        'spec.gsm340': '340 G/M²',
+        'stock.inStock': 'In stock · Delivery up to 2-3 business days',
+        'stock.import': 'Imported on order · Delivery up to 14 days',
+        'footer.privacy': 'PRIVACY POLICY',
+        'footer.delivery': 'DELIVERY & RETURNS',
+        'footer.contact': 'CONTACT INFORMATION',
+        'footer.terms': 'GENERAL TERMS & CONDITIONS',
+        'modal.ariaLabel': 'Image zoom viewer',
+        'modal.close': 'Close',
+        'modal.prev': 'Previous image',
+        'modal.next': 'Next image',
+        'modal.sizeGuide': 'Size Guide',
+        'modal.careInstructions': 'Care Instructions',
+        products: {
+            N7200: {
+                title: 'Unisex Heavyweight T-Shirt',
+                desc: 'Heavyweight unisex T-Shirt with an oversized fit for the perfect relaxed style. The 100% combed cotton yarn provides a long lasting soft surface and a perfect base for printing.',
+                bullets: `- 100% ring-spun combed cotton; single jersey (Heather Gray: 90% cotton, 10% polyester)
+- dropped shoulder
+- relaxed, modern shape
+- tear-away size and care label in neckline
+- wide rib collar and cuffs
+- taped shoulder to shoulder
+- side seams`
+            },
+            N7610: {
+                title: 'Womens Heavyweight Boxy T-Shirt',
+                desc: 'Fashionable cropped T-Shirt for women, made from 100% heavy, ring-spun combed cotton for a soft, long lasting and smooth surface that serves as a perfect printing base.',
+                bullets: `- 100% ring-spun combed cotton; single jersey (Heather Gray: 90% cotton, 10% polyester)
+- dropped shoulder
+- modern cropped length
+- relaxed, modern shape
+- tear-away size and care label in neckline
+- wide rib collar
+- taped shoulder to shoulder
+- side seams`
+            },
+            N9007: {
+                title: 'Unisex Heavyweight Sweatshirt',
+                desc: 'Oversized unisex sweatshirt made from a heavy blend of combed cotton and polyester, finished with a printable half moon, wide ribbed cuffs, collar and waistband.',
+                bullets: `- 80% combed cotton, 20% polyester; ring-spun; 3-thread-fleece (Heather Gray: 75% cotton, 25% polyester)
+- brushed inside
+- dropped shoulder
+- tear-away size and care label in neckline
+- half-moon in centre back for customisation
+- tone-on-tone neck tape`
+            },
+            N9087: {
+                title: 'Womens Heavyweight Sweatshirt',
+                desc: 'Fashionable cropped sweatshirt for women made from a heavy blend of combed cotton and polyester, finished with a printable half moon, wide ribbed cuffs, collar and waistband.',
+                bullets: `- 80% combed cotton, 20% polyester; ring-spun; 3-thread-fleece (Heather Gray: 75% cotton, 25% polyester)
+- brushed inside
+- dropped shoulder
+- modern cropped length
+- relaxed, modern shape
+- tear-away size and care label in neckline
+- wide rib cuffs, collar and waistband with elastane
+- tone-on-tone neck tape`
+            },
+            N9307: {
+                title: 'Unisex Heavyweight Hoodie',
+                desc: 'Oversized unisex sweat hoodie made from a heavy blend of combed cotton and polyester, finished with a double layered hood, a printable half moon, wide ribbed cuffs, collar and waistband.',
+                bullets: `- 80% combed cotton, 20% polyester; ring-spun; 3-thread-fleece (Heather Gray: 75% cotton, 25% polyester)
+- brushed inside
+- dropped shoulder
+- relaxed, modern shape
+- tear-away size and care label in neckline
+- half-moon in centre back for customisation
+- double fabric hood without drawcord
+- kangaroo pocket`
+            }
+        }
+    },
+    bg: {
+        metaTitle: 'TEXIM ONE | КОЛЕКЦИЯ',
+        metaDescription: 'TEXIM ONE - Тениски, суитшърти и худита',
+        ogTitle: 'TEXIM ONE - Колекция',
+        ogDescription: 'Американски базови облекла за Европа',
+        'header.promo': 'БЕЗПЛАТНА ДОСТАВКА ДО BOX NOW И 14 ДНИ ВРЪЩАНЕ',
+        'header.orderOn': 'ПОРЪЧАЙ В:',
+        'ui.colors': 'Цветове:',
+        'ui.details': 'ДЕТАЙЛИ ЗА ПРОДУКТА',
+        'spec.oversized': 'ОВЪРСАЙЗ КРОЙКА',
+        'spec.gsm230': '230 Г/М²',
+        'spec.gsm340': '340 Г/М²',
+        'stock.inStock': 'Налично · Доставка до 2-3 работни дни',
+        'stock.import': 'По заявка · Доставка до 14 дни',
+        'footer.privacy': 'ПОВЕРИТЕЛНОСТ',
+        'footer.delivery': 'ДОСТАВКА И ВРЪЩАНЕ',
+        'footer.contact': 'КОНТАКТИ',
+        'footer.terms': 'ОБЩИ УСЛОВИЯ',
+        'modal.ariaLabel': 'Преглед на изображението',
+        'modal.close': 'Затвори',
+        'modal.prev': 'Предишно изображение',
+        'modal.next': 'Следващо изображение',
+        'modal.sizeGuide': 'Таблица с размери',
+        'modal.careInstructions': 'Инструкции за поддръжка',
+        products: {
+            N7200: {
+                title: 'Унисекс тежка тениска',
+                desc: 'Тежка унисекс тениска с овърсайз кройка за свободен стил. 100% пениран памук осигурява мека, устойчива повърхност и отлична основа за брандиране.',
+                bullets: `- 100% пениран памук (ринг-спун), сингъл жарсе (Heather Gray: 90% памук, 10% полиестер)
+- паднало рамо
+- свободна, модерна форма
+- отлепящ се етикет за размер и поддръжка
+- широка рипсена яка и маншети
+- подсилен шев рамо до рамо
+- странични шевове`
+            },
+            N7610: {
+                title: 'Дамска тежка бокси тениска',
+                desc: 'Модерна скъсена дамска тениска от 100% тежък пениран памук за мека, дълготрайна и гладка повърхност, подходяща за печат.',
+                bullets: `- 100% пениран памук (ринг-спун), сингъл жарсе (Heather Gray: 90% памук, 10% полиестер)
+- паднало рамо
+- модерна скъсена дължина
+- свободна, модерна форма
+- отлепящ се етикет за размер и поддръжка
+- широка рипсена яка
+- подсилен шев рамо до рамо
+- странични шевове`
+            },
+            N9007: {
+                title: 'Унисекс тежък суитшърт',
+                desc: 'Овърсайз унисекс суитшърт от плътна смес пениран памук и полиестер, с място за печат отвътре на тила и широки рипсени маншети, яка и подгъв.',
+                bullets: `- 80% пениран памук, 20% полиестер; 3-нишков флийс (Heather Gray: 75% памук, 25% полиестер)
+- мъхеста вътрешна част
+- паднало рамо
+- отлепящ се етикет за размер и поддръжка
+- полумесец в центъра на гърба за персонализация
+- лента на врата тон в тон`
+            },
+            N9087: {
+                title: 'Дамски тежък суитшърт',
+                desc: 'Модерен скъсен дамски суитшърт от плътна смес пениран памук и полиестер, с широки рипсени маншети, яка и подгъв с еластан.',
+                bullets: `- 80% пениран памук, 20% полиестер; 3-нишков флийс (Heather Gray: 75% памук, 25% полиестер)
+- мъхеста вътрешна част
+- паднало рамо
+- модерна скъсена дължина
+- свободна, модерна форма
+- отлепящ се етикет за размер и поддръжка
+- широки рипсени маншети, яка и подгъв с еластан
+- лента на врата тон в тон`
+            },
+            N9307: {
+                title: 'Унисекс тежко худи',
+                desc: 'Овърсайз унисекс худи от плътна смес пениран памук и полиестер, с двуслойна качулка без връзки, място за печат отвътре и широки рипсени завършеци.',
+                bullets: `- 80% пениран памук, 20% полиестер; 3-нишков флийс (Heather Gray: 75% памук, 25% полиестер)
+- мъхеста вътрешна част
+- паднало рамо
+- отлепящ се етикет за размер и поддръжка
+- полумесец в центъра на гърба за персонализация
+- двуслойна качулка без връзки
+- кенгуру джоб`
+            }
+        }
+    }
+};
+
+function getCurrentLang() {
+    try {
+        const saved = localStorage.getItem('texim_lang');
+        return saved === 'bg' ? 'bg' : 'en';
+    } catch (_) {
+        return 'en';
+    }
+}
+
+function getDict(lang = getCurrentLang()) {
+    return TRANSLATIONS[lang] || TRANSLATIONS.en;
+}
+
+function applyLanguage(lang) {
+    const normalized = lang === 'bg' ? 'bg' : 'en';
+    const t = getDict(normalized);
+
+    document.documentElement.lang = normalized;
+    try {
+        localStorage.setItem('texim_lang', normalized);
+    } catch (_) {}
+
+    document.querySelectorAll('.lang-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.lang === normalized);
+    });
+
+    document.title = t.metaTitle;
+
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute('content', t.metaDescription);
+
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute('content', t.ogTitle);
+
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) ogDesc.setAttribute('content', t.ogDescription);
+
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.dataset.i18n;
+        if (Object.prototype.hasOwnProperty.call(t, key)) {
+            el.textContent = t[key];
+        }
+    });
+
+    document.querySelectorAll('[data-i18n-attr]').forEach((el) => {
+        const raw = el.dataset.i18nAttr || '';
+        raw.split(';').forEach((pair) => {
+            const [attr, key] = pair.split(':').map(s => s.trim());
+            if (attr && key && Object.prototype.hasOwnProperty.call(t, key)) {
+                el.setAttribute(attr, t[key]);
+            }
+        });
+    });
+
+    document.querySelectorAll('.product-card[data-code]').forEach((card) => {
+        const code = (card.dataset.code || '').trim().toUpperCase();
+        const p = t.products[code];
+        if (!p) return;
+
+        const titleEl = card.querySelector('.product-title');
+        const descEls = card.querySelectorAll('.product-description');
+        if (titleEl) titleEl.textContent = p.title;
+        if (descEls[0]) descEls[0].textContent = p.desc;
+        if (descEls[1]) descEls[1].textContent = p.bullets;
+    });
+
+    initAvailabilityBadges(normalized);
+
+    const viewerModal = document.getElementById('teximZoomViewerModal');
+    if (viewerModal && viewerModal.classList.contains('active') && viewerGallery.length) {
+        const sourceCard = viewerSourceCard;
+        const activeSrc = viewerGallery[viewerIndex] ? viewerGallery[viewerIndex].src : '';
+        if (sourceCard) {
+            viewerGallery = getCardGallery(sourceCard, activeSrc);
+            const matchedIdx = viewerGallery.findIndex(item => item.src === activeSrc);
+            viewerIndex = matchedIdx >= 0 ? matchedIdx : 0;
+            renderViewerThumbs(viewerModal);
+            showViewerSlide(viewerIndex);
+        }
+    }
+}
+
+function initAvailabilityBadges(lang = getCurrentLang()) {
+    const t = getDict(lang);
+
     document.querySelectorAll('.product-card').forEach((card) => {
         const detailsCol = card.querySelector('.product-details-col');
         const descEl = card.querySelector('.product-description');
@@ -21,17 +275,24 @@ function initAvailabilityBadges() {
 
         badge.classList.toggle('is-in-stock', isInStock);
         badge.classList.toggle('is-import', !isInStock);
-        badge.textContent = isInStock
-            ? 'In stock · Delivery up to 2-3 business days'
-            : 'Imported on order · Delivery up to 14 days';
+        badge.textContent = isInStock ? t['stock.inStock'] : t['stock.import'];
     });
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-    initAvailabilityBadges();
+    const initialLang = getCurrentLang();
+    initAvailabilityBadges(initialLang);
+    applyLanguage(initialLang);
 
-    // Клик върху цветен квадрат -> сменя снимката, активира квадрата и синхронизира миниатюрата
     document.addEventListener('click', (e) => {
+        const langBtn = e.target.closest('.lang-btn');
+        if (langBtn) {
+            e.preventDefault();
+            applyLanguage(langBtn.dataset.lang);
+            return;
+        }
+
+        // Клик върху цветен квадрат -> сменя снимката, активира квадрата и синхронизира миниатюрата
         const clickedSwatch = e.target.closest('.color-swatch');
         if (clickedSwatch) {
             e.preventDefault();
@@ -187,13 +448,14 @@ function getCardGallery(card, fallbackSrc) {
     const code = card.dataset.code || '';
     const thumbs = Array.from(card.querySelectorAll('.product-thumbs .thumb'));
     const swatches = Array.from(card.querySelectorAll('.color-swatch'));
+    const t = getDict();
 
     const items = thumbs.map((thumb) => {
         const src = thumb.getAttribute('src');
         const matchingSwatch = swatches.find(s => s.getAttribute('data-img') === src);
         let label = code;
-        if (src && src.includes('/size/')) label = `${code} — Size Guide`;
-        else if (src && src.includes('/care/')) label = `${code} — Care Instructions`;
+        if (src && src.includes('/size/')) label = `${code} — ${t['modal.sizeGuide']}`;
+        else if (src && src.includes('/care/')) label = `${code} — ${t['modal.careInstructions']}`;
         else if (matchingSwatch) label = `${code} — ${matchingSwatch.getAttribute('data-color')}`;
         return {
             src,
@@ -396,6 +658,7 @@ function attachTouchZoomAndSwipe(viewerContainer, viewerImage) {
 }
 
 function openImageViewer(imageSrcOrGallery, startIndex = 0, sourceCard = null) {
+    const t = getDict();
     let viewerModal = document.getElementById('teximZoomViewerModal');
 
     if (!viewerModal) {
@@ -404,14 +667,14 @@ function openImageViewer(imageSrcOrGallery, startIndex = 0, sourceCard = null) {
         viewerModal.className = 'product-modal zoom-modal';
         viewerModal.innerHTML = `
             <div class="modal-overlay" onclick="closeImageViewer()"></div>
-            <div class="modal-content zoom-modal-box" style="max-width: 900px; padding: 2rem 1.5rem 1.5rem 1.5rem; text-align: center;">
-                <button type="button" class="modal-close-btn zoom-modal-close" onclick="closeImageViewer()" aria-label="Close">&times;</button>
+            <div class="modal-content zoom-modal-box" role="dialog" aria-modal="true" aria-label="${t['modal.ariaLabel']}" style="max-width: 900px; padding: 2rem 1.5rem 1.5rem 1.5rem; text-align: center;">
+                <button type="button" class="modal-close-btn zoom-modal-close" onclick="closeImageViewer()" aria-label="${t['modal.close']}">&times;</button>
                 <div class="zoom-stage-wrap">
-                    <button type="button" class="zoom-nav-btn zoom-nav-prev" aria-label="Previous image">&#8249;</button>
+                    <button type="button" class="zoom-nav-btn zoom-nav-prev" aria-label="${t['modal.prev']}">&#8249;</button>
                     <div id="teximZoomContainer" class="zoom-container zoom-stage">
                         <img id="teximZoomImg" class="zoomable-img" src="" alt="Zoom Preview">
                     </div>
-                    <button type="button" class="zoom-nav-btn zoom-nav-next" aria-label="Next image">&#8250;</button>
+                    <button type="button" class="zoom-nav-btn zoom-nav-next" aria-label="${t['modal.next']}">&#8250;</button>
                 </div>
                 <div id="teximZoomThumbs" class="zoom-thumbs"></div>
                 <div id="teximZoomCaption" class="zoom-caption"></div>
@@ -465,6 +728,15 @@ function openImageViewer(imageSrcOrGallery, startIndex = 0, sourceCard = null) {
 
             attachTouchZoomAndSwipe(viewerContainer, viewerImage);
         }
+    } else {
+        const box = viewerModal.querySelector('.modal-content');
+        const closeBtn = viewerModal.querySelector('.zoom-modal-close');
+        const prevBtn = viewerModal.querySelector('.zoom-nav-prev');
+        const nextBtn = viewerModal.querySelector('.zoom-nav-next');
+        if (box) box.setAttribute('aria-label', t['modal.ariaLabel']);
+        if (closeBtn) closeBtn.setAttribute('aria-label', t['modal.close']);
+        if (prevBtn) prevBtn.setAttribute('aria-label', t['modal.prev']);
+        if (nextBtn) nextBtn.setAttribute('aria-label', t['modal.next']);
     }
 
     viewerSourceCard = sourceCard || null;
