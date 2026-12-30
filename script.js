@@ -183,6 +183,24 @@ function getDict(lang = getCurrentLang()) {
     return TRANSLATIONS[lang] || TRANSLATIONS.en;
 }
 
+function applyLanguageImages(lang) {
+    const attr = lang === 'bg' ? 'data-src-bg' : 'data-src-en';
+
+    document.querySelectorAll('img[data-src-en][data-src-bg]').forEach((img) => {
+        const nextSrc = img.getAttribute(attr);
+        if (!nextSrc) return;
+
+        const prevSrc = img.getAttribute('src');
+        img.setAttribute('src', nextSrc);
+
+        const card = img.closest('.product-card');
+        const mainImg = card ? card.querySelector('.product-img') : null;
+        if (card && mainImg && prevSrc && mainImg.getAttribute('src') === prevSrc) {
+            applyCardImage(mainImg, nextSrc);
+        }
+    });
+}
+
 function applyLanguage(lang) {
     const normalized = lang === 'bg' ? 'bg' : 'en';
     const t = getDict(normalized);
@@ -236,12 +254,21 @@ function applyLanguage(lang) {
         if (descEls[1]) descEls[1].textContent = p.bullets;
     });
 
+    applyLanguageImages(normalized);
     initAvailabilityBadges(normalized);
 
     const viewerModal = document.getElementById('teximZoomViewerModal');
     if (viewerModal && viewerModal.classList.contains('active') && viewerGallery.length) {
         const sourceCard = viewerSourceCard;
-        const activeSrc = viewerGallery[viewerIndex] ? viewerGallery[viewerIndex].src : '';
+        const currentItem = viewerGallery[viewerIndex];
+        let activeSrc = currentItem ? currentItem.src : '';
+
+        if (activeSrc.includes('file/size/')) {
+            activeSrc = normalized === 'bg' ? 'file/size/SizeBG.webp' : 'file/size/SizeEN.webp';
+        } else if (activeSrc.includes('file/care/')) {
+            activeSrc = normalized === 'bg' ? 'file/care/CareBG.webp' : 'file/care/CareEN.webp';
+        }
+
         if (sourceCard) {
             viewerGallery = getCardGallery(sourceCard, activeSrc);
             const matchedIdx = viewerGallery.findIndex(item => item.src === activeSrc);
