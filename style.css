@@ -39,6 +39,8 @@
 
     /* Равно отстояние между 3-те информационни полета */
     --info-block-gap: clamp(0.75rem, 1.1vw, 1.05rem);
+    /* Равно отстояние над и под баджа за наличност */
+    --availability-gap: clamp(0.42rem, 0.62vw, 0.58rem);
 }
 
 body {
@@ -465,7 +467,7 @@ body {
     z-index: 2;
 }
 
-/* Поле 1: Код + Име + Цена + Ключови характеристики (сбити заедно) */
+/* Поле 1: Код + Име + Цена + Характеристики — еднакъв размер и плътен ритъм */
 .product-info {
     width: 100%;
     display: flex;
@@ -478,22 +480,22 @@ body {
 .product-text {
     display: flex;
     flex-direction: column;
-    gap: 0.12rem;
+    gap: 0.14rem;
     text-align: left;
     min-width: 0;
     width: 100%;
 }
 
 .product-code {
-    font-size: clamp(0.84rem, 0.95vw, 0.92rem);
+    font-size: clamp(0.92rem, 1.04vw, 1rem);
     font-weight: 800;
     color: #000000;
-    line-height: 1.15;
-    letter-spacing: 0.3px;
+    line-height: 1.2;
+    letter-spacing: 0.25px;
 }
 
 .product-title {
-    font-size: clamp(0.98rem, 1.15vw, 1.1rem);
+    font-size: clamp(0.92rem, 1.04vw, 1rem);
     color: #222222;
     font-weight: 700;
     line-height: 1.2;
@@ -505,43 +507,43 @@ body {
     align-items: baseline;
     flex-wrap: wrap;
     gap: 0.45rem;
-    margin-top: 0.08rem;
+    margin-top: 0;
 }
 
 .product-card-price {
-    font-size: clamp(0.92rem, 1.06vw, 1.02rem);
+    font-size: clamp(0.92rem, 1.04vw, 1rem);
     font-weight: 700;
     color: #d32f2f;
     letter-spacing: 0.2px;
     font-family: system-ui, -apple-system, sans-serif;
-    line-height: 1.15;
+    line-height: 1.2;
 }
 
 .product-old-price {
-    font-size: clamp(0.86rem, 0.96vw, 0.94rem);
+    font-size: clamp(0.92rem, 1.04vw, 1rem);
     font-weight: 700;
     color: #555555;
     text-decoration: line-through;
     letter-spacing: 0.2px;
     font-family: system-ui, -apple-system, sans-serif;
-    line-height: 1.15;
+    line-height: 1.2;
 }
 
 .product-specs-inline {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.45rem;
     font-family: system-ui, -apple-system, sans-serif;
-    font-size: clamp(0.8rem, 0.94vw, 0.88rem);
+    font-size: clamp(0.92rem, 1.04vw, 1rem);
     font-weight: 700;
     color: #666666;
     text-transform: uppercase;
     flex-wrap: wrap;
     line-height: 1.2;
-    margin-top: 0.04rem;
+    margin-top: 0;
 }
 
-/* Поле 2: Цветове + Наличност + Описание (сбити вътре в полето) */
+/* Поле 2: Цветове + Наличност + Описание */
 .color-swatches-block {
     margin: 0;
     width: 100%;
@@ -551,11 +553,11 @@ body {
 
 .color-swatches-label {
     font-family: system-ui, -apple-system, sans-serif;
-    font-size: clamp(0.8rem, 0.94vw, 0.88rem);
+    font-size: clamp(0.9rem, 1.02vw, 0.98rem);
     font-weight: 700;
     letter-spacing: 0.35px;
     color: #000000;
-    margin-bottom: 0.28rem;
+    margin-bottom: 0.3rem;
     line-height: 1.2;
 }
 
@@ -598,13 +600,13 @@ body {
     box-shadow: 0 0 0 1px #ffffff inset;
 }
 
-/* AVAILABILITY MARKER */
+/* AVAILABILITY MARKER — еднакво отстояние над и под баджа */
 .product-availability {
     display: inline-flex;
     align-items: center;
     gap: 0.42rem;
     max-width: 100%;
-    margin: 0;
+    margin: calc(var(--availability-gap) - var(--info-block-gap)) 0 0;
     padding: 0.24rem 0.65rem;
     border-radius: 999px;
     font-family: system-ui, -apple-system, sans-serif;
@@ -664,9 +666,9 @@ body {
     overflow-wrap: break-word;
 }
 
-/* По-плътно отстояние между наличността и описанието в Поле 2 */
+/* Еднакво отстояние под баджа и над описанието в Поле 2 */
 .product-availability + .product-description {
-    margin-top: calc(var(--info-block-gap) * -0.55);
+    margin-top: calc(var(--availability-gap) - var(--info-block-gap));
 }
 
 /* По-плътно отстояние между заглавието „ДЕТАЙЛИ ЗА ПРОДУКТА“ и списъка в Поле 3 */
@@ -980,6 +982,7 @@ body {
 @media (max-width: 900px) {
     :root {
         --info-block-gap: 0.8rem;
+        --availability-gap: 0.45rem;
     }
 
     .navbar {
@@ -1094,16 +1097,16 @@ body {
 
     .product-info { width: 100%; gap: 0.25rem; }
     .product-text { width: 100%; gap: 0.14rem; }
-    .product-code { font-size: 0.86rem; line-height: 1.15; letter-spacing: 0.3px; }
-    .product-title { font-size: 1.02rem; font-weight: 700; color: #222222; line-height: 1.22; }
-    .product-card-price-wrapper { gap: 0.45rem; margin-top: 0.1rem; }
-    .product-card-price { font-size: 0.96rem; line-height: 1.15; }
-    .product-old-price { font-size: 0.88rem; line-height: 1.15; }
-    .product-specs-inline { font-size: 0.82rem; gap: 0.5rem; margin-top: 0.04rem; line-height: 1.2; }
+    .product-code { font-size: 0.94rem; line-height: 1.2; letter-spacing: 0.25px; }
+    .product-title { font-size: 0.94rem; font-weight: 700; color: #222222; line-height: 1.2; }
+    .product-card-price-wrapper { gap: 0.45rem; margin-top: 0; }
+    .product-card-price { font-size: 0.94rem; line-height: 1.2; }
+    .product-old-price { font-size: 0.94rem; line-height: 1.2; }
+    .product-specs-inline { font-size: 0.94rem; gap: 0.45rem; margin-top: 0; line-height: 1.2; }
     .color-swatches-block { margin: 0; }
-    .color-swatches-label { font-size: 0.84rem; margin-bottom: 0.28rem; line-height: 1.2; }
+    .color-swatches-label { font-size: 0.92rem; margin-bottom: 0.3rem; line-height: 1.2; }
     .color-swatch { width: 20px; height: 20px; }
-    .product-availability { margin: 0; padding: 0.22rem 0.6rem; font-size: 0.69rem; line-height: 1.2; }
+    .product-availability { margin: calc(var(--availability-gap) - var(--info-block-gap)) 0 0; padding: 0.22rem 0.6rem; font-size: 0.69rem; line-height: 1.2; }
     .product-sub-heading { font-size: 0.8rem; margin: 0; line-height: 1.2; }
     .product-description { font-size: 0.85rem; line-height: 1.36; margin: 0; }
 
