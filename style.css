@@ -41,7 +41,7 @@
     --text-info: clamp(0.92rem, 1.04vw, 1rem);
     --text-label: clamp(0.92rem, 1.04vw, 1rem);
     --text-body: clamp(0.8rem, 0.92vw, 0.88rem);
-    --text-badge: clamp(0.8rem, 0.92vw, 0.88rem);
+    --text-badge: clamp(0.74rem, 0.84vw, 0.8rem);
 
     /* Еднакви отстояния за червените и сините маркировки */
     --info-gap: clamp(0.5rem, 0.72vw, 0.68rem);
@@ -616,12 +616,13 @@ body {
     box-shadow: 0 0 0 1px #ffffff inset;
 }
 
-/* Сини отстояния: еднакво над и под баджа за наличност */
+/* Сини отстояния: компактна капсула с точка до текста */
 .product-availability {
     display: inline-flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: center;
     gap: 0.42rem;
+    width: fit-content;
     max-width: 100%;
     margin: var(--blue-gap) 0;
     padding: 0.24rem 0.65rem;
@@ -636,10 +637,10 @@ body {
 
 .product-availability::before {
     content: "";
+    flex: 0 0 7px;
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    flex-shrink: 0;
 }
 
 .product-availability.is-in-stock {
@@ -1000,8 +1001,8 @@ body {
     :root {
         --text-info: 0.94rem;
         --text-label: 0.94rem;
-        --text-body: 0.82rem;
-        --text-badge: 0.82rem;
+        --text-body: 0.84rem;
+        --text-badge: 0.72rem;
         --info-gap: 0.5rem;
         --red-gap: var(--info-gap);
         --blue-gap: var(--info-gap);
@@ -1131,7 +1132,17 @@ body {
     .color-swatches-block { margin: 0; }
     .color-swatches-label { font-size: var(--text-label); margin-bottom: 0.28rem; line-height: 1.2; }
     .color-swatch { width: 20px; height: 20px; }
-    .product-availability { margin: var(--blue-gap) 0; padding: 0.24rem 0.65rem; font-size: var(--text-badge); line-height: 1.25; }
+    .product-availability {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        width: fit-content;
+        max-width: 100%;
+        margin: var(--blue-gap) 0;
+        padding: 0.24rem 0.65rem;
+        font-size: var(--text-badge);
+        line-height: 1.25;
+    }
     .product-sub-heading { font-size: var(--text-label); margin: 0; line-height: 1.2; }
     .product-description { font-size: var(--text-body); line-height: 1.32; margin: 0; }
     .product-description + .product-sub-heading { margin-top: var(--red-gap); }
