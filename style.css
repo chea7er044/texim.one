@@ -211,11 +211,12 @@ body {
     padding: 0 var(--content-pad-x);
 }
 
-/* COVER BANNERS */
+/* COVER BANNERS — еднакво хоризонтално подравняване с картите */
 .cover-banner {
     width: 100%;
     max-width: 100%;
-    margin: 0 0 var(--section-gap) 0;
+    margin: 0;
+    padding: 0 var(--card-pad-x);
     border-radius: var(--radius-cover);
     overflow: hidden;
     background-color: transparent;
@@ -226,6 +227,7 @@ body {
     width: 100%;
     max-width: 100%;
     margin: 0;
+    padding: 0 var(--card-pad-x);
 }
 
 .cover-banner-hoodie-side {
@@ -270,6 +272,7 @@ body {
     row-gap: var(--gap-grid-row);
     justify-items: stretch;
     align-items: stretch;
+    margin-top: var(--section-gap);
 }
 
 @media (min-width: 901px) {
@@ -277,21 +280,16 @@ body {
     .cover-banner-mid {
         width: 100%;
         max-width: 100%;
-        margin-left: 0;
-        margin-right: 0;
-    }
-
-    .cover-banner {
-        margin-bottom: var(--section-gap);
+        margin: 0;
+        padding: 0 var(--card-pad-x);
     }
 
     .cover-banner-mid {
         grid-column: 1 / -1;
         grid-row: 2;
-        margin: 0;
     }
 
-    /* Вертикално центрирано спрямо голямото изображение на худито (компенсира лентата с миниатюри) */
+    /* Центрирано спрямо колоната без да чупи вертикалното отстояние на реда */
     .cover-banner-hoodie-side {
         grid-column: 2;
         grid-row: 4;
@@ -304,7 +302,7 @@ body {
         justify-self: stretch;
         align-self: center;
         align-items: center;
-        transform: translateY(calc(var(--thumbs-strip-h) / -2));
+        transform: none;
     }
 
     .product-card[data-code="N7200"] { grid-column: 1; grid-row: 1; }
@@ -1042,8 +1040,8 @@ body {
         border-radius: var(--radius-cover-mobile);
     }
 
-    .cover-banner { margin-bottom: var(--section-gap); }
-    .cover-banner-mid { margin-bottom: 0; }
+    .cover-banner { margin-bottom: 0; padding: 0; }
+    .cover-banner-mid { margin-bottom: 0; padding: 0; }
 
     .cover-banner-hoodie-side {
         order: 0;
