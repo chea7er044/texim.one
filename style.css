@@ -39,9 +39,9 @@
 
     /* Типография на продуктовите детайли (синхронизирана за десктоп и мобилно) */
     --text-info: clamp(0.92rem, 1.04vw, 1rem);
-    --text-label: clamp(0.84rem, 0.96vw, 0.92rem);
+    --text-label: clamp(0.92rem, 1.04vw, 1rem);
     --text-body: clamp(0.8rem, 0.92vw, 0.88rem);
-    --text-badge: clamp(0.7rem, 0.8vw, 0.76rem);
+    --text-badge: clamp(0.8rem, 0.92vw, 0.88rem);
 
     /* Еднакви отстояния за червените и сините маркировки */
     --info-gap: clamp(0.5rem, 0.72vw, 0.68rem);
@@ -619,6 +619,7 @@ body {
 /* Сини отстояния: еднакво над и под баджа за наличност */
 .product-availability {
     display: inline-flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 0.42rem;
     max-width: 100%;
@@ -630,7 +631,7 @@ body {
     font-weight: 700;
     letter-spacing: 0.3px;
     text-transform: uppercase;
-    line-height: 1.2;
+    line-height: 1.25;
 }
 
 .product-availability::before {
@@ -998,9 +999,9 @@ body {
 @media (max-width: 900px) {
     :root {
         --text-info: 0.94rem;
-        --text-label: 0.86rem;
-        --text-body: 0.85rem;
-        --text-badge: 0.72rem;
+        --text-label: 0.94rem;
+        --text-body: 0.82rem;
+        --text-badge: 0.82rem;
         --info-gap: 0.5rem;
         --red-gap: var(--info-gap);
         --blue-gap: var(--info-gap);
@@ -1130,7 +1131,7 @@ body {
     .color-swatches-block { margin: 0; }
     .color-swatches-label { font-size: var(--text-label); margin-bottom: 0.28rem; line-height: 1.2; }
     .color-swatch { width: 20px; height: 20px; }
-    .product-availability { margin: var(--blue-gap) 0; padding: 0.22rem 0.6rem; font-size: var(--text-badge); line-height: 1.2; }
+    .product-availability { margin: var(--blue-gap) 0; padding: 0.24rem 0.65rem; font-size: var(--text-badge); line-height: 1.25; }
     .product-sub-heading { font-size: var(--text-label); margin: 0; line-height: 1.2; }
     .product-description { font-size: var(--text-body); line-height: 1.32; margin: 0; }
     .product-description + .product-sub-heading { margin-top: var(--red-gap); }
