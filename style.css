@@ -308,6 +308,21 @@ body {
     .product-card[data-code="N9087"] { grid-column: 2; grid-row: 3; }
     .product-card[data-code="N9307"] { grid-column: 1; grid-row: 4; }
 
+    /* Изравняване на отстоянието между суитшъртите (ред 3) и худито (ред 4) */
+    .product-card[data-code="N9007"],
+    .product-card[data-code="N9087"] {
+        padding-bottom: 0;
+    }
+
+    .product-card[data-code="N9307"] {
+        padding-top: 0;
+    }
+
+    .product-card[data-code="N9007"] .product-thumbs,
+    .product-card[data-code="N9087"] .product-thumbs {
+        padding-bottom: 0;
+    }
+
     .product-media-col {
         gap: 0.06rem;
     }
@@ -1074,6 +1089,15 @@ body {
         padding: 0.5rem 0.55rem 0.7rem;
         border-radius: var(--radius-cover-mobile);
         width: 100%;
+    }
+
+    /* Изравняване на отстоянието между суитшъртите и худито на мобилно */
+    .product-card[data-code="N9087"] {
+        padding-bottom: 0.2rem;
+    }
+
+    .product-card[data-code="N9307"] {
+        padding-top: 0.2rem;
     }
 
     .product-media-col {
