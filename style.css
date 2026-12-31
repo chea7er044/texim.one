@@ -30,7 +30,8 @@
     --radius-cover-mobile: 10px;
 
     /* Единна скала на отстоянията */
-    --gap-grid-row: clamp(0.18rem, 0.35vw, 0.35rem);
+    --section-gap: clamp(0.45rem, 0.9vw, 0.85rem);
+    --gap-grid-row: var(--section-gap);
     --gap-grid-col: clamp(0.5rem, 0.9vw, 0.85rem);
     --card-pad-y: clamp(0.35rem, 0.65vw, 0.6rem);
     --card-pad-x: clamp(0.65rem, 1.15vw, 1.05rem);
@@ -213,7 +214,7 @@ body {
 /* COVER BANNERS */
 .cover-banner {
     width: 100%;
-    margin-bottom: 0.35rem;
+    margin-bottom: var(--section-gap);
     border-radius: var(--radius-cover);
     overflow: hidden;
     background-color: transparent;
@@ -275,7 +276,7 @@ body {
         max-width: calc(100% - clamp(1rem, 3vw, 3rem) + var(--content-pad-x) * 2);
         margin-left: calc(clamp(1rem, 3vw, 3rem) - var(--content-pad-x));
         margin-right: calc(clamp(1rem, 3vw, 3rem) - var(--content-pad-x));
-        margin-bottom: 0.35rem;
+        margin-bottom: var(--section-gap);
     }
 
     .cover-banner-mid {
@@ -939,7 +940,7 @@ body {
 /* FOOTER */
 .footer {
     background-color: var(--bg-color);
-    padding: 0.75rem 1rem;
+    padding: var(--section-gap) 1rem 0.75rem;
     margin-top: auto;
     width: 100%;
     position: relative;
@@ -999,6 +1000,8 @@ body {
 /* RESPONSIVE DESIGN */
 @media (max-width: 900px) {
     :root {
+        --section-gap: 0.55rem;
+        --gap-grid-row: var(--section-gap);
         --text-info: 0.94rem;
         --text-label: 0.94rem;
         --text-body: 0.84rem;
@@ -1034,13 +1037,14 @@ body {
         border-radius: var(--radius-cover-mobile);
     }
 
-    .cover-banner { margin-bottom: 0.3rem; }
+    .cover-banner { margin-bottom: var(--section-gap); }
     .cover-banner-mid { margin-bottom: 0; }
 
     .cover-banner-hoodie-side {
         order: 0;
         height: auto;
-        margin-bottom: 0.1rem;
+        margin-top: var(--section-gap);
+        margin-bottom: var(--section-gap);
         padding: 0.2rem 0;
         transform: none;
     }
@@ -1057,7 +1061,8 @@ body {
 
     .products-grid {
         grid-template-columns: minmax(0, 1fr);
-        gap: 0.4rem;
+        row-gap: var(--section-gap);
+        column-gap: 0.4rem;
         width: 100%;
     }
 
@@ -1224,7 +1229,7 @@ body {
         display: none !important;
     }
 
-    .footer { padding: 0.65rem 1rem; }
+    .footer { padding: var(--section-gap) 1rem 0.65rem; }
     .footer-legal { flex-direction: column; gap: 0.45rem; align-items: center; width: 100%; }
     .legal-link { width: 100%; text-align: center; font-size: 0.82rem; }
 }
