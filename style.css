@@ -30,7 +30,7 @@
     --radius-cover-mobile: 10px;
 
     /* Единна скала на отстоянията */
-    --section-gap: clamp(0.45rem, 0.9vw, 0.85rem);
+    --section-gap: clamp(0.75rem, 1.3vw, 1.25rem);
     --gap-grid-row: var(--section-gap);
     --gap-grid-col: clamp(0.5rem, 0.9vw, 0.85rem);
     --card-pad-y: clamp(0.35rem, 0.65vw, 0.6rem);
@@ -308,19 +308,15 @@ body {
     .product-card[data-code="N9087"] { grid-column: 2; grid-row: 3; }
     .product-card[data-code="N9307"] { grid-column: 1; grid-row: 4; }
 
-    /* Изравняване на отстоянието между суитшъртите (ред 3) и худито (ред 4) */
+    /* Нормален padding на картите + еднакъв въздух над N9307 спрямо банерите */
     .product-card[data-code="N9007"],
     .product-card[data-code="N9087"] {
-        padding-bottom: 0;
+        padding-bottom: var(--card-pad-y);
     }
 
     .product-card[data-code="N9307"] {
-        padding-top: 0;
-    }
-
-    .product-card[data-code="N9007"] .product-thumbs,
-    .product-card[data-code="N9087"] .product-thumbs {
-        padding-bottom: 0;
+        padding-top: var(--card-pad-y);
+        margin-top: calc(var(--section-gap) * 0.35);
     }
 
     .product-media-col {
@@ -1015,7 +1011,7 @@ body {
 /* RESPONSIVE DESIGN */
 @media (max-width: 900px) {
     :root {
-        --section-gap: 0.55rem;
+        --section-gap: 0.75rem;
         --gap-grid-row: var(--section-gap);
         --text-info: 0.94rem;
         --text-label: 0.94rem;
@@ -1072,7 +1068,12 @@ body {
         border-radius: var(--radius-cover-mobile);
     }
 
-    .cover-img { width: 100%; height: auto; object-fit: contain; border-radius: var(--radius-cover-mobile); }
+    .cover-img {
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+        border-radius: var(--radius-cover-mobile);
+    }
 
     .products-grid {
         grid-template-columns: minmax(0, 1fr);
@@ -1091,14 +1092,9 @@ body {
         width: 100%;
     }
 
-    /* Изравняване на отстоянието между суитшъртите и худито на мобилно */
-    .product-card[data-code="N9087"] {
-        padding-bottom: 0.2rem;
-    }
-
-    .product-card[data-code="N9307"] {
-        padding-top: 0.2rem;
-    }
+    /* Еднакво отстояние на мобилно между суитшъртите и худито */
+    .product-card[data-code="N9087"] { padding-bottom: 0.7rem; }
+    .product-card[data-code="N9307"] { padding-top: 0.5rem; margin-top: 0; }
 
     .product-media-col {
         order: 1;
@@ -1177,10 +1173,7 @@ body {
     .product-description + .product-sub-heading { margin-top: var(--red-gap); }
     .product-sub-heading + .product-description { margin-top: var(--details-heading-gap); }
 
-    .zoom-modal {
-        padding: 0.75rem;
-    }
-
+    .zoom-modal { padding: 0.75rem; }
     .zoom-modal-box {
         height: auto;
         max-height: 90dvh;
@@ -1188,7 +1181,6 @@ body {
         padding: 2.25rem 0.75rem 0.85rem;
         gap: 0.55rem;
     }
-
     .zoom-modal-close {
         top: 6px;
         right: 8px;
@@ -1200,12 +1192,7 @@ body {
         font-size: 1.6rem;
         z-index: 30;
     }
-
-    .zoom-stage-wrap {
-        flex: 0 1 auto;
-        width: 100%;
-    }
-
+    .zoom-stage-wrap { flex: 0 1 auto; width: 100%; }
     .zoom-stage {
         height: auto;
         aspect-ratio: 4 / 5;
@@ -1214,15 +1201,8 @@ body {
         cursor: default;
         touch-action: manipulation;
     }
-
-    .zoom-stage.zoomed,
-    .zoom-stage.is-zoomed {
-        touch-action: none;
-    }
-
-    .zoom-stage img,
-    .zoom-stage.zoomed img,
-    .zoom-stage.is-zoomed img {
+    .zoom-stage.zoomed, .zoom-stage.is-zoomed { touch-action: none; }
+    .zoom-stage img, .zoom-stage.zoomed img, .zoom-stage.is-zoomed img {
         border-radius: 0;
         transform-origin: center center;
         max-width: 100%;
@@ -1230,14 +1210,12 @@ body {
         width: auto;
         height: auto;
     }
-
     .zoom-thumbs {
         gap: 0.35rem;
         padding: 0.25rem 0.15rem 8px;
         scrollbar-gutter: stable;
         touch-action: pan-x;
     }
-
     .zoom-thumbs .zoom-thumb {
         flex: 0 0 52px;
         width: 52px;
@@ -1248,10 +1226,7 @@ body {
         border-width: 1.5px;
         touch-action: pan-x;
     }
-
-    .zoom-nav-btn {
-        display: none !important;
-    }
+    .zoom-nav-btn { display: none !important; }
 
     .footer { padding: var(--section-gap) 1rem 0.65rem; }
     .footer-legal { flex-direction: column; gap: 0.45rem; align-items: center; width: 100%; }
