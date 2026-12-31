@@ -1,4 +1,4 @@
-const IN_STOCK_CODES = new Set(['N7200']); // само унисекс тениските
+const IN_STOCK_CODES = new Set(['N7200', 'N7610']); // унисекс и дамски тениски
 
 const TRANSLATIONS = {
     en: {
