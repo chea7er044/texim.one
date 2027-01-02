@@ -1221,3 +1221,54 @@ body {
 @media (max-width: 420px) {
     .product-thumbs .thumb { width: 50px; height: 38px; }
 }
+
+/* ===== ПОПРАВКИ ПО ВИЗИЯТА ===== */
+
+:root {
+    --text-body: 0.93rem;
+    --details-heading-gap: 0.4rem;
+}
+
+/* Въздух между секциите */
+.cover-banner { margin-bottom: 1rem; }
+.cover-banner-mid { margin: 2.5rem 0 1rem; }
+.footer { padding-top: 2.5rem; }
+
+/* Йерархия: код < име < цена */
+.product-code { font-size: 0.8rem; color: #777; }
+.product-title { font-size: 1.15rem; color: #000; margin: 0.1rem 0 0.25rem; }
+.product-card-price { font-size: 1.3rem; }
+.product-old-price { font-size: 0.95rem; color: #777; }
+.product-specs-inline { font-size: 0.85rem; }
+
+/* Описание и детайли */
+.product-description { line-height: 1.5; }
+.product-description + .product-sub-heading { margin-top: 1rem; }
+.bullet { display: block; position: relative; padding-left: 0.9rem; }
+.bullet::before { content: "•"; position: absolute; left: 0; }
+
+/* Етикет за наличност на един ред */
+.product-availability {
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 0.8rem;
+}
+
+/* По-дискретен скролбар под миниатюрите */
+.product-thumbs { scrollbar-color: #ccc transparent; }
+
+@media (min-width: 901px) {
+    /* По-ниски банери: реже се само от долната страна */
+    .cover-banner:not(.cover-banner-hoodie-side) .cover-img {
+        aspect-ratio: 2828 / 680;
+        object-fit: cover;
+        object-position: center top;
+    }
+
+    /* Всички цветове на един ред при широк екран */
+    .color-swatches { gap: 5px; }
+
+    /* Снимката да не се разтяга според дължината на текста */
+    .product-media-col { height: auto; align-self: flex-start; }
+    .product-image-wrapper { flex: 0 0 auto; }
+}
