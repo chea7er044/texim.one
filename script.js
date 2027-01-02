@@ -1272,3 +1272,17 @@ body {
     .product-media-col { height: auto; align-self: flex-start; }
     .product-image-wrapper { flex: 0 0 auto; }
 }
+
+/* Донастройка: еднакви отстояния и по-спокоен текст */
+:root { --text-body: 0.88rem; }
+.product-description { line-height: 1.45; }
+.product-specs-inline { margin-top: 0.35rem; }
+.color-swatches-label { margin-bottom: 0.45rem; }
+.product-availability { margin: 0.75rem 0; }
+
+@media (min-width: 901px) {
+    .products-grid { row-gap: 2.5rem; }
+    .cover-banner { margin-bottom: 2.5rem; }
+    .cover-banner-mid { margin: 0; }
+    .footer { padding-top: 2.5rem; }
+}
