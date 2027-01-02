@@ -1,807 +1,1274 @@
-const IN_STOCK_CODES = new Set(['N7200', 'N7610']); // унисекс и дамски тениски
+/* FONT DECLARATION */
+@font-face {
+    font-family: 'Futura PT Bold';
+    src: url('/file/font/FuturaPTBold.otf') format('opentype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
 
-const TRANSLATIONS = {
-    en: {
-        metaTitle: 'TEXIM ONE | COLLECTION',
-        metaDescription: 'TEXIM ONE - T-Shirt, Sweatshirt and Hoodie',
-        ogTitle: 'TEXIM ONE - Collection',
-        ogDescription: 'The American Original Blank Apparel for Europe',
-        'header.promo': 'FREE BOX NOW DELIVERY & FREE 14-DAY RETURNS',
-        'header.orderOn': 'ORDER ON:',
-        'ui.colors': 'Colors:',
-        'ui.details': 'PRODUCT DETAILS',
-        'spec.oversized': 'OVERSIZED FIT',
-        'spec.gsm230': '230 G/M²',
-        'spec.gsm340': '340 G/M²',
-        'stock.inStock': 'In stock · Delivery up to 2-3 business days',
-        'stock.import': 'Imported on order · Delivery up to 14 days',
-        'footer.privacy': 'PRIVACY POLICY',
-        'footer.delivery': 'DELIVERY & RETURNS',
-        'footer.contact': 'CONTACT INFORMATION',
-        'footer.terms': 'GENERAL TERMS & CONDITIONS',
-        'modal.ariaLabel': 'Image zoom viewer',
-        'modal.close': 'Close',
-        'modal.prev': 'Previous image',
-        'modal.next': 'Next image',
-        'modal.sizeGuide': 'Size Guide',
-        'modal.careInstructions': 'Care Instructions',
-        products: {
-            N7200: {
-                title: 'Unisex Heavyweight T-Shirt',
-                desc: 'Heavyweight unisex T-Shirt with an oversized fit for the perfect relaxed style. The 100% combed cotton yarn provides a long lasting soft surface and a perfect base for printing.',
-                bullets: `- 100% ring-spun combed cotton; single jersey (Heather Gray: 90% cotton, 10% polyester)
-- dropped shoulder
-- relaxed, modern shape
-- tear-away size and care label in neckline
-- wide rib collar and cuffs
-- taped shoulder to shoulder
-- side seams`
-            },
-            N7610: {
-                title: 'Womens Heavyweight Boxy T-Shirt',
-                desc: 'Fashionable cropped T-Shirt for women, made from 100% heavy, ring-spun combed cotton for a soft, long lasting and smooth surface that serves as a perfect printing base.',
-                bullets: `- 100% ring-spun combed cotton; single jersey (Heather Gray: 90% cotton, 10% polyester)
-- dropped shoulder
-- modern cropped length
-- relaxed, modern shape
-- tear-away size and care label in neckline
-- wide rib collar
-- taped shoulder to shoulder
-- side seams`
-            },
-            N9007: {
-                title: 'Unisex Heavyweight Sweatshirt',
-                desc: 'Oversized unisex sweatshirt made from a heavy blend of combed cotton and polyester, finished with a printable half moon, wide ribbed cuffs, collar and waistband.',
-                bullets: `- 80% combed cotton, 20% polyester; ring-spun; 3-thread-fleece (Heather Gray: 75% cotton, 25% polyester)
-- brushed inside
-- dropped shoulder
-- tear-away size and care label in neckline
-- half-moon in centre back for customisation
-- tone-on-tone neck tape`
-            },
-            N9087: {
-                title: 'Womens Heavyweight Sweatshirt',
-                desc: 'Fashionable cropped sweatshirt for women made from a heavy blend of combed cotton and polyester, finished with a printable half moon, wide ribbed cuffs, collar and waistband.',
-                bullets: `- 80% combed cotton, 20% polyester; ring-spun; 3-thread-fleece (Heather Gray: 75% cotton, 25% polyester)
-- brushed inside
-- dropped shoulder
-- modern cropped length
-- relaxed, modern shape
-- tear-away size and care label in neckline
-- wide rib cuffs, collar and waistband with elastane
-- tone-on-tone neck tape`
-            },
-            N9307: {
-                title: 'Unisex Heavyweight Hoodie',
-                desc: 'Oversized unisex sweat hoodie made from a heavy blend of combed cotton and polyester, finished with a double layered hood, a printable half moon, wide ribbed cuffs, collar and waistband.',
-                bullets: `- 80% combed cotton, 20% polyester; ring-spun; 3-thread-fleece (Heather Gray: 75% cotton, 25% polyester)
-- brushed inside
-- dropped shoulder
-- relaxed, modern shape
-- tear-away size and care label in neckline
-- half-moon in centre back for customisation
-- double fabric hood without drawcord
-- kangaroo pocket`
-            }
-        }
-    },
-    bg: {
-        metaTitle: 'ТЕКСИМ УАН | КОЛЕКЦИЯ',
-        metaDescription: 'ТЕКСИМ УАН - Тениски, суитшърти и худита',
-        ogTitle: 'ТЕКСИМ УАН - Колекция',
-        ogDescription: 'Американски изчистени облекла за Европа',
-        'header.promo': 'БЕЗПЛАТНА BOX NOW ДОСТАВКА & БЕЗПЛАТНО ВРЪЩАНЕ ДО 14 ДНИ',
-        'header.orderOn': 'ПОРЪЧАЙ В:',
-        'ui.colors': 'Цветове:',
-        'ui.details': 'ДЕТАЙЛИ ЗА ПРОДУКТА',
-        'spec.oversized': 'ОВЪРСАЙЗ КРОЙКА',
-        'spec.gsm230': '230 Г/М²',
-        'spec.gsm340': '340 Г/М²',
-        'stock.inStock': 'Налично · Доставка до 2-3 работни дни',
-        'stock.import': 'По заявка · Доставка до 14 дни',
-        'footer.privacy': 'ПОВЕРИТЕЛНОСТ',
-        'footer.delivery': 'ДОСТАВКА И ВРЪЩАНЕ',
-        'footer.contact': 'КОНТАКТИ',
-        'footer.terms': 'ОБЩИ УСЛОВИЯ',
-        'modal.ariaLabel': 'Преглед на изображението',
-        'modal.close': 'Затвори',
-        'modal.prev': 'Предишно изображение',
-        'modal.next': 'Следващо изображение',
-        'modal.sizeGuide': 'Таблица с размери',
-        'modal.careInstructions': 'Инструкции за поддръжка',
-        products: {
-            N7200: {
-                title: 'Унисекс Хеви Тениска',
-                desc: 'Хеви унисекс тениска с овърсайз кройка за свободен стил. 100% пениран памук осигурява мека, устойчива повърхност и отлична основа за брандиране.',
-                bullets: `- 100% пениран памук (предена на пръстен), единично трико (Heather Gray: 90% памук, 10% полиестер)
-- паднало рамо
-- свободна, модерна форма
-- откъсващ се етикет за размер и поддръжка
-- широка оребрена яка и маншети
-- подсилен шев рамо до рамо
-- странични шевове`
-            },
-            N7610: {
-                title: 'Дамска Хеви Бокси Тениска',
-                desc: 'Модерна скъсена дамска тениска от 100% тежък пениран памук за мека, дълготрайна и гладка повърхност, подходяща за печат.',
-                bullets: `- 100% пениран памук (предена на пръстен), единично трико (Heather Gray: 90% памук, 10% полиестер)
-- паднало рамо
-- модерна скъсена дължина
-- свободна, модерна форма
-- откъсващ се етикет за размер и поддръжка
-- широка оребрена яка
-- подсилен шев рамо до рамо
-- странични шевове`
-            },
-            N9007: {
-                title: 'Унисекс Хеви Суитшърт',
-                desc: 'Овърсайз унисекс суитшърт от плътна смес пениран памук и полиестер, с място за печат отвътре на тила и широки оребрени маншети, яка и ластик в талията.',
-                bullets: `- 80% пениран памук, 20% полиестер; 3-нишково трико (Heather Gray: 75% памук, 25% полиестер)
-- мъхеста вътрешна част
-- паднало рамо
-- откъсващ се етикет за размер и поддръжка
-- полумесец в центъра на гърба за персонализация
-- лента на врата тон в тон`
-            },
-            N9087: {
-                title: 'Дамски Хеви Суитшърт',
-                desc: 'Модерен скъсен дамски суитшърт от плътна смес пениран памук и полиестер, с широки рипсени маншети, яка и ластик в талията с еластан.',
-                bullets: `- 80% пениран памук, 20% полиестер; 3-нишково трико (Heather Gray: 75% памук, 25% полиестер)
-- мъхеста вътрешна част
-- паднало рамо
-- модерна скъсена дължина
-- свободна, модерна форма
-- откъсващ се етикет за размер и поддръжка
-- широки оребрени маншети, яка и ластик в талията с еластан
-- лента на врата тон в тон`
-            },
-            N9307: {
-                title: 'Унисекс Хеви Худи',
-                desc: 'Овърсайз унисекс худи от плътна смес пениран памук и полиестер, с двуслойна качулка без връзки, полумесец за печат, широки оребрени маншети, яка и ластик в талията.',
-                bullets: `- 80% пениран памук, 20% полиестер; 3-нишково трико (Heather Gray: 75% памук, 25% полиестер)
-- мъхеста вътрешна част
-- паднало рамо
-- откъсващ се етикет за размер и поддръжка
-- полумесец в центъра на гърба за персонализация
-- двуслойна качулка без връзки
-- кенгуру джоб`
-            }
-        }
+/* CSS RESET & VARIABLES */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Futura PT Bold', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+:root {
+    --bg-color: #ffffff;
+    --text-color: #000000;
+    --border-color: #000000;
+    --socials-gap: 0.5rem;
+    --header-text-size: clamp(0.78rem, 1.05vw, 1rem);
+    --content-max-width: 1540px;
+    --content-pad-x: clamp(0.6rem, 2vw, 2rem);
+    --cover-aspect: 2828 / 828;
+    --radius-cover: 14px;
+    --radius-cover-mobile: 10px;
+
+    /* Единна скала на отстоянията */
+    --section-gap: clamp(0.45rem, 0.75vw, 0.7rem);
+    --gap-grid-row: var(--section-gap);
+    --gap-grid-col: clamp(0.5rem, 0.9vw, 0.85rem);
+    --card-pad-y: clamp(0.35rem, 0.6vw, 0.55rem);
+    --card-pad-x: clamp(0.65rem, 1.15vw, 1.05rem);
+    --card-gap: clamp(0.7rem, 1.25vw, 1.25rem);
+    --thumbs-strip-h: 52px;
+
+    /* Типография на продуктовите детайли (синхронизирана за десктоп и мобилно) */
+    --text-info: clamp(0.92rem, 1.04vw, 1rem);
+    --text-label: clamp(0.92rem, 1.04vw, 1rem);
+    --text-body: clamp(0.8rem, 0.92vw, 0.88rem);
+    --text-badge: clamp(0.74rem, 0.84vw, 0.8rem);
+
+    /* Еднакви отстояния за червените и сините маркировки */
+    --info-gap: clamp(0.5rem, 0.72vw, 0.68rem);
+    --red-gap: var(--info-gap);
+    --blue-gap: var(--info-gap);
+    --details-heading-gap: 0.24rem;
+
+    /* Съвместимост с променливите */
+    --info-block-gap: var(--red-gap);
+    --availability-gap: var(--blue-gap);
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    line-height: 1.35;
+    overflow-x: clip;
+}
+
+/* HEADER & NAVIGATION */
+.header {
+    background-color: var(--bg-color);
+    position: relative;
+    z-index: 1000;
+}
+
+.navbar {
+    max-width: var(--content-max-width);
+    width: 100%;
+    margin: 0 auto;
+    padding: 0.75rem clamp(1rem, 3vw, 3rem);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: clamp(0.75rem, 1.5vw, 1.5rem);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    flex-shrink: 0;
+    gap: 0.6rem;
+}
+
+.logo-img {
+    height: 35px;
+    width: auto;
+    display: block;
+}
+
+.logo-text {
+    font-family: 'Futura PT Bold', sans-serif;
+    font-size: clamp(1.55rem, 2.2vw, 1.9rem);
+    font-weight: 800;
+    color: var(--text-color);
+    letter-spacing: 0.5px;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.header-center-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    min-width: 0;
+    padding: 0 clamp(0.5rem, 1.5vw, 1.5rem);
+    font-size: var(--header-text-size);
+    font-weight: 700;
+    color: #000000;
+    font-family: system-ui, -apple-system, sans-serif;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    text-align: center;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.header-socials {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--socials-gap);
+    flex-shrink: 0;
+}
+
+.header-order-label {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: var(--header-text-size);
+    font-weight: 700;
+    color: #000000;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    margin-right: 0.15rem;
+}
+
+.social-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    line-height: 1;
+    height: 24px;
+}
+
+.social-icon img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    display: block;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.social-icon:hover img {
+    opacity: 0.6;
+    transform: translateY(-1px);
+}
+
+/* LANGUAGE SWITCHER */
+.lang-switcher {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-left: 0.35rem;
+    flex-shrink: 0;
+}
+
+.lang-btn {
+    appearance: none;
+    -webkit-appearance: none;
+    background: transparent;
+    border: 1px solid #000000;
+    border-radius: 4px;
+    padding: 0.2rem 0.45rem;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #000000;
+    cursor: pointer;
+    line-height: 1.1;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.lang-btn.active {
+    background: #000000;
+    color: #ffffff;
+}
+
+/* MAIN CONTENT AREA */
+.page-content {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.products-section {
+    max-width: var(--content-max-width);
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 var(--content-pad-x);
+}
+
+/* COVER BANNERS — еднакво хоризонтално подравняване и вертикален ритъм */
+.cover-banner {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 0 var(--section-gap) 0;
+    padding: 0 var(--card-pad-x);
+    border-radius: var(--radius-cover);
+    overflow: hidden;
+    background-color: transparent;
+}
+
+.cover-banner-mid {
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0 var(--card-pad-x);
+}
+
+.cover-banner-hoodie-side {
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: var(--card-pad-y) var(--card-pad-x);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+    border-radius: var(--radius-cover);
+    overflow: hidden;
+}
+
+.cover-banner-hoodie-side .cover-img {
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    aspect-ratio: auto;
+    object-fit: contain;
+    object-position: center;
+    border-radius: var(--radius-cover);
+}
+
+.cover-img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--cover-aspect);
+    object-fit: contain;
+    object-position: center;
+    display: block;
+    user-select: none;
+    border-radius: var(--radius-cover);
+}
+
+/* PRODUCTS GRID */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--gap-grid-col);
+    row-gap: var(--gap-grid-row);
+    justify-items: stretch;
+    align-items: stretch;
+    margin-top: 0;
+}
+
+@media (min-width: 901px) {
+    .cover-banner {
+        width: 100%;
+        max-width: 100%;
+        margin: 0 0 var(--section-gap) 0;
+        padding: 0 var(--card-pad-x);
     }
-};
 
-function getCurrentLang() {
-    try {
-        const saved = localStorage.getItem('texim_lang');
-        return saved === 'bg' ? 'bg' : 'en';
-    } catch (_) {
-        return 'en';
+    .cover-banner-mid {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding: 0 var(--card-pad-x);
     }
-}
 
-function getDict(lang = getCurrentLang()) {
-    return TRANSLATIONS[lang] || TRANSLATIONS.en;
-}
-
-function applyLanguageImages(lang) {
-    const attr = lang === 'bg' ? 'data-src-bg' : 'data-src-en';
-
-    document.querySelectorAll('img[data-src-en][data-src-bg]').forEach((img) => {
-        const nextSrc = img.getAttribute(attr);
-        if (!nextSrc) return;
-
-        const prevSrc = img.getAttribute('src');
-        img.setAttribute('src', nextSrc);
-
-        const card = img.closest('.product-card');
-        const mainImg = card ? card.querySelector('.product-img') : null;
-        if (card && mainImg && prevSrc && mainImg.getAttribute('src') === prevSrc) {
-            applyCardImage(mainImg, nextSrc);
-        }
-    });
-}
-
-function applyLanguage(lang) {
-    const normalized = lang === 'bg' ? 'bg' : 'en';
-    const t = getDict(normalized);
-
-    document.documentElement.lang = normalized;
-    try {
-        localStorage.setItem('texim_lang', normalized);
-    } catch (_) {}
-
-    document.querySelectorAll('.lang-btn').forEach((btn) => {
-        btn.classList.toggle('active', btn.dataset.lang === normalized);
-    });
-
-    document.title = t.metaTitle;
-
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) metaDesc.setAttribute('content', t.metaDescription);
-
-    const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', t.ogTitle);
-
-    const ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc) ogDesc.setAttribute('content', t.ogDescription);
-
-    document.querySelectorAll('[data-i18n]').forEach((el) => {
-        const key = el.dataset.i18n;
-        if (Object.prototype.hasOwnProperty.call(t, key)) {
-            el.textContent = t[key];
-        }
-    });
-
-    document.querySelectorAll('[data-i18n-attr]').forEach((el) => {
-        const raw = el.dataset.i18nAttr || '';
-        raw.split(';').forEach((pair) => {
-            const [attr, key] = pair.split(':').map(s => s.trim());
-            if (attr && key && Object.prototype.hasOwnProperty.call(t, key)) {
-                el.setAttribute(attr, t[key]);
-            }
-        });
-    });
-
-    document.querySelectorAll('.product-card[data-code]').forEach((card) => {
-        const code = (card.dataset.code || '').trim().toUpperCase();
-        const p = t.products[code];
-        if (!p) return;
-
-        const titleEl = card.querySelector('.product-title');
-        const descEls = card.querySelectorAll('.product-description');
-        if (titleEl) titleEl.textContent = p.title;
-        if (descEls[0]) descEls[0].textContent = p.desc;
-        if (descEls[1]) descEls[1].textContent = p.bullets;
-    });
-
-    applyLanguageImages(normalized);
-    initAvailabilityBadges(normalized);
-
-    const viewerModal = document.getElementById('teximZoomViewerModal');
-    if (viewerModal && viewerModal.classList.contains('active') && viewerGallery.length) {
-        const sourceCard = viewerSourceCard;
-        const currentItem = viewerGallery[viewerIndex];
-        let activeSrc = currentItem ? currentItem.src : '';
-
-        if (activeSrc.includes('file/size/')) {
-            activeSrc = normalized === 'bg' ? 'file/size/SizeBG.webp' : 'file/size/SizeEN.webp';
-        } else if (activeSrc.includes('file/care/')) {
-            activeSrc = normalized === 'bg' ? 'file/care/CareBG.webp' : 'file/care/CareEN.webp';
-        }
-
-        if (sourceCard) {
-            viewerGallery = getCardGallery(sourceCard, activeSrc);
-            const matchedIdx = viewerGallery.findIndex(item => item.src === activeSrc);
-            viewerIndex = matchedIdx >= 0 ? matchedIdx : 0;
-            renderViewerThumbs(viewerModal);
-            showViewerSlide(viewerIndex);
-        }
+    .cover-banner-hoodie-side {
+        grid-column: 2;
+        grid-row: 4;
+        width: 100%;
+        height: auto;
+        margin: 0;
+        padding: var(--card-pad-y) var(--card-pad-x);
+        overflow: hidden;
+        border-radius: var(--radius-cover);
+        justify-self: stretch;
+        align-self: center;
+        align-items: center;
+        transform: none;
     }
-}
 
-function initAvailabilityBadges(lang = getCurrentLang()) {
-    const t = getDict(lang);
+    .product-card[data-code="N7200"] { grid-column: 1; grid-row: 1; }
+    .product-card[data-code="N7610"] { grid-column: 2; grid-row: 1; }
+    .product-card[data-code="N9007"] { grid-column: 1; grid-row: 3; }
+    .product-card[data-code="N9087"] { grid-column: 2; grid-row: 3; }
+    .product-card[data-code="N9307"] { grid-column: 1; grid-row: 4; }
 
-    document.querySelectorAll('.product-card').forEach((card) => {
-        const detailsCol = card.querySelector('.product-details-col');
-        const descEl = card.querySelector('.product-description');
-        if (!detailsCol || !descEl) return;
+    .product-media-col {
+        gap: 0.25rem;
+    }
 
-        const code = (card.dataset.code || '').trim().toUpperCase();
-        const explicitStatus = (card.dataset.availability || '').trim().toLowerCase();
-        const isInStock = explicitStatus
-            ? explicitStatus === 'in-stock'
-            : IN_STOCK_CODES.has(code);
+    .product-thumbs {
+        gap: 0.25rem;
+        padding: 0 2px 0 0;
+        scrollbar-width: thin;
+        cursor: grab;
+        touch-action: pan-x;
+        overscroll-behavior-x: contain;
+    }
 
-        let badge = detailsCol.querySelector('.product-availability');
-        if (!badge) {
-            badge = document.createElement('div');
-            badge.className = 'product-availability';
-            detailsCol.insertBefore(badge, descEl);
-        }
+    .product-thumbs.is-dragging,
+    .product-thumbs:active {
+        cursor: grabbing;
+    }
 
-        badge.classList.toggle('is-in-stock', isInStock);
-        badge.classList.toggle('is-import', !isInStock);
-        badge.textContent = isInStock ? t['stock.inStock'] : t['stock.import'];
-    });
-}
+    .product-thumbs::-webkit-scrollbar {
+        height: 3px;
+    }
 
-document.addEventListener('DOMContentLoaded', () => {
-    const initialLang = getCurrentLang();
-    initAvailabilityBadges(initialLang);
-    applyLanguage(initialLang);
+    .product-thumbs .thumb {
+        width: 58px;
+        height: 44px;
+    }
 
-    document.addEventListener('click', (e) => {
-        const langBtn = e.target.closest('.lang-btn');
-        if (langBtn) {
-            e.preventDefault();
-            applyLanguage(langBtn.dataset.lang);
-            return;
-        }
+    .zoom-modal-box {
+        padding: 2.35rem 1.25rem 1rem;
+    }
 
-        // Клик върху цветен квадрат -> сменя снимката, активира квадрата и синхронизира миниатюрата
-        const clickedSwatch = e.target.closest('.color-swatch');
-        if (clickedSwatch) {
-            e.preventDefault();
-            e.stopPropagation();
-
-            const card = clickedSwatch.closest('.product-card');
-            const mainImg = card ? card.querySelector('.product-img') : null;
-            const targetSrc = clickedSwatch.getAttribute('data-img');
-            const colorLabel = clickedSwatch.getAttribute('data-color');
-
-            if (card && mainImg && targetSrc) {
-                card.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('active'));
-                clickedSwatch.classList.add('active');
-
-                const colorNameEl = card.querySelector('.selected-color-name');
-                if (colorNameEl && colorLabel) {
-                    colorNameEl.textContent = colorLabel;
-                }
-
-                applyCardImage(mainImg, targetSrc);
-
-                const thumbs = Array.from(card.querySelectorAll('.product-thumbs .thumb'));
-                if (thumbs.length > 0) {
-                    let matchedThumb = null;
-                    thumbs.forEach((thumb) => {
-                        thumb.classList.remove('active');
-                        if (thumb.getAttribute('src') === targetSrc) {
-                            matchedThumb = thumb;
-                        }
-                    });
-                    if (matchedThumb) {
-                        matchedThumb.classList.add('active');
-                    }
-                }
-            }
-            return;
-        }
-
-        // Клик върху миниатюра -> сменя голямата снимка в съответната карта
-        const clickedThumb = e.target.closest('.product-thumbs .thumb');
-        if (clickedThumb) {
-            e.preventDefault();
-            e.stopPropagation();
-
-            const card = clickedThumb.closest('.product-card');
-            const mainImg = card ? card.querySelector('.product-img') : null;
-            const newSrc = clickedThumb.getAttribute('src');
-
-            if (card && mainImg && newSrc) {
-                card.querySelectorAll('.product-thumbs .thumb').forEach(t => t.classList.remove('active'));
-                clickedThumb.classList.add('active');
-                applyCardImage(mainImg, newSrc);
-
-                const swatches = Array.from(card.querySelectorAll('.color-swatch'));
-                const colorNameEl = card.querySelector('.selected-color-name');
-                let matchedSwatch = null;
-                swatches.forEach((swatch) => {
-                    swatch.classList.remove('active');
-                    if (swatch.getAttribute('data-img') === newSrc) {
-                        matchedSwatch = swatch;
-                    }
-                });
-                if (matchedSwatch) {
-                    matchedSwatch.classList.add('active');
-                    const label = matchedSwatch.getAttribute('data-color');
-                    if (colorNameEl && label) {
-                        colorNameEl.textContent = label;
-                    }
-                } else if (colorNameEl) {
-                    colorNameEl.textContent = '';
-                }
-            }
-            return;
-        }
-
-        // Клик върху голямата снимка в картата -> отваря модала с галерия от картата
-        const imageWrapper = e.target.closest('.product-image-wrapper');
-        if (imageWrapper) {
-            e.preventDefault();
-            e.stopPropagation();
-
-            const card = imageWrapper.closest('.product-card');
-            const mainImg = card ? card.querySelector('.product-img') : null;
-            const currentSrc = mainImg ? (mainImg.getAttribute('src') || mainImg.src) : '';
-
-            if (currentSrc) {
-                const gallery = getCardGallery(card, currentSrc);
-                const startIndex = Math.max(0, gallery.findIndex(item => item.src === currentSrc));
-                openImageViewer(gallery, startIndex, card);
-            }
-        }
-    });
-
-    // Навигация с клавиатура в модала
-    document.addEventListener('keydown', (e) => {
-        const modal = document.getElementById('teximZoomViewerModal');
-        if (!modal || !modal.classList.contains('active')) return;
-
-        if (e.key === 'Escape') {
-            closeImageViewer();
-        } else if (e.key === 'ArrowLeft') {
-            stepViewerSlide(-1);
-        } else if (e.key === 'ArrowRight') {
-            stepViewerSlide(1);
-        }
-    });
-});
-
-let viewerGallery = [];
-let viewerIndex = 0;
-let viewerSourceCard = null;
-
-// Състояние за мобилен/тъч pinch-zoom и pan
-let touchScale = 1;
-let touchTranslateX = 0;
-let touchTranslateY = 0;
-
-function resetViewerTransform(container, img) {
-    touchScale = 1;
-    touchTranslateX = 0;
-    touchTranslateY = 0;
-    if (container) container.classList.remove('zoomed', 'is-zoomed');
-    if (img) {
-        img.style.transform = '';
-        img.style.transformOrigin = 'center center';
+    .zoom-modal-close {
+        top: 6px;
+        right: 10px;
+        width: 32px;
+        height: 32px;
+        font-size: 1.7rem;
     }
 }
 
-function applyViewerTransform(img) {
-    if (!img) return;
-    img.style.transformOrigin = 'center center';
-    img.style.transform = `translate3d(${touchTranslateX}px, ${touchTranslateY}px, 0) scale(${touchScale})`;
+/* PRODUCT CARD */
+.product-card {
+    width: 100%;
+    height: 100%;
+    background-color: transparent;
+    border-radius: var(--radius-cover);
+    padding: var(--card-pad-y) var(--card-pad-x);
+    color: var(--text-color);
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: var(--card-gap);
+    min-width: 0;
+    position: relative;
 }
 
-function shouldContainImage(src) {
-    if (!src) return false;
-    return /\/(model|size|care)\//i.test(src);
+/* LEFT MEDIA COLUMN */
+.product-media-col {
+    flex: 0 0 clamp(240px, 25.5vw, 365px);
+    width: clamp(240px, 25.5vw, 365px);
+    max-width: clamp(240px, 25.5vw, 365px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: 0.35rem;
+    min-width: 0;
+    height: 100%;
+    position: relative;
+    z-index: 2;
 }
 
-function applyCardImage(mainImg, src) {
-    if (!mainImg || !src) return;
-    mainImg.src = src;
-    mainImg.setAttribute('src', src);
-    if (shouldContainImage(src)) {
-        mainImg.setAttribute('data-fit', 'contain');
-    } else {
-        mainImg.removeAttribute('data-fit');
+.product-image-wrapper {
+    position: relative;
+    width: 100%;
+    flex: 1 1 auto;
+    min-height: 220px;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background-color: #ffffff;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: zoom-in;
+}
+
+.product-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+    user-select: none;
+}
+
+.product-img[data-fit="contain"],
+.product-img[src*="/model/"],
+.product-img[src*="/size/"],
+.product-img[src*="/care/"] {
+    object-fit: contain;
+    object-position: center;
+    background-color: #ffffff;
+    padding: 10px;
+}
+
+/* THUMBNAILS */
+.product-thumbs {
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 0.35rem;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    padding: 0 6px 6px 0;
+    margin: 0;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 3;
+    touch-action: pan-x;
+    overscroll-behavior-x: contain;
+}
+
+.product-thumbs .thumb {
+    width: 64px;
+    height: 48px;
+    object-fit: contain;
+    object-position: center;
+    background-color: #ffffff;
+    border-radius: var(--radius-cover-mobile);
+    cursor: pointer;
+    opacity: 0.7;
+    border: 2px solid #e5e5e5;
+    padding: 2px;
+    transition: opacity 0.15s ease, border-color 0.15s ease;
+    flex-shrink: 0;
+    display: block;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.product-thumbs .thumb:hover {
+    opacity: 0.95;
+    border-color: #777777;
+}
+
+.product-thumbs .thumb.active {
+    opacity: 1;
+    border-color: #000000;
+}
+
+/* RIGHT DETAILS COLUMN — единни отстояния за червени и сини линии */
+.product-details-col {
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    align-self: stretch;
+    height: 100%;
+    gap: 0;
+    min-width: 0;
+    overflow-wrap: break-word;
+    position: relative;
+    z-index: 2;
+}
+
+/* Поле 1: Код + Име + Цена + Характеристики */
+.product-info {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+.product-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.12rem;
+    text-align: left;
+    min-width: 0;
+    width: 100%;
+}
+
+.product-code {
+    font-size: var(--text-info);
+    font-weight: 800;
+    color: #000000;
+    line-height: 1.18;
+    letter-spacing: 0.25px;
+}
+
+.product-title {
+    font-size: var(--text-info);
+    color: #222222;
+    font-weight: 700;
+    line-height: 1.18;
+    overflow-wrap: break-word;
+}
+
+.product-card-price-wrapper {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin: 0;
+}
+
+.product-card-price {
+    font-size: var(--text-info);
+    font-weight: 700;
+    color: #d32f2f;
+    letter-spacing: 0.2px;
+    font-family: system-ui, -apple-system, sans-serif;
+    line-height: 1.18;
+}
+
+.product-old-price {
+    font-size: var(--text-info);
+    font-weight: 700;
+    color: #555555;
+    text-decoration: line-through;
+    letter-spacing: 0.2px;
+    font-family: system-ui, -apple-system, sans-serif;
+    line-height: 1.18;
+}
+
+.product-specs-inline {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: var(--text-info);
+    font-weight: 700;
+    color: #666666;
+    text-transform: uppercase;
+    flex-wrap: wrap;
+    line-height: 1.18;
+    margin: 0;
+}
+
+/* Червено отстояние: след блок 1 (specs) -> Colors: */
+.product-info + .color-swatches-block {
+    margin-top: var(--red-gap);
+}
+
+/* Поле 2: Цветове + Наличност + Описание */
+.color-swatches-block {
+    margin: 0;
+    width: 100%;
+    position: relative;
+    z-index: 3;
+}
+
+.color-swatches-label {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: var(--text-label);
+    font-weight: 700;
+    letter-spacing: 0.35px;
+    color: #000000;
+    margin-bottom: 0.28rem;
+    line-height: 1.2;
+}
+
+.selected-color-name {
+    font-weight: 600;
+    color: #333333;
+    margin-left: 0.25rem;
+}
+
+.color-swatches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+}
+
+.color-swatch {
+    appearance: none;
+    -webkit-appearance: none;
+    display: inline-block;
+    width: 21px;
+    height: 21px;
+    padding: 0;
+    border: 1px solid rgba(0, 0, 0, 0.35);
+    border-radius: 4px;
+    background: var(--swatch-color, #cccccc) none;
+    background-color: var(--swatch-color, #cccccc);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.color-swatch:hover {
+    transform: translateY(-1px);
+    border-color: #000000;
+}
+
+.color-swatch.active {
+    border: 2px solid #000000;
+    box-shadow: 0 0 0 1px #ffffff inset;
+}
+
+/* Сини отстояния: компактна капсула с точка до текста */
+.product-availability {
+    display: inline-flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.42rem;
+    width: fit-content;
+    max-width: 100%;
+    margin: var(--blue-gap) 0;
+    padding: 0.24rem 0.65rem;
+    border-radius: 999px;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: var(--text-badge);
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    line-height: 1.25;
+}
+
+.product-availability::before {
+    content: "";
+    flex: 0 0 7px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+}
+
+.product-availability.is-in-stock {
+    color: #166534;
+    background-color: rgba(22, 101, 52, 0.1);
+    border: 1px solid rgba(22, 101, 52, 0.28);
+}
+
+.product-availability.is-in-stock::before {
+    background-color: #16a34a;
+}
+
+.product-availability.is-import {
+    color: #991b1b;
+    background-color: rgba(153, 27, 27, 0.1);
+    border: 1px solid rgba(153, 27, 27, 0.28);
+}
+
+.product-availability.is-import::before {
+    background-color: #dc2626;
+}
+
+/* Поле 3: Детайли за продукта */
+.product-sub-heading {
+    font-size: var(--text-label);
+    font-weight: 800;
+    color: #000000;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    line-height: 1.2;
+    margin: 0;
+}
+
+.product-description {
+    font-size: var(--text-body);
+    color: #444444;
+    font-family: system-ui, -apple-system, sans-serif;
+    line-height: 1.32;
+    white-space: pre-line;
+    margin: 0;
+    overflow-wrap: break-word;
+}
+
+/* Червено отстояние: след описанието -> PRODUCT DETAILS */
+.product-description + .product-sub-heading {
+    margin-top: var(--red-gap);
+}
+
+/* Плътно отстояние между заглавието „PRODUCT DETAILS“ и списъка */
+.product-sub-heading + .product-description {
+    margin-top: var(--details-heading-gap);
+}
+
+/* ZOOM MODAL */
+.zoom-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(3px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    cursor: pointer;
+    transition: opacity 0.18s ease, visibility 0.18s ease;
+}
+
+.zoom-modal.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    overscroll-behavior: contain;
+}
+
+#teximZoomViewerModal .modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    cursor: pointer;
+}
+
+.zoom-modal-box {
+    position: relative;
+    z-index: 2;
+    background: #ffffff;
+    border-radius: var(--radius-cover);
+    width: min(94vw, 1060px);
+    height: min(92dvh, 880px);
+    max-height: 92dvh;
+    padding: 2.35rem 1.25rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.35);
+    overflow: visible;
+    cursor: default;
+}
+
+.zoom-modal-close {
+    position: absolute;
+    top: 6px;
+    right: 10px;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: none !important;
+    border-radius: 0 !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    color: rgba(0, 0, 0, 0.65);
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 1.7rem;
+    font-weight: 300;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 30;
+    transition: color 0.15s ease, opacity 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.zoom-modal-close:hover,
+.zoom-modal-close:active,
+.zoom-modal-close:focus,
+.zoom-modal-close:focus-visible {
+    background: transparent !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    color: #000000;
+    opacity: 1;
+    transform: none;
+}
+
+.zoom-stage-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.zoom-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: auto;
+    height: auto;
+    padding: 0.25rem 0.5rem;
+    border: none !important;
+    border-radius: 0 !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    color: rgba(0, 0, 0, 0.55);
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 2.4rem;
+    font-weight: 300;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 12;
+    transition: color 0.16s ease, transform 0.16s ease;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.zoom-nav-btn:hover,
+.zoom-nav-btn:active,
+.zoom-nav-btn:focus,
+.zoom-nav-btn:focus-visible {
+    background: transparent !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    color: #000000;
+}
+
+.zoom-nav-prev { left: 10px; }
+.zoom-nav-next { right: 10px; }
+
+.zoom-nav-prev:hover { transform: translateY(-50%) translateX(-3px); }
+.zoom-nav-next:hover { transform: translateY(-50%) translateX(3px); }
+
+.zoom-stage {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    border-radius: 0;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: zoom-in;
+    touch-action: manipulation;
+}
+
+.zoom-stage.zoomed,
+.zoom-stage.is-zoomed {
+    cursor: zoom-out;
+    touch-action: none;
+}
+
+.zoom-stage img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    transform-origin: center center;
+    transition: transform 0.14s ease-out;
+    will-change: transform;
+    user-select: none;
+    -webkit-user-drag: none;
+    border-radius: 0;
+}
+
+.zoom-stage.zoomed img,
+.zoom-stage.is-zoomed img {
+    transform: scale(2);
+    max-width: none;
+    max-height: none;
+    width: 100%;
+    height: 100%;
+}
+
+.zoom-thumbs {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.45rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    touch-action: pan-x;
+    padding: 0.25rem 0.25rem 8px;
+    scrollbar-gutter: stable;
+    width: 100%;
+    max-width: 100%;
+    flex-shrink: 0;
+    scrollbar-width: thin;
+}
+
+.zoom-thumbs .zoom-thumb {
+    flex: 0 0 58px;
+    width: 58px;
+    min-width: 58px;
+    height: 46px;
+    min-height: 46px;
+    max-height: 46px;
+    object-fit: contain;
+    object-position: center;
+    background: #ffffff;
+    border: 2px solid #e5e5e5;
+    border-radius: 6px;
+    padding: 2px;
+    cursor: pointer;
+    opacity: 0.72;
+    display: block;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.zoom-thumbs .zoom-thumb.active {
+    opacity: 1;
+    border-color: #000000;
+}
+
+.zoom-caption {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #222222;
+    text-align: center;
+    flex-shrink: 0;
+    line-height: 1.2;
+}
+
+/* FOOTER */
+.footer {
+    background-color: var(--bg-color);
+    padding: var(--section-gap) 1rem 0.75rem;
+    margin-top: auto;
+    width: 100%;
+    position: relative;
+    z-index: 500;
+}
+
+.footer-legal {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(0.75rem, 1.5vw, 1.5rem);
+    flex-wrap: wrap;
+}
+
+.legal-link {
+    font-size: clamp(0.85rem, 1.05vw, 1rem);
+    font-weight: 700;
+    color: #000000;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    transition: opacity 0.2s ease;
+    cursor: pointer;
+}
+
+.legal-link:hover {
+    opacity: 0.5;
+}
+
+.legal-link.active {
+    opacity: 1;
+    text-decoration: underline;
+    font-weight: 800;
+}
+
+/* LAPTOP / LOW-HEIGHT SCREENS */
+@media (min-width: 901px) and (max-height: 760px) {
+    .zoom-modal-box {
+        height: 94dvh;
+        max-height: 94dvh;
+        padding: 2.1rem 0.9rem 0.75rem;
+        gap: 0.45rem;
+    }
+
+    .zoom-thumbs .zoom-thumb {
+        flex: 0 0 50px;
+        width: 50px;
+        min-width: 50px;
+        height: 38px;
+        min-height: 38px;
+        max-height: 38px;
     }
 }
 
-function getCardGallery(card, fallbackSrc) {
-    if (!card) return [{ src: fallbackSrc, colorName: '', label: '' }];
-    const code = card.dataset.code || '';
-    const thumbs = Array.from(card.querySelectorAll('.product-thumbs .thumb'));
-    const swatches = Array.from(card.querySelectorAll('.color-swatch'));
-    const t = getDict();
-
-    const items = thumbs.map((thumb) => {
-        const src = thumb.getAttribute('src');
-        const matchingSwatch = swatches.find(s => s.getAttribute('data-img') === src);
-        let label = code;
-        if (src && src.includes('/size/')) label = `${code} — ${t['modal.sizeGuide']}`;
-        else if (src && src.includes('/care/')) label = `${code} — ${t['modal.careInstructions']}`;
-        else if (matchingSwatch) label = `${code} — ${matchingSwatch.getAttribute('data-color')}`;
-        return {
-            src,
-            colorName: matchingSwatch ? matchingSwatch.getAttribute('data-color') : '',
-            label
-        };
-    }).filter(item => item.src);
-
-    return items.length ? items : [{ src: fallbackSrc, colorName: '', label: code }];
-}
-
-function syncCardWithSrc(card, src, colorName = '') {
-    if (!card || !src) return;
-    const mainImg = card.querySelector('.product-img');
-    if (mainImg) {
-        applyCardImage(mainImg, src);
+/* RESPONSIVE DESIGN */
+@media (max-width: 900px) {
+    :root {
+        --section-gap: 0.55rem;
+        --gap-grid-row: var(--section-gap);
+        --text-info: 0.94rem;
+        --text-label: 0.94rem;
+        --text-body: 0.84rem;
+        --text-badge: 0.72rem;
+        --info-gap: 0.5rem;
+        --red-gap: var(--info-gap);
+        --blue-gap: var(--info-gap);
+        --info-block-gap: var(--red-gap);
+        --availability-gap: var(--blue-gap);
     }
 
-    card.querySelectorAll('.product-thumbs .thumb').forEach(t => {
-        t.classList.toggle('active', t.getAttribute('src') === src);
-    });
-
-    let matchedSwatch = null;
-    card.querySelectorAll('.color-swatch').forEach(s => {
-        const isMatch = s.getAttribute('data-img') === src;
-        s.classList.toggle('active', isMatch);
-        if (isMatch) matchedSwatch = s;
-    });
-
-    const colorNameEl = card.querySelector('.selected-color-name');
-    if (colorNameEl) {
-        colorNameEl.textContent = matchedSwatch ? (matchedSwatch.getAttribute('data-color') || '') : (colorName || '');
-    }
-}
-
-function renderViewerThumbs(modal) {
-    const thumbsWrap = modal.querySelector('#teximZoomThumbs');
-    if (!thumbsWrap) return;
-    thumbsWrap.innerHTML = '';
-
-    viewerGallery.forEach((item, idx) => {
-        const thumb = document.createElement('img');
-        thumb.src = item.src;
-        thumb.alt = item.label || `Thumb ${idx + 1}`;
-        thumb.draggable = false;
-        thumb.className = 'zoom-thumb' + (idx === viewerIndex ? ' active' : '');
-        thumb.addEventListener('click', (e) => {
-            e.stopPropagation();
-            showViewerSlide(idx);
-        });
-        thumbsWrap.appendChild(thumb);
-    });
-}
-
-function showViewerSlide(index) {
-    const modal = document.getElementById('teximZoomViewerModal');
-    if (!modal || !viewerGallery.length) return;
-
-    viewerIndex = (index + viewerGallery.length) % viewerGallery.length;
-    const item = viewerGallery[viewerIndex];
-
-    const container = modal.querySelector('#teximZoomContainer');
-    const img = modal.querySelector('#teximZoomImg');
-    const caption = modal.querySelector('#teximZoomCaption');
-
-    resetViewerTransform(container, img);
-    if (img) {
-        img.draggable = false;
-        img.src = item.src;
-        img.alt = item.label || 'Zoom Preview';
-    }
-    if (caption) {
-        caption.textContent = item.label
-            ? `${item.label} (${viewerIndex + 1} / ${viewerGallery.length})`
-            : `${viewerIndex + 1} / ${viewerGallery.length}`;
+    .navbar {
+        --header-text-size: 0.68rem;
+        padding: 0.65rem 0.75rem;
+        flex-direction: column;
+        gap: 0.25rem;
     }
 
-    const thumbsWrap = modal.querySelector('#teximZoomThumbs');
-    const thumbs = modal.querySelectorAll('#teximZoomThumbs .zoom-thumb');
-    let activeThumb = null;
-    thumbs.forEach((t, i) => {
-        const isActive = i === viewerIndex;
-        t.classList.toggle('active', isActive);
-        if (isActive) activeThumb = t;
-    });
+    .logo-img { height: 30px; }
+    .logo-text { font-size: 1.55rem; }
+    .header-center-info { padding: 0; line-height: 1.25; }
+    .header-socials { margin-left: 0; gap: 0.4rem; flex-wrap: wrap; justify-content: center; }
+    .social-icon, .social-icon img { width: 24px; height: 24px; }
+    .lang-switcher { margin-left: 0.25rem; }
+    .products-section { padding: 0 0.55rem; }
 
-    if (thumbsWrap && activeThumb) {
-        const targetLeft = activeThumb.offsetLeft - (thumbsWrap.clientWidth / 2) + (activeThumb.offsetWidth / 2);
-        thumbsWrap.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+    .cover-banner,
+    .cover-banner-mid,
+    .cover-banner-hoodie-side {
+        width: calc(100% - 0.8rem);
+        margin-left: 0.4rem;
+        margin-right: 0.4rem;
+        border-radius: var(--radius-cover-mobile);
     }
 
-    if (viewerSourceCard) {
-        syncCardWithSrc(viewerSourceCard, item.src, item.colorName);
-    }
-}
+    .cover-banner { margin-bottom: var(--section-gap); padding: 0; }
+    .cover-banner-mid { margin-bottom: 0; padding: 0; }
 
-function stepViewerSlide(direction) {
-    if (!viewerGallery.length) return;
-    showViewerSlide(viewerIndex + direction);
-}
-
-function getTouchDistance(t1, t2) {
-    return Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
-}
-
-function attachTouchZoomAndSwipe(viewerContainer, viewerImage) {
-    if (!viewerContainer || !viewerImage || viewerContainer.dataset.touchZoomAttached === '1') return;
-    viewerContainer.dataset.touchZoomAttached = '1';
-
-    let mode = 'none'; // 'swipe' | 'pinch' | 'pan'
-    let startX = 0;
-    let startY = 0;
-    let startDist = 0;
-    let startScale = 1;
-    let panStartX = 0;
-    let panStartY = 0;
-    let panOriginX = 0;
-    let panOriginY = 0;
-    const SWIPE_THRESHOLD = 45;
-
-    viewerContainer.addEventListener('touchstart', (e) => {
-        if (e.touches.length === 2) {
-            mode = 'pinch';
-            startDist = getTouchDistance(e.touches[0], e.touches[1]) || 1;
-            startScale = touchScale;
-            viewerImage.style.transition = 'none';
-        } else if (e.touches.length === 1) {
-            const t = e.touches[0];
-            if (touchScale > 1.02) {
-                mode = 'pan';
-                panStartX = t.clientX;
-                panStartY = t.clientY;
-                panOriginX = touchTranslateX;
-                panOriginY = touchTranslateY;
-                viewerImage.style.transition = 'none';
-            } else {
-                mode = 'swipe';
-                startX = t.clientX;
-                startY = t.clientY;
-            }
-        }
-    }, { passive: true });
-
-    viewerContainer.addEventListener('touchmove', (e) => {
-        if (mode === 'pinch' && e.touches.length === 2) {
-            if (e.cancelable) e.preventDefault();
-            const dist = getTouchDistance(e.touches[0], e.touches[1]);
-            touchScale = Math.max(1, Math.min(4, startScale * (dist / startDist)));
-            if (touchScale <= 1.02) {
-                touchTranslateX = 0;
-                touchTranslateY = 0;
-            }
-            viewerContainer.classList.toggle('zoomed', touchScale > 1.05);
-            viewerContainer.classList.toggle('is-zoomed', touchScale > 1.05);
-            applyViewerTransform(viewerImage);
-        } else if (mode === 'pan' && e.touches.length === 1 && touchScale > 1.02) {
-            if (e.cancelable) e.preventDefault();
-            const t = e.touches[0];
-            const maxX = (viewerContainer.clientWidth * (touchScale - 1)) / 2;
-            const maxY = (viewerContainer.clientHeight * (touchScale - 1)) / 2;
-            touchTranslateX = Math.max(-maxX, Math.min(maxX, panOriginX + (t.clientX - panStartX)));
-            touchTranslateY = Math.max(-maxY, Math.min(maxY, panOriginY + (t.clientY - panStartY)));
-            applyViewerTransform(viewerImage);
-        }
-    }, { passive: false });
-
-    viewerContainer.addEventListener('touchend', (e) => {
-        viewerImage.style.transition = 'transform 0.14s ease-out';
-
-        if (mode === 'swipe' && e.changedTouches.length === 1 && touchScale <= 1.02) {
-            const t = e.changedTouches[0];
-            const dx = t.clientX - startX;
-            const dy = t.clientY - startY;
-            if (Math.abs(dx) >= SWIPE_THRESHOLD && Math.abs(dx) > Math.abs(dy) * 1.2) {
-                stepViewerSlide(dx < 0 ? 1 : -1);
-            }
-        }
-
-        if (e.touches.length === 0) {
-            if (touchScale <= 1.03) {
-                resetViewerTransform(viewerContainer, viewerImage);
-            }
-            mode = 'none';
-        } else if (e.touches.length === 1 && touchScale > 1.02) {
-            mode = 'pan';
-            panStartX = e.touches[0].clientX;
-            panStartY = e.touches[0].clientY;
-            panOriginX = touchTranslateX;
-            panOriginY = touchTranslateY;
-        }
-    }, { passive: true });
-
-    viewerContainer.addEventListener('touchcancel', () => {
-        viewerImage.style.transition = 'transform 0.14s ease-out';
-        if (touchScale <= 1.03) {
-            resetViewerTransform(viewerContainer, viewerImage);
-        }
-        mode = 'none';
-    }, { passive: true });
-}
-
-function openImageViewer(imageSrcOrGallery, startIndex = 0, sourceCard = null) {
-    const t = getDict();
-    let viewerModal = document.getElementById('teximZoomViewerModal');
-
-    if (!viewerModal) {
-        viewerModal = document.createElement('div');
-        viewerModal.id = 'teximZoomViewerModal';
-        viewerModal.className = 'product-modal zoom-modal';
-        viewerModal.innerHTML = `
-            <div class="modal-overlay" onclick="closeImageViewer()"></div>
-            <div class="modal-content zoom-modal-box" role="dialog" aria-modal="true" aria-label="${t['modal.ariaLabel']}" style="max-width: 900px; padding: 2rem 1.5rem 1.5rem 1.5rem; text-align: center;">
-                <button type="button" class="modal-close-btn zoom-modal-close" onclick="closeImageViewer()" aria-label="${t['modal.close']}">&times;</button>
-                <div class="zoom-stage-wrap">
-                    <button type="button" class="zoom-nav-btn zoom-nav-prev" aria-label="${t['modal.prev']}">&#8249;</button>
-                    <div id="teximZoomContainer" class="zoom-container zoom-stage">
-                        <img id="teximZoomImg" class="zoomable-img" src="" alt="Zoom Preview">
-                    </div>
-                    <button type="button" class="zoom-nav-btn zoom-nav-next" aria-label="${t['modal.next']}">&#8250;</button>
-                </div>
-                <div id="teximZoomThumbs" class="zoom-thumbs"></div>
-                <div id="teximZoomCaption" class="zoom-caption"></div>
-            </div>
-        `;
-        document.body.appendChild(viewerModal);
-
-        // Затваряне при клик извън бялата кутия (десктоп и мобилно)
-        viewerModal.addEventListener('click', (e) => {
-            if (e.target === viewerModal || e.target.classList.contains('modal-overlay')) {
-                closeImageViewer();
-            }
-        });
-
-        const modalContent = viewerModal.querySelector('.modal-content');
-        if (modalContent) {
-            modalContent.addEventListener('click', (e) => e.stopPropagation());
-        }
-
-        const prevBtn = viewerModal.querySelector('.zoom-nav-prev');
-        const nextBtn = viewerModal.querySelector('.zoom-nav-next');
-        const viewerContainer = viewerModal.querySelector('#teximZoomContainer');
-        const viewerImage = viewerModal.querySelector('#teximZoomImg');
-
-        if (prevBtn) prevBtn.addEventListener('click', (e) => { e.stopPropagation(); stepViewerSlide(-1); });
-        if (nextBtn) nextBtn.addEventListener('click', (e) => { e.stopPropagation(); stepViewerSlide(1); });
-
-        if (viewerContainer && viewerImage) {
-            viewerContainer.addEventListener('click', (e) => {
-                e.stopPropagation();
-                if (window.innerWidth <= 900) return;
-                const isZoomed = viewerContainer.classList.toggle('zoomed');
-                viewerContainer.classList.toggle('is-zoomed', isZoomed);
-                touchScale = isZoomed ? 2 : 1;
-                touchTranslateX = 0;
-                touchTranslateY = 0;
-                if (isZoomed) {
-                    updateImageOrigin(e, viewerContainer, viewerImage);
-                } else {
-                    viewerImage.style.transform = '';
-                    viewerImage.style.transformOrigin = 'center center';
-                }
-            });
-
-            viewerContainer.addEventListener('mousemove', (e) => {
-                if (window.innerWidth <= 900) return;
-                if (viewerContainer.classList.contains('zoomed')) {
-                    updateImageOrigin(e, viewerContainer, viewerImage);
-                }
-            });
-
-            attachTouchZoomAndSwipe(viewerContainer, viewerImage);
-        }
-    } else {
-        const box = viewerModal.querySelector('.modal-content');
-        const closeBtn = viewerModal.querySelector('.zoom-modal-close');
-        const prevBtn = viewerModal.querySelector('.zoom-nav-prev');
-        const nextBtn = viewerModal.querySelector('.zoom-nav-next');
-        if (box) box.setAttribute('aria-label', t['modal.ariaLabel']);
-        if (closeBtn) closeBtn.setAttribute('aria-label', t['modal.close']);
-        if (prevBtn) prevBtn.setAttribute('aria-label', t['modal.prev']);
-        if (nextBtn) nextBtn.setAttribute('aria-label', t['modal.next']);
+    .cover-banner-hoodie-side {
+        order: 0;
+        height: auto;
+        margin-top: var(--section-gap);
+        margin-bottom: var(--section-gap);
+        padding: 0.2rem 0;
+        transform: none;
     }
 
-    viewerSourceCard = sourceCard || null;
-    if (Array.isArray(imageSrcOrGallery)) {
-        viewerGallery = imageSrcOrGallery;
-        viewerIndex = Math.max(0, Math.min(startIndex, viewerGallery.length - 1));
-    } else {
-        viewerGallery = [{ src: imageSrcOrGallery, colorName: '', label: '' }];
-        viewerIndex = 0;
+    .cover-banner-hoodie-side .cover-img {
+        height: auto;
+        max-height: none;
+        aspect-ratio: auto;
+        object-fit: contain;
+        border-radius: var(--radius-cover-mobile);
     }
 
-    renderViewerThumbs(viewerModal);
-    showViewerSlide(viewerIndex);
+    .cover-img { width: 100%; height: auto; object-fit: contain; border-radius: var(--radius-cover-mobile); }
 
-    viewerModal.classList.add('active');
-    document.body.style.overflow = 'hidden';
-}
-
-function updateImageOrigin(e, container, img) {
-    if (!container || !img) return;
-    const rect = container.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-    const clientX = e.touches && e.touches[0] ? e.touches[0].clientX : e.clientX;
-    const clientY = e.touches && e.touches[0] ? e.touches[0].clientY : e.clientY;
-    if (typeof clientX !== 'number' || typeof clientY !== 'number') return;
-    const x = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100));
-    const y = Math.max(0, Math.min(100, ((clientY - rect.top) / rect.height) * 100));
-    img.style.transformOrigin = `${x}% ${y}%`;
-}
-
-function closeImageViewer() {
-    const viewerModal = document.getElementById('teximZoomViewerModal');
-    if (viewerModal) {
-        const activeContainer = viewerModal.querySelector('#teximZoomContainer');
-        const activeViewerImg = viewerModal.querySelector('#teximZoomImg');
-        resetViewerTransform(activeContainer, activeViewerImg);
-        viewerModal.classList.remove('active');
-        document.body.style.overflow = '';
+    .products-grid {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: var(--section-gap);
+        column-gap: 0.4rem;
+        width: 100%;
     }
-    viewerSourceCard = null;
+
+    .product-card {
+        flex-direction: column;
+        height: auto;
+        align-items: stretch;
+        gap: 0.55rem;
+        padding: 0.5rem 0.55rem 0.7rem;
+        border-radius: var(--radius-cover-mobile);
+        width: 100%;
+    }
+
+    .product-media-col {
+        order: 1;
+        flex: 0 0 auto;
+        height: auto;
+        width: 100%;
+        max-width: 100%;
+        gap: 0.32rem;
+    }
+
+    .product-image-wrapper {
+        width: 100%;
+        flex: 0 0 auto;
+        min-height: 0;
+        aspect-ratio: 4 / 5;
+        cursor: pointer;
+    }
+
+    .product-thumbs {
+        width: 100%;
+        gap: 0.28rem;
+        padding: 0 6px 7px 0;
+        margin-bottom: 0;
+        touch-action: pan-x;
+    }
+
+    .product-thumbs .thumb {
+        width: 54px;
+        height: 40px;
+        object-fit: contain;
+        object-position: center;
+        background-color: #ffffff;
+        border-radius: var(--radius-cover-mobile);
+        border-width: 1.5px;
+        padding: 2px;
+        touch-action: pan-x;
+    }
+
+    .product-details-col {
+        order: 2;
+        flex: 0 0 auto;
+        height: auto;
+        width: 100%;
+        max-width: 100%;
+        align-items: flex-start;
+        align-self: stretch;
+        gap: 0;
+        padding-top: 0.15rem;
+    }
+
+    .product-info { width: 100%; gap: 0.25rem; }
+    .product-text { width: 100%; gap: 0.12rem; }
+    .product-code { font-size: var(--text-info); line-height: 1.18; letter-spacing: 0.25px; }
+    .product-title { font-size: var(--text-info); font-weight: 700; color: #222222; line-height: 1.18; }
+    .product-card-price-wrapper { gap: 0.45rem; margin: 0; }
+    .product-card-price { font-size: var(--text-info); line-height: 1.18; }
+    .product-old-price { font-size: var(--text-info); line-height: 1.18; }
+    .product-specs-inline { font-size: var(--text-info); gap: 0.45rem; margin: 0; line-height: 1.18; }
+    .product-info + .color-swatches-block { margin-top: var(--red-gap); }
+    .color-swatches-block { margin: 0; }
+    .color-swatches-label { font-size: var(--text-label); margin-bottom: 0.28rem; line-height: 1.2; }
+    .color-swatch { width: 20px; height: 20px; }
+    .product-availability {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        width: fit-content;
+        max-width: 100%;
+        margin: var(--blue-gap) 0;
+        padding: 0.24rem 0.65rem;
+        font-size: var(--text-badge);
+        line-height: 1.25;
+    }
+    .product-sub-heading { font-size: var(--text-label); margin: 0; line-height: 1.2; }
+    .product-description { font-size: var(--text-body); line-height: 1.32; margin: 0; }
+    .product-description + .product-sub-heading { margin-top: var(--red-gap); }
+    .product-sub-heading + .product-description { margin-top: var(--details-heading-gap); }
+
+    .zoom-modal { padding: 0.75rem; }
+    .zoom-modal-box {
+        height: auto;
+        max-height: 90dvh;
+        justify-content: flex-start;
+        padding: 2.25rem 0.75rem 0.85rem;
+        gap: 0.55rem;
+    }
+    .zoom-modal-close {
+        top: 6px;
+        right: 8px;
+        width: 30px;
+        height: 30px;
+        border: none !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        font-size: 1.6rem;
+        z-index: 30;
+    }
+    .zoom-stage-wrap { flex: 0 1 auto; width: 100%; }
+    .zoom-stage {
+        height: auto;
+        aspect-ratio: 4 / 5;
+        max-height: 62dvh;
+        border-radius: 0;
+        cursor: default;
+        touch-action: manipulation;
+    }
+    .zoom-stage.zoomed, .zoom-stage.is-zoomed { touch-action: none; }
+    .zoom-stage img, .zoom-stage.zoomed img, .zoom-stage.is-zoomed img {
+        border-radius: 0;
+        transform-origin: center center;
+        max-width: 100%;
+        max-height: 100%;
+        width: auto;
+        height: auto;
+    }
+    .zoom-thumbs {
+        gap: 0.35rem;
+        padding: 0.25rem 0.15rem 8px;
+        scrollbar-gutter: stable;
+        touch-action: pan-x;
+    }
+    .zoom-thumbs .zoom-thumb {
+        flex: 0 0 52px;
+        width: 52px;
+        min-width: 52px;
+        height: 42px;
+        min-height: 42px;
+        max-height: 42px;
+        border-width: 1.5px;
+        touch-action: pan-x;
+    }
+    .zoom-nav-btn { display: none !important; }
+
+    .footer { padding: var(--section-gap) 1rem 0.65rem; }
+    .footer-legal { flex-direction: column; gap: 0.45rem; align-items: center; width: 100%; }
+    .legal-link { width: 100%; text-align: center; font-size: 0.82rem; }
+}
+
+@media (max-width: 420px) {
+    .product-thumbs .thumb { width: 50px; height: 38px; }
+}
+
+/* ===== ПОПРАВКИ ПО ВИЗИЯТА ===== */
+
+:root {
+    --text-body: 0.93rem;
+    --details-heading-gap: 0.4rem;
+}
+
+/* Въздух между секциите */
+.cover-banner { margin-bottom: 1rem; }
+.cover-banner-mid { margin: 2.5rem 0 1rem; }
+.footer { padding-top: 2.5rem; }
+
+/* Йерархия: код < име < цена */
+.product-code { font-size: 0.8rem; color: #777; }
+.product-title { font-size: 1.15rem; color: #000; margin: 0.1rem 0 0.25rem; }
+.product-card-price { font-size: 1.3rem; }
+.product-old-price { font-size: 0.95rem; color: #777; }
+.product-specs-inline { font-size: 0.85rem; }
+
+/* Описание и детайли */
+.product-description { line-height: 1.5; }
+.product-description + .product-sub-heading { margin-top: 1rem; }
+.bullet { display: block; position: relative; padding-left: 0.9rem; }
+.bullet::before { content: "•"; position: absolute; left: 0; }
+
+/* Етикет за наличност на един ред */
+.product-availability {
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 0.8rem;
+}
+
+/* По-дискретен скролбар под миниатюрите */
+.product-thumbs { scrollbar-color: #ccc transparent; }
+
+@media (min-width: 901px) {
+    /* По-ниски банери: реже се само от долната страна */
+    .cover-banner:not(.cover-banner-hoodie-side) .cover-img {
+        aspect-ratio: 2828 / 680;
+        object-fit: cover;
+        object-position: center top;
+    }
+
+    /* Всички цветове на един ред при широк екран */
+    .color-swatches { gap: 5px; }
+
+    /* Снимката да не се разтяга според дължината на текста */
+    .product-media-col { height: auto; align-self: flex-start; }
+    .product-image-wrapper { flex: 0 0 auto; }
 }
